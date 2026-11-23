@@ -8,22 +8,45 @@ const { build, check } = require("../src/build");
 const { pathPoints } = require("../src/check");
 const { stepStates, partState } = require("../src/steps");
 const { stepSvg, animatedSvg, wrap } = require("../src/svg");
-const { svgToPng, findChrome } = require("../src/png");
+const { svgToPng, svgsToPngs, findChrome } = require("../src/png");
+const { pngsToGif, findFfmpeg } = require("../src/gif");
 
 const examples = path.join(__dirname, "..", "examples");
 const cli = path.join(__dirname, "..", "cli.js");
 const hello = path.join(examples, "hello", "diagram.js");
 const run = (...args) => execFileSync(process.execPath, [cli, ...args], { stdio: "pipe" }).toString();
 const tempFolder = () => fs.mkdtempSync(path.join(os.tmpdir(), "step-diagrams-"));
-const noChrome = (() => {
+const missing = find => {
   try {
-    findChrome();
+    find();
     return false;
   } catch (e) {
     return e.message;
   }
-})();
+};
+const noChrome = missing(findChrome);
+const noChromeOrFfmpeg = noChrome || missing(findFfmpeg);
 const pngSize = png => ({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) });
+
+function gifDelays(gif) {
+  const colorTable = packed => (packed & 0x80 ? 3 * 2 ** ((packed & 7) + 1) : 0);
+  const delays = [];
+  let i = 13 + colorTable(gif[10]);
+  const skipSubBlocks = () => {
+    while (gif[i]) i += gif[i] + 1;
+    i += 1;
+  };
+  while (gif[i] !== 0x3b) {
+    if (gif[i] === 0x21) {
+      if (gif[i + 1] === 0xf9) delays.push(gif.readUInt16LE(i + 4));
+      i += 2;
+    } else {
+      i += 10 + colorTable(gif[i + 9]) + 1;
+    }
+    skipSubBlocks();
+  }
+  return delays;
+}
 const small = () => ({
   id: "small",
   width: 400,
@@ -240,6 +263,17 @@ test("the command line", async t => {
     assert.deepStrictEqual(fs.readdirSync(out), ["hello.svg"]);
   });
 
+  await t.test("gif writes one GIF for the diagram", { skip: noChromeOrFfmpeg }, () => {
+    const out = tempFolder();
+    run("gif", hello, "--scale", "1", "-o", out);
+    const gif = fs.readFileSync(path.join(out, "hello.gif"));
+    assert.strictEqual(gifDelays(gif).length, 4);
+  });
+
+  await t.test("gif holds every step, so it refuses --step", () => {
+    assert.throws(() => run("gif", hello, "--step", "2"), /a GIF always holds every step: leave out --step/);
+  });
+
   await t.test("svg needs one of --step, --all and --animated", () => {
     assert.throws(() => run("svg", hello), /give one of --step, --all, --animated/);
     assert.throws(() => run("svg", hello, "--all", "--animated"), /give one of --step, --all, --animated/);
@@ -255,5 +289,16 @@ test("svgToPng", { skip: noChrome }, async t => {
     const png = await svgToPng(stepSvg(small(), 1), { scale: 1 });
     assert.strictEqual(png.subarray(1, 4).toString(), "PNG");
     assert.deepStrictEqual(pngSize(png), { width: 400, height: 120 });
+  });
+});
+
+test("pngsToGif", { skip: noChromeOrFfmpeg }, async t => {
+  await t.test("holds one frame for each step, each for the seconds that it gets", async () => {
+    const d = small();
+    d.steps.push({ text: "B answers.", active: ["ab<"] });
+    const gif = await pngsToGif(await svgsToPngs([stepSvg(d, 1), stepSvg(d, 2)], { scale: 1 }), { seconds: 2 });
+    assert.strictEqual(gif.subarray(0, 6).toString(), "GIF89a");
+    assert.deepStrictEqual([gif.readUInt16LE(6), gif.readUInt16LE(8)], [400, 120]);
+    assert.deepStrictEqual(gifDelays(gif), [200, 200]);
   });
 });

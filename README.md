@@ -4,7 +4,7 @@ Diagrams that play step by step. You write a diagram as plain data: boxes, frame
 
 Use it to show how a mechanism works over time: a request through a pipeline, a job through a queue, a crash through a supervision tree.
 
-The library needs Node 18 or later. It has no dependencies.
+The library needs Node 18 or later. It has no npm dependencies. The `png` and `gif` commands also need Chrome or Chromium, and `gif` needs ffmpeg. In this repository, `mise install` installs the ffmpeg version that `mise.toml` names.
 
 ## Quick start
 
@@ -78,13 +78,14 @@ node cli.js build <page-or-diagram.js> [-o out.html] [--fragment] [--strict]
 node cli.js check <page-or-diagram.js>
 node cli.js svg <page-or-diagram.js> (--step <n> | --all | --animated) [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--strict] [-o folder]
 node cli.js png <page-or-diagram.js> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o folder]
+node cli.js gif <page-or-diagram.js> [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--scale <n>] [--strict] [-o folder]
 ```
 
 - `build` writes one HTML file that opens on its own.
 - `--fragment` leaves out `<html>`, `<head>` and `<body>`, for a host that adds them.
 - `--strict` stops the command when the check finds a problem.
 - `check` prints each problem and exits with code 1 when it finds one.
-- `svg` and `png` write images for slides and documents. See the next section.
+- `svg`, `png` and `gif` write images for slides, documents and chat. See the next section.
 
 ## Images for slides and documents
 
@@ -106,6 +107,8 @@ A still image has no moving dot. The arrowhead at the end where the message arri
 
 `png` writes the same images as PNG files, for tools that do not take SVG. It opens each SVG in headless Chrome and saves a screenshot, four at a time. `--scale` sets the pixels for each unit of the drawing: the default 2 gives an image 2000 pixels wide for a drawing 1000 units wide. The command finds Chrome or Chromium in the usual places. Set `CHROME_PATH` to use another program file.
 
+`gif` writes one animated GIF for each diagram, `<folder>/<diagram id>.gif`, for places that play a GIF but not an SVG, such as Slack or a slide. It makes the PNG of each step first, and then ffmpeg joins them with one palette for all steps. `--seconds` and `--scale` work as above, so the Oban example with captions gives a GIF of 2000 × 1800 pixels and about 700 KB. A GIF has no moving dots. Set `FFMPEG_PATH` when the command does not find ffmpeg.
+
 The SVG loads IBM Plex from Google Fonts when it opens in a browser on its own. In an `<img>` tag, and in tools that cannot load fonts from the internet, it uses the fallback fonts, so a text can be a little wider.
 
 ## What the check finds
@@ -123,11 +126,12 @@ The text widths are estimates. A title that the check accepts can still be a few
 ## Use from code
 
 ```js
-const { build, check, stepSvg, animatedSvg, svgToPng } = require("step-diagrams");
+const { build, check, stepSvg, animatedSvg, svgToPng, svgsToPngs, pngsToGif } = require("step-diagrams");
 const html = build(require("./page.js"), { dir: __dirname });
 const svg = stepSvg(require("./diagram.js"), 3, { theme: "light", caption: true });
 const png = await svgToPng(svg, { scale: 2 });
 const animated = animatedSvg(require("./diagram.js"), { seconds: 4 });
+const gif = await pngsToGif(await svgsToPngs([svg, svg]), { seconds: 4 });
 ```
 
 ## Use with Claude

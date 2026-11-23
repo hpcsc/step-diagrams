@@ -43,7 +43,7 @@ Show the parts that the mechanism depends on, and leave out the rest.
 2. Run `node <repo>/cli.js build <file> -o <out.html>`. Use `--fragment` when the host adds `<html>`, `<head>` and `<body>` itself.
 3. Look at the result once. In headless Chrome, add `--force-prefers-reduced-motion`. Without it, a screenshot can catch a box in the middle of its colour change.
 4. Fix what the look shows, and check again.
-5. For slides or a document, also write an image of each step: `node <repo>/cli.js svg <file> --all --caption -o <folder>`. Leave out `--caption` when the text goes next to the image. Use `png` instead of `svg` for a tool that does not take SVG. For one file that plays all steps, as in a README, use `svg --animated`.
+5. For slides or a document, also write an image of each step: `node <repo>/cli.js svg <file> --all --caption -o <folder>`. Leave out `--caption` when the text goes next to the image. Use `png` instead of `svg` for a tool that does not take SVG. For one file that plays all steps, as in a README, use `svg --animated`. For a place that plays a GIF but not an SVG, such as Slack, use `gif`.
 
 ## 6. Report
 

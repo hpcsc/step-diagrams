@@ -58,4 +58,18 @@ async function svgToPng(svg, { scale = 2, chrome = findChrome() } = {}) {
   }
 }
 
-module.exports = { svgToPng, findChrome };
+async function svgsToPngs(svgs, { scale = 2, processes = 4 } = {}) {
+  const chrome = findChrome();
+  const pngs = new Array(svgs.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < svgs.length) {
+      const i = next++;
+      pngs[i] = await svgToPng(svgs[i], { scale, chrome });
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(processes, svgs.length) }, worker));
+  return pngs;
+}
+
+module.exports = { svgToPng, svgsToPngs, findChrome };
