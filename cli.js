@@ -2,13 +2,13 @@
 const fs = require("fs");
 const path = require("path");
 const { build, check, diagramsOf } = require("./src/build");
-const { stepSvg } = require("./src/svg");
+const { stepSvg, animatedSvg, STEP_SECONDS } = require("./src/svg");
 const { svgToPng } = require("./src/png");
 
 const usage = `Usage:
   step-diagrams build <file> [-o <out.html>] [--fragment] [--strict]
   step-diagrams check <file>
-  step-diagrams svg <file> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--strict] [-o <folder>]
+  step-diagrams svg <file> (--step <n> | --all | --animated) [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--strict] [-o <folder>]
   step-diagrams png <file> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o <folder>]
 
 <file> is a diagram or a page.
@@ -18,7 +18,8 @@ check   prints each problem that it finds, and exits with code 1 when there is o
 svg     writes one SVG file for step <n>, or one for each step. A page holds more than one diagram:
         --diagram writes only the diagram with that id. --caption writes the text of the step under
         the drawing. The files are <folder>/<diagram id>-<step>.svg, in dist/<name of the folder of
-        <file>> when there is no -o.
+        <file>> when there is no -o. --animated writes one file, <folder>/<diagram id>.svg, that shows
+        the steps one after the other, --seconds <n> each (5.6 by default).
 png     writes the same images as PNG files, through headless Chrome. --scale sets the pixels for each
         unit of the drawing, 2 by default. Set CHROME_PATH when the command does not find Chrome.
 --strict stops when the check finds a problem.`;
@@ -70,13 +71,14 @@ function chosenDiagrams() {
   return chosen;
 }
 
-function stepNumbers(d) {
-  if (flag("--all") === flag("--step")) fail("give --step <n> or --all\n\n" + usage);
-  return flag("--all") ? d.steps.map((_, i) => i + 1) : [Number(option("--step"))];
-}
+const MODES = { svg: ["--step", "--all", "--animated"], png: ["--step", "--all"] };
+if (MODES[command].filter(flag).length !== 1) fail(`give one of ${MODES[command].join(", ")}\n\n${usage}`);
+
+const stepNumbers = d => (flag("--all") ? d.steps.map((_, i) => i + 1) : [Number(option("--step"))]);
 
 const fileName = (d, number, extension) => `${d.id}-${String(number).padStart(Math.max(2, String(d.steps.length).length), "0")}.${extension}`;
 const options = { theme: option("--theme") || "light", caption: flag("--caption") };
+const seconds = Number(option("--seconds") || STEP_SECONDS);
 const scale = Number(option("--scale") || 2);
 if (!(scale > 0)) fail("--scale must be a number above 0");
 const folder = option("-o") || defaultOut;
@@ -95,11 +97,14 @@ async function eachLimited(items, limit, work) {
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
 }
 
+function jobs() {
+  const diagrams = chosenDiagrams();
+  if (flag("--animated")) return diagrams.map(d => ({ file: `${d.id}.svg`, make: async () => animatedSvg(d, { ...options, seconds }) }));
+  return diagrams.flatMap(d => stepNumbers(d).map(number => ({ file: fileName(d, number, command), make: () => images[command](d, number) })));
+}
+
 async function writeImages() {
-  const jobs = chosenDiagrams().flatMap(d => stepNumbers(d).map(number => ({ d, number })));
-  await eachLimited(jobs, CHROME_PROCESSES, async ({ d, number }) => {
-    write(path.join(folder, fileName(d, number, command)), await images[command](d, number));
-  });
+  await eachLimited(jobs(), CHROME_PROCESSES, async job => write(path.join(folder, job.file), await job.make()));
 }
 
 writeImages().catch(e => fail(e.message));

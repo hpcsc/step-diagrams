@@ -76,7 +76,7 @@ When the page opens, the first diagram plays. On a page with tabs, the first dia
 ```sh
 node cli.js build <page-or-diagram.js> [-o out.html] [--fragment] [--strict]
 node cli.js check <page-or-diagram.js>
-node cli.js svg <page-or-diagram.js> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--strict] [-o folder]
+node cli.js svg <page-or-diagram.js> (--step <n> | --all | --animated) [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--strict] [-o folder]
 node cli.js png <page-or-diagram.js> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o folder]
 ```
 
@@ -102,6 +102,8 @@ node cli.js svg examples/hello/diagram.js --all --caption -o images
 
 A still image has no moving dot. The arrowhead at the end where the message arrives has the accent colour, so the direction stays clear, also for an arrow that a step runs backwards.
 
+`--animated` writes one SVG file for each diagram, `<folder>/<diagram id>.svg`, that shows the steps one after the other and starts again after the last one. Each step shows for 5.6 seconds, as in the player, and `--seconds <n>` changes that. The dots move along the active arrows. A browser plays the file also in an `<img>` tag, for example in a README on GitHub. The file has no Pause, Previous or Next, and a tool that cannot run CSS animations shows only the first step.
+
 `png` writes the same images as PNG files, for tools that do not take SVG. It opens each SVG in headless Chrome and saves a screenshot, four at a time. `--scale` sets the pixels for each unit of the drawing: the default 2 gives an image 2000 pixels wide for a drawing 1000 units wide. The command finds Chrome or Chromium in the usual places. Set `CHROME_PATH` to use another program file.
 
 The SVG loads IBM Plex from Google Fonts when it opens in a browser on its own. In an `<img>` tag, and in tools that cannot load fonts from the internet, it uses the fallback fonts, so a text can be a little wider.
@@ -121,10 +123,11 @@ The text widths are estimates. A title that the check accepts can still be a few
 ## Use from code
 
 ```js
-const { build, check, stepSvg, svgToPng } = require("step-diagrams");
+const { build, check, stepSvg, animatedSvg, svgToPng } = require("step-diagrams");
 const html = build(require("./page.js"), { dir: __dirname });
 const svg = stepSvg(require("./diagram.js"), 3, { theme: "light", caption: true });
 const png = await svgToPng(svg, { scale: 2 });
+const animated = animatedSvg(require("./diagram.js"), { seconds: 4 });
 ```
 
 ## Use with Claude

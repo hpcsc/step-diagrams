@@ -7,7 +7,7 @@ const { execFileSync } = require("child_process");
 const { build, check } = require("../src/build");
 const { pathPoints } = require("../src/check");
 const { stepStates, partState } = require("../src/steps");
-const { stepSvg, wrap } = require("../src/svg");
+const { stepSvg, animatedSvg, wrap } = require("../src/svg");
 const { svgToPng, findChrome } = require("../src/png");
 
 const examples = path.join(__dirname, "..", "examples");
@@ -193,6 +193,28 @@ test("stepSvg", async t => {
   });
 });
 
+test("animatedSvg", async t => {
+  const d = small();
+  d.steps.push({ phase: "Two", text: "B answers.", active: ["ab<", "b"] });
+
+  await t.test("holds each step, and shows step 2 after the seconds of step 1", () => {
+    const svg = animatedSvg(d, { seconds: 3 });
+    assert.match(svg, /<g class="step first" style="animation-delay: 0s">/);
+    assert.match(svg, /<g class="step" style="animation-delay: 3s">/);
+    assert.match(svg, /animation: show-step 6s linear infinite/);
+    assert.match(svg, /@keyframes show-step \{ 0% \{ visibility: visible; \} 50% \{ visibility: hidden; \}/);
+  });
+
+  await t.test("moves a dot along each active arrow", () => {
+    assert.match(animatedSvg(d), /<animateMotion dur="1.3s" repeatCount="indefinite" path="M140 64 H260" keyPoints="1;0"/);
+  });
+
+  await t.test("is as high as the drawing and the longest caption", () => {
+    const height = svg => Number(svg.match(/height="([0-9.]+)"/)[1]);
+    assert.ok(height(animatedSvg(d, { caption: true })) > d.height);
+  });
+});
+
 test("the command line", async t => {
   await t.test("svg --all writes one file for each step", () => {
     const out = tempFolder();
@@ -212,8 +234,19 @@ test("the command line", async t => {
     assert.deepStrictEqual(pngSize(fs.readFileSync(path.join(out, "hello-02.png"))), { width: 1520, height: 460 });
   });
 
-  await t.test("svg needs --step or --all", () => {
-    assert.throws(() => run("svg", hello), /give --step <n> or --all/);
+  await t.test("svg --animated writes one file for the diagram", () => {
+    const out = tempFolder();
+    run("svg", hello, "--animated", "--seconds", "2", "-o", out);
+    assert.deepStrictEqual(fs.readdirSync(out), ["hello.svg"]);
+  });
+
+  await t.test("svg needs one of --step, --all and --animated", () => {
+    assert.throws(() => run("svg", hello), /give one of --step, --all, --animated/);
+    assert.throws(() => run("svg", hello, "--all", "--animated"), /give one of --step, --all, --animated/);
+  });
+
+  await t.test("png has no --animated", () => {
+    assert.throws(() => run("png", hello, "--animated"), /give one of --step, --all\n/);
   });
 });
 
