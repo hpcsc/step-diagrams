@@ -77,13 +77,14 @@ When the page opens, the first diagram plays. On a page with tabs, the first dia
 node cli.js build <page-or-diagram.js> [-o out.html] [--fragment] [--strict]
 node cli.js check <page-or-diagram.js>
 node cli.js svg <page-or-diagram.js> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--strict] [-o folder]
+node cli.js png <page-or-diagram.js> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o folder]
 ```
 
 - `build` writes one HTML file that opens on its own.
 - `--fragment` leaves out `<html>`, `<head>` and `<body>`, for a host that adds them.
 - `--strict` stops the command when the check finds a problem.
 - `check` prints each problem and exits with code 1 when it finds one.
-- `svg` writes images for slides and documents. See the next section.
+- `svg` and `png` write images for slides and documents. See the next section.
 
 ## Images for slides and documents
 
@@ -100,6 +101,8 @@ node cli.js svg examples/hello/diagram.js --all --caption -o images
 - The files are `<folder>/<diagram id>-<step>.svg`, for example `images/hello-03.svg`. Without `-o`, the folder is `dist/<name of the folder of the file>`.
 
 A still image has no moving dot. The arrowhead at the end where the message arrives has the accent colour, so the direction stays clear, also for an arrow that a step runs backwards.
+
+`png` writes the same images as PNG files, for tools that do not take SVG. It opens each SVG in headless Chrome and saves a screenshot, four at a time. `--scale` sets the pixels for each unit of the drawing: the default 2 gives an image 2000 pixels wide for a drawing 1000 units wide. The command finds Chrome or Chromium in the usual places. Set `CHROME_PATH` to use another program file.
 
 The SVG loads IBM Plex from Google Fonts when it opens in a browser on its own. In an `<img>` tag, and in tools that cannot load fonts from the internet, it uses the fallback fonts, so a text can be a little wider.
 
@@ -118,9 +121,10 @@ The text widths are estimates. A title that the check accepts can still be a few
 ## Use from code
 
 ```js
-const { build, check, stepSvg } = require("step-diagrams");
+const { build, check, stepSvg, svgToPng } = require("step-diagrams");
 const html = build(require("./page.js"), { dir: __dirname });
 const svg = stepSvg(require("./diagram.js"), 3, { theme: "light", caption: true });
+const png = await svgToPng(svg, { scale: 2 });
 ```
 
 ## Use with Claude

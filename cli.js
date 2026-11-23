@@ -3,11 +3,13 @@ const fs = require("fs");
 const path = require("path");
 const { build, check, diagramsOf } = require("./src/build");
 const { stepSvg } = require("./src/svg");
+const { svgToPng } = require("./src/png");
 
 const usage = `Usage:
   step-diagrams build <file> [-o <out.html>] [--fragment] [--strict]
   step-diagrams check <file>
   step-diagrams svg <file> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--strict] [-o <folder>]
+  step-diagrams png <file> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o <folder>]
 
 <file> is a diagram or a page.
 
@@ -17,6 +19,8 @@ svg     writes one SVG file for step <n>, or one for each step. A page holds mor
         --diagram writes only the diagram with that id. --caption writes the text of the step under
         the drawing. The files are <folder>/<diagram id>-<step>.svg, in dist/<name of the folder of
         <file>> when there is no -o.
+png     writes the same images as PNG files, through headless Chrome. --scale sets the pixels for each
+        unit of the drawing, 2 by default. Set CHROME_PATH when the command does not find Chrome.
 --strict stops when the check finds a problem.`;
 
 const [command, file, ...rest] = process.argv.slice(2);
@@ -31,7 +35,7 @@ function fail(message) {
   process.exit(2);
 }
 
-if (!file || !["build", "check", "svg"].includes(command)) fail(usage);
+if (!file || !["build", "check", "svg", "png"].includes(command)) fail(usage);
 
 const full = path.resolve(file);
 const input = require(full);
@@ -73,12 +77,29 @@ function stepNumbers(d) {
 
 const fileName = (d, number, extension) => `${d.id}-${String(number).padStart(Math.max(2, String(d.steps.length).length), "0")}.${extension}`;
 const options = { theme: option("--theme") || "light", caption: flag("--caption") };
+const scale = Number(option("--scale") || 2);
+if (!(scale > 0)) fail("--scale must be a number above 0");
 const folder = option("-o") || defaultOut;
+const CHROME_PROCESSES = 4;
 
-try {
-  for (const d of chosenDiagrams()) {
-    for (const number of stepNumbers(d)) write(path.join(folder, fileName(d, number, "svg")), stepSvg(d, number, options));
-  }
-} catch (e) {
-  fail(e.message);
+const images = {
+  svg: async (d, number) => stepSvg(d, number, options),
+  png: async (d, number) => svgToPng(stepSvg(d, number, options), { scale }),
+};
+
+async function eachLimited(items, limit, work) {
+  const waiting = items.slice();
+  const worker = async () => {
+    while (waiting.length) await work(waiting.shift());
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
 }
+
+async function writeImages() {
+  const jobs = chosenDiagrams().flatMap(d => stepNumbers(d).map(number => ({ d, number })));
+  await eachLimited(jobs, CHROME_PROCESSES, async ({ d, number }) => {
+    write(path.join(folder, fileName(d, number, command)), await images[command](d, number));
+  });
+}
+
+writeImages().catch(e => fail(e.message));

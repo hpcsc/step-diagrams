@@ -2,5 +2,6 @@ const { build, check } = require("./build");
 const { diagramHtml } = require("./markup");
 const { checkDiagram } = require("./check");
 const { stepSvg } = require("./svg");
+const { svgToPng } = require("./png");
 
-module.exports = { build, check, checkDiagram, diagramHtml, stepSvg };
+module.exports = { build, check, checkDiagram, diagramHtml, stepSvg, svgToPng };

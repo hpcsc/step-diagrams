@@ -8,12 +8,22 @@ const { build, check } = require("../src/build");
 const { pathPoints } = require("../src/check");
 const { stepStates, partState } = require("../src/steps");
 const { stepSvg, wrap } = require("../src/svg");
+const { svgToPng, findChrome } = require("../src/png");
 
 const examples = path.join(__dirname, "..", "examples");
 const cli = path.join(__dirname, "..", "cli.js");
 const hello = path.join(examples, "hello", "diagram.js");
 const run = (...args) => execFileSync(process.execPath, [cli, ...args], { stdio: "pipe" }).toString();
 const tempFolder = () => fs.mkdtempSync(path.join(os.tmpdir(), "step-diagrams-"));
+const noChrome = (() => {
+  try {
+    findChrome();
+    return false;
+  } catch (e) {
+    return e.message;
+  }
+})();
+const pngSize = png => ({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) });
 const small = () => ({
   id: "small",
   width: 400,
@@ -196,7 +206,21 @@ test("the command line", async t => {
     assert.deepStrictEqual(fs.readdirSync(out), ["hello-03.svg"]);
   });
 
+  await t.test("png --step writes a PNG at two pixels for each unit", { skip: noChrome }, () => {
+    const out = tempFolder();
+    run("png", hello, "--step", "2", "-o", out);
+    assert.deepStrictEqual(pngSize(fs.readFileSync(path.join(out, "hello-02.png"))), { width: 1520, height: 460 });
+  });
+
   await t.test("svg needs --step or --all", () => {
     assert.throws(() => run("svg", hello), /give --step <n> or --all/);
+  });
+});
+
+test("svgToPng", { skip: noChrome }, async t => {
+  await t.test("draws the SVG at the scale that it gets", async () => {
+    const png = await svgToPng(stepSvg(small(), 1), { scale: 1 });
+    assert.strictEqual(png.subarray(1, 4).toString(), "PNG");
+    assert.deepStrictEqual(pngSize(png), { width: 400, height: 120 });
   });
 });
