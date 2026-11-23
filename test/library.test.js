@@ -3,6 +3,7 @@ const assert = require("node:assert");
 const path = require("path");
 const { build, check } = require("../src/build");
 const { pathPoints } = require("../src/check");
+const { stepStates, partState } = require("../src/steps");
 
 const examples = path.join(__dirname, "..", "examples");
 const small = () => ({
@@ -93,5 +94,33 @@ test("pathPoints", async t => {
 
   await t.test("refuses a curve", () => {
     assert.throws(() => pathPoints("M0 0 C10 10 20 20 30 30"), /not supported/);
+  });
+});
+
+test("stepStates", async t => {
+  const steps = [
+    { text: "one", active: ["a"], texts: { s: "1" }, failed: ["b"] },
+    { text: "two", active: ["ab<"] },
+    { text: "three", failed: [] },
+  ];
+
+  await t.test("a step keeps the texts and the failed parts of the step before it", () => {
+    const second = stepStates(steps)[1];
+    assert.deepStrictEqual(second.texts, { s: "1" });
+    assert.deepStrictEqual(second.failed, ["b"]);
+  });
+
+  await t.test("an empty list clears the failed parts", () => {
+    assert.deepStrictEqual(stepStates(steps)[2].failed, []);
+  });
+
+  await t.test("an id that ends with < runs the arrow backwards", () => {
+    assert.deepStrictEqual(stepStates(steps)[1].active, [{ id: "ab", reverse: true }]);
+  });
+
+  await t.test("an optional part is hidden when the step does not make it active", () => {
+    const [first] = stepStates(steps);
+    assert.strictEqual(partState(first, "x", true).hidden, true);
+    assert.strictEqual(partState(first, "a", true).hidden, false);
   });
 });

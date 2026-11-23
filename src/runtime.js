@@ -2,38 +2,18 @@ function mountDiagram(root, steps) {
   const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const STEP_MS = 5600;
   const control = key => root.querySelector('[data-control="' + key + '"]');
-  const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const prefix = root.id;
-
-  const states = [];
-  let carried = { texts: {}, lists: {}, failed: [], stopped: [], hidden: [], filled: [] };
-  for (const step of steps) {
-    carried = {
-      texts: { ...carried.texts, ...(step.texts || {}) },
-      lists: { ...carried.lists, ...(step.lists || {}) },
-      failed: step.failed || carried.failed,
-      stopped: step.stopped || carried.stopped,
-      hidden: step.hidden || carried.hidden,
-      filled: step.filled || carried.filled,
-    };
-    const active = (step.active || []).map(entry => ({ id: entry.replace(/<$/, ""), reverse: entry.endsWith("<") }));
-    states.push({ ...step, ...carried, active });
-  }
+  const states = stepStates(steps);
 
   let index = 0, timer = null, shown = null;
 
   function render(animate) {
     const s = states[index], prev = animate ? shown : null;
-    const activeIds = new Set(s.active.map(a => a.id));
 
     root.querySelectorAll("[data-id]").forEach(el => {
-      const id = el.dataset.id;
-      el.classList.toggle("active", activeIds.has(id));
-      el.classList.toggle("failed", s.failed.includes(id));
-      el.classList.toggle("stopped", s.stopped.includes(id));
-      el.classList.toggle("filled", s.filled.includes(id));
-      const hide = s.hidden.includes(id) || (el.dataset.optional === "true" && !activeIds.has(id));
-      if (hide) el.setAttribute("hidden", "");
+      const part = partState(s, el.dataset.id, el.dataset.optional === "true");
+      for (const name of ["active", "failed", "stopped", "filled"]) el.classList.toggle(name, part[name]);
+      if (part.hidden) el.setAttribute("hidden", "");
       else el.removeAttribute("hidden");
     });
 
@@ -46,16 +26,9 @@ function mountDiagram(root, steps) {
 
     root.querySelectorAll("[data-list]").forEach(g => {
       const id = g.dataset.list, items = s.lists[id] || [];
-      const x = +g.dataset.x, y = +g.dataset.y, gap = +g.dataset.gap, base = g.dataset.style;
-      const changed = !!prev && JSON.stringify(prev.lists[id] || []) !== JSON.stringify(items);
-      g.innerHTML = items.length
-        ? items.map((item, i) => {
-            const text = typeof item === "string" ? item : item.text;
-            const style = typeof item === "string" ? "" : " t-" + item.style;
-            return `<text x="${x}" y="${y + i * gap}" class="t-${base}${style}">${esc(text)}</text>`;
-          }).join("")
-        : `<text x="${x}" y="${y}" class="t-small">${esc(g.dataset.empty || "")}</text>`;
-      g.classList.toggle("changed", changed);
+      const list = { x: +g.dataset.x, y: +g.dataset.y, gap: +g.dataset.gap, style: g.dataset.style, empty: g.dataset.empty };
+      g.innerHTML = listItemsSvg(items, list);
+      g.classList.toggle("changed", !!prev && JSON.stringify(prev.lists[id] || []) !== JSON.stringify(items));
     });
 
     root.querySelectorAll("[data-arrow]").forEach(g => {
@@ -63,10 +36,7 @@ function mountDiagram(root, steps) {
       const edge = g.querySelector(".edge"), marker = `url(#${prefix}-${entry ? "head-active" : "head"})`;
       edge.setAttribute("marker-end", marker);
       if (edge.hasAttribute("marker-start")) edge.setAttribute("marker-start", marker);
-      const reverse = entry && entry.reverse ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : "";
-      g.querySelector(".dots").innerHTML = entry && !reduce
-        ? `<circle class="dot" r="4.5"><animateMotion dur="1.3s" repeatCount="indefinite" path="${edge.getAttribute("d")}"${reverse}/></circle>`
-        : "";
+      g.querySelector(".dots").innerHTML = entry && !reduce ? dotSvg(edge.getAttribute("d"), entry.reverse) : "";
     });
 
     control("step").textContent = `Step ${index + 1} of ${states.length}`;

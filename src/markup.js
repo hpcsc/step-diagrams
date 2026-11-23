@@ -1,9 +1,10 @@
 const fs = require("fs");
 const path = require("path");
 
-const esc = t => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const { esc, stepStates, partState, listItemsSvg, dotSvg } = require("./steps");
+
 const css = fs.readFileSync(path.join(__dirname, "style.css"), "utf8");
-const runtime = fs.readFileSync(path.join(__dirname, "runtime.js"), "utf8");
+const runtime = [esc, stepStates, partState, listItemsSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + fs.readFileSync(path.join(__dirname, "runtime.js"), "utf8");
 
 function frameHtml(f) {
   const id = f.id ? ` data-id="${esc(f.id)}"` : "";
