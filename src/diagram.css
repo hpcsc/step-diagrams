@@ -1,3 +1,4 @@
+svg.diagram { color: var(--fg); }
 .diagram text { font-family: var(--sans); fill: var(--fg); font-size: 12px; }
 .diagram .t-small { fill: var(--muted); font-size: 11px; }
 .diagram .t-muted { fill: var(--muted); }

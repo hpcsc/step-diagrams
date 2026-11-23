@@ -20,7 +20,7 @@ section { display: grid; gap: 14px; min-width: 0; }
 figure { margin: 0; display: grid; gap: 12px; min-width: 0; }
 figcaption { color: var(--muted); font-size: 14px; max-width: 72ch; }
 .scroll { overflow-x: auto; }
-.scroll svg { display: block; width: 100%; min-width: 780px; height: auto; color: var(--fg); }
+.scroll svg { display: block; width: 100%; min-width: 780px; height: auto; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; }
 .legend div { display: flex; align-items: center; gap: 10px; }

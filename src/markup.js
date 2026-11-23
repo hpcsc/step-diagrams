@@ -9,50 +9,108 @@ const diagramCss = readSource("diagram.css");
 const css = tokensCss + readSource("page.css") + diagramCss;
 const runtime = [esc, stepStates, partState, listItemsSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
 
-function frameHtml(f) {
-  const id = f.id ? ` data-id="${esc(f.id)}"` : "";
-  const label = f.label ? `\n      <text x="${f.x + 14}" y="${f.y + 20}" class="t-label" style="font-size:12px"${id}>${esc(f.label)}</text>` : "";
-  return `\n      <rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="${f.rx ?? 10}" class="${f.style || "panel"}"${id}/>${label}`;
+const STATE_CLASSES = ["active", "failed", "stopped", "filled"];
+
+function partAttributes(view, id, optional = false) {
+  if (!view.state) return { classes: "", data: id ? ` data-id="${esc(id)}"` : "" };
+  if (!id) return { classes: "", data: "" };
+  const part = partState(view.state, id, optional);
+  if (part.hidden) return null;
+  return { classes: STATE_CLASSES.filter(name => part[name]).map(name => " " + name).join(""), data: "" };
 }
 
-function boxHtml(b) {
+function textSlot(view, id, value) {
+  if (!id) return { data: "", value };
+  if (!view.state) return { data: ` data-text="${esc(id)}" data-value="${esc(value)}"`, value };
+  return { data: "", value: view.state.texts[id] ?? value };
+}
+
+function frameSvg(f, view) {
+  const part = partAttributes(view, f.id);
+  if (!part) return "";
+  const label = f.label ? `\n      <text x="${f.x + 14}" y="${f.y + 20}" class="t-label${part.classes}" style="font-size:12px"${part.data}>${esc(f.label)}</text>` : "";
+  return `\n      <rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="${f.rx ?? 10}" class="${f.style || "panel"}${part.classes}"${part.data}/>${label}`;
+}
+
+function boxSvg(b, view) {
+  const part = partAttributes(view, b.id);
+  if (!part) return "";
   const h = b.h || 48, hasSub = b.sub !== undefined || b.subId;
-  const classes = ["box", b.style].filter(Boolean).join(" ");
+  const classes = ["box", b.style].filter(Boolean).join(" ") + part.classes;
   const tx = b.center ? b.x + b.w / 2 : b.x + 10;
   const anchor = b.center ? ' text-anchor="middle"' : "";
   const titleY = b.center ? (hasSub ? b.y + h / 2 - 3 : b.y + h / 2 + 4) : (hasSub ? b.y + 20 : b.y + h / 2 + 4);
   const subY = b.center ? b.y + h / 2 + 13 : b.y + 37;
-  const dyn = (id, value) => (id ? ` data-id="${esc(id)}" data-text="${esc(id)}" data-value="${esc(value)}"` : "");
-  const title = `<text x="${tx}" y="${titleY}" class="box-title"${anchor}${dyn(b.titleId, b.title)}>${esc(b.title)}</text>`;
-  const sub = hasSub ? `<text x="${tx}" y="${subY}" class="box-sub"${anchor}${dyn(b.subId, b.sub)}>${esc(b.sub)}</text>` : "";
-  return `\n      <g class="${classes}" data-id="${esc(b.id)}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}" rx="7"/>${title}${sub}</g>`;
+  const line = (id, value, y, cls) => {
+    const linePart = partAttributes(view, id);
+    if (!linePart) return "";
+    const slot = textSlot(view, id, value);
+    return `<text x="${tx}" y="${y}" class="${cls}${linePart.classes}"${anchor}${linePart.data}${slot.data}>${esc(slot.value)}</text>`;
+  };
+  const sub = hasSub ? line(b.subId, b.sub, subY, "box-sub") : "";
+  return `\n      <g class="${classes}"${part.data}><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}" rx="7"/>${line(b.titleId, b.title, titleY, "box-title")}${sub}</g>`;
 }
 
-function textHtml(t) {
+function textSvg(t, view) {
+  const part = partAttributes(view, t.id);
+  if (!part) return "";
   const anchor = t.anchor ? ` text-anchor="${t.anchor}"` : "";
   const place = t.rotate ? `transform="translate(${t.x} ${t.y}) rotate(${t.rotate})"` : `x="${t.x}" y="${t.y}"`;
-  const dyn = t.id ? ` data-id="${esc(t.id)}" data-text="${esc(t.id)}" data-value="${esc(t.value)}"` : "";
-  return `\n      <text ${place} class="t-${t.style || "small"}"${anchor}${dyn}>${esc(t.value)}</text>`;
+  const slot = textSlot(view, t.id, t.value);
+  return `\n      <text ${place} class="t-${t.style || "small"}${part.classes}"${anchor}${part.data}${slot.data}>${esc(slot.value)}</text>`;
 }
 
-function listHtml(l) {
-  return `\n      <g data-id="${esc(l.id)}" data-list="${esc(l.id)}" data-x="${l.x}" data-y="${l.y}" data-gap="${l.gap || 18}" data-style="${l.style || "list"}" data-empty="${esc(l.empty)}"></g>`;
+function listSvg(l, view) {
+  const list = { x: l.x, y: l.y, gap: l.gap || 18, style: l.style || "list", empty: l.empty };
+  if (!view.state) {
+    return `\n      <g data-id="${esc(l.id)}" data-list="${esc(l.id)}" data-x="${list.x}" data-y="${list.y}" data-gap="${list.gap}" data-style="${list.style}" data-empty="${esc(list.empty)}"></g>`;
+  }
+  if (!partAttributes(view, l.id)) return "";
+  return `\n      <g>${listItemsSvg(view.state.lists[l.id] || [], list)}</g>`;
 }
 
-function arrowHtml(a, prefix) {
-  const marker = `url(#${prefix}-head)`;
+function arrowSvg(a, view) {
+  const part = partAttributes(view, a.id, a.optional);
+  if (!part) return "";
   const labels = (a.labels || []).map(l => {
+    const labelPart = partAttributes(view, l.id);
+    if (!labelPart) return "";
     const anchor = l.anchor ? ` text-anchor="${l.anchor}"` : "";
-    const dyn = l.id ? ` data-id="${esc(l.id)}" data-text="${esc(l.id)}" data-value="${esc(l.text)}"` : "";
-    return `<text x="${l.x}" y="${l.y}"${anchor}${dyn}>${esc(l.text)}</text>`;
+    const classes = labelPart.classes ? ` class="${labelPart.classes.trim()}"` : "";
+    const slot = textSlot(view, l.id, l.text);
+    return `<text x="${l.x}" y="${l.y}"${classes}${anchor}${labelPart.data}${slot.data}>${esc(slot.value)}</text>`;
   }).join("");
-  const optional = a.optional ? ' data-optional="true" hidden' : "";
-  return `\n      <g class="arrow" data-id="${esc(a.id)}" data-arrow${optional}><path d="${a.path}" class="edge${a.dashed ? " dashed" : ""}" marker-end="${marker}"${a.both ? ` marker-start="${marker}"` : ""}/>${labels}<g class="dots"></g></g>`;
+  const edgeClass = "edge" + (a.dashed ? " dashed" : "");
+  const head = name => `url(#${view.prefix}-${name})`;
+  if (!view.state) {
+    const optional = a.optional ? ' data-optional="true" hidden' : "";
+    return `\n      <g class="arrow" data-id="${esc(a.id)}" data-arrow${optional}><path d="${a.path}" class="${edgeClass}" marker-end="${head("head")}"${a.both ? ` marker-start="${head("head")}"` : ""}/>${labels}<g class="dots"></g></g>`;
+  }
+  const entry = view.state.active.find(e => e.id === a.id);
+  const target = entry ? (entry.reverse ? "start" : "end") : null;
+  const ends = a.both ? ["end", "start"] : [target || "end"];
+  const markers = ends.map(end => ` marker-${end}="${head(end === target ? "head-active" : "head")}"`).join("");
+  const dots = view.dots && entry ? `<g class="dots">${dotSvg(a.path, entry.reverse)}</g>` : "";
+  return `\n      <g class="arrow${part.classes}"><path d="${a.path}" class="${edgeClass}"${markers}/>${labels}${dots}</g>`;
+}
+
+function markersSvg(prefix) {
+  const marker = (name, cls) => `<marker id="${prefix}-${name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="${cls}"/></marker>`;
+  return `<defs>${marker("head", "head")}${marker("head-active", "head-active")}</defs>`;
+}
+
+function drawingSvg(d, view) {
+  return [
+    ...(d.frames || []).map(f => frameSvg(f, view)),
+    ...(d.boxes || []).map(b => boxSvg(b, view)),
+    ...(d.texts || []).map(t => textSvg(t, view)),
+    ...(d.lists || []).map(l => listSvg(l, view)),
+    ...(d.arrows || []).map(a => arrowSvg(a, view)),
+  ].join("");
 }
 
 function diagramHtml(d) {
   const prefix = "d-" + d.id;
-  const marker = (name, cls) => `<marker id="${prefix}-${name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="${cls}"/></marker>`;
   const json = JSON.stringify(d.steps).replace(/</g, "\\u003c");
   return `
 <div class="diagram-player" id="${prefix}" data-diagram>
@@ -73,11 +131,11 @@ function diagramHtml(d) {
   </div>
   <div class="scroll">
     <svg class="diagram" viewBox="0 0 ${d.width} ${d.height}" role="img" aria-label="${esc(d.label)}">
-      <defs>${marker("head", "head")}${marker("head-active", "head-active")}</defs>${(d.frames || []).map(frameHtml).join("")}${(d.boxes || []).map(boxHtml).join("")}${(d.texts || []).map(textHtml).join("")}${(d.lists || []).map(listHtml).join("")}${(d.arrows || []).map(a => arrowHtml(a, prefix)).join("")}
+      ${markersSvg(prefix)}${drawingSvg(d, { prefix, state: null })}
     </svg>
   </div>
   <script type="application/json">${json}</script>
 </div>`;
 }
 
-module.exports = { diagramHtml, css, diagramCss, runtime, esc };
+module.exports = { diagramHtml, drawingSvg, markersSvg, css, diagramCss, runtime, esc };

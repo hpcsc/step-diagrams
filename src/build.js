@@ -32,14 +32,14 @@ function blockHtml(block, dir) {
 
 const blocksHtml = (blocks, dir) => blocks.map(b => blockHtml(b, dir)).join("\n");
 
-function diagramsOf(page) {
+function diagramsOf(input) {
+  const page = asPage(input);
   const blocks = page.tabs ? page.tabs.flatMap(t => t.blocks) : page.blocks || [];
   return blocks.filter(b => b.diagram).map(b => b.diagram);
 }
 
 function check(input) {
-  const page = asPage(input);
-  const diagrams = diagramsOf(page);
+  const diagrams = diagramsOf(input);
   const ids = diagrams.map(d => d.id);
   const problems = ids.filter((id, i) => ids.indexOf(id) !== i).map(id => `the diagram id "${id}" is used twice on the page`);
   return problems.concat(diagrams.flatMap(checkDiagram));
@@ -69,4 +69,4 @@ ${css}${page.css || ""}
   return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n${head}\n</head>\n<body>\n${main}</body>\n</html>\n`;
 }
 
-module.exports = { build, check, isDiagram };
+module.exports = { build, check, diagramsOf, isDiagram };

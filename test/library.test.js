@@ -1,11 +1,19 @@
 const test = require("node:test");
 const assert = require("node:assert");
+const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const { build, check } = require("../src/build");
 const { pathPoints } = require("../src/check");
 const { stepStates, partState } = require("../src/steps");
+const { stepSvg, wrap } = require("../src/svg");
 
 const examples = path.join(__dirname, "..", "examples");
+const cli = path.join(__dirname, "..", "cli.js");
+const hello = path.join(examples, "hello", "diagram.js");
+const run = (...args) => execFileSync(process.execPath, [cli, ...args], { stdio: "pipe" }).toString();
+const tempFolder = () => fs.mkdtempSync(path.join(os.tmpdir(), "step-diagrams-"));
 const small = () => ({
   id: "small",
   width: 400,
@@ -122,5 +130,73 @@ test("stepStates", async t => {
     const [first] = stepStates(steps);
     assert.strictEqual(partState(first, "x", true).hidden, true);
     assert.strictEqual(partState(first, "a", true).hidden, false);
+  });
+});
+
+test("stepSvg", async t => {
+  await t.test("draws the state of the step, with no page script and no CSS variables", () => {
+    const svg = stepSvg(small(), 1);
+    assert.match(svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/);
+    assert.match(svg, /<g class="box active"><rect x="20"/);
+    assert.match(svg, /marker-end="url\(#d-small-head-active\)"/);
+    assert.doesNotMatch(svg, /data-|var\(--/);
+  });
+
+  await t.test("a step sets the text of a slot, and a hidden part is left out", () => {
+    const d = small();
+    Object.assign(d.boxes[1], { sub: "waits", subId: "b-sub" });
+    d.steps.push({ text: "B works.", texts: { "b-sub": "works" }, hidden: ["a", "ab"] });
+    const svg = stepSvg(d, 2);
+    assert.match(svg, />works</);
+    assert.doesNotMatch(svg, />A<|M140 64 H260/);
+  });
+
+  await t.test("an arrow that the step runs backwards has its active head at the start", () => {
+    const d = small();
+    d.steps[0].active = ["ab<"];
+    assert.match(stepSvg(d, 1), /<path d="M140 64 H260" class="edge" marker-start="url\(#d-small-head-active\)"\/>/);
+  });
+
+  await t.test("the caption holds the step number, the phase and the text", () => {
+    const svg = stepSvg(small(), 1, { caption: true });
+    assert.match(svg, /Step 1 of 1<tspan dx="14" class="caption-phase">ONE<\/tspan>/);
+    assert.match(svg, /class="caption-text">A sends to B\.</);
+  });
+
+  await t.test("each step of a diagram has the same height, also with captions of different lengths", () => {
+    const d = small();
+    d.steps.push({ text: "B answers. ".repeat(40) });
+    const height = svg => Number(svg.match(/height="([0-9.]+)"/)[1]);
+    assert.strictEqual(height(stepSvg(d, 1, { caption: true })), height(stepSvg(d, 2, { caption: true })));
+  });
+
+  await t.test("the dark theme draws on the dark background", () => {
+    assert.match(stepSvg(small(), 1, { theme: "dark" }), /<rect width="100%" height="100%" fill="#10141b"\/>/);
+  });
+
+  await t.test("a step that does not exist is refused", () => {
+    assert.throws(() => stepSvg(small(), 2), /small has no step 2: its steps are 1 to 1/);
+  });
+
+  await t.test("a long caption breaks into lines at spaces", () => {
+    assert.deepStrictEqual(wrap("aa bb cc dd", 5), ["aa bb", "cc dd"]);
+  });
+});
+
+test("the command line", async t => {
+  await t.test("svg --all writes one file for each step", () => {
+    const out = tempFolder();
+    run("svg", hello, "--all", "-o", out);
+    assert.deepStrictEqual(fs.readdirSync(out).sort(), ["hello-01.svg", "hello-02.svg", "hello-03.svg", "hello-04.svg"]);
+  });
+
+  await t.test("svg --step writes the file of that step only", () => {
+    const out = tempFolder();
+    run("svg", hello, "--step", "3", "-o", out);
+    assert.deepStrictEqual(fs.readdirSync(out), ["hello-03.svg"]);
+  });
+
+  await t.test("svg needs --step or --all", () => {
+    assert.throws(() => run("svg", hello), /give --step <n> or --all/);
   });
 });

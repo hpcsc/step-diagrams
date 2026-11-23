@@ -76,12 +76,32 @@ When the page opens, the first diagram plays. On a page with tabs, the first dia
 ```sh
 node cli.js build <page-or-diagram.js> [-o out.html] [--fragment] [--strict]
 node cli.js check <page-or-diagram.js>
+node cli.js svg <page-or-diagram.js> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--strict] [-o folder]
 ```
 
 - `build` writes one HTML file that opens on its own.
 - `--fragment` leaves out `<html>`, `<head>` and `<body>`, for a host that adds them.
-- `--strict` stops the build when the check finds a problem.
+- `--strict` stops the command when the check finds a problem.
 - `check` prints each problem and exits with code 1 when it finds one.
+- `svg` writes images for slides and documents. See the next section.
+
+## Images for slides and documents
+
+`svg` writes one SVG file for each step. Each file shows the drawing in the state of its step, and needs no script.
+
+```sh
+node cli.js svg examples/hello/diagram.js --all --caption -o images
+```
+
+- `--step 3` writes step 3 only. `--all` writes every step.
+- A page holds more than one diagram, and `svg` writes the steps of each one. `--diagram <id>` writes only that diagram.
+- `--caption` writes the step number, the phase, the text and the status under the drawing. Without it, the image holds the drawing only, and the text can go in the document or in the notes of the slide.
+- `--theme dark` uses the dark colours. The default is `light`.
+- The files are `<folder>/<diagram id>-<step>.svg`, for example `images/hello-03.svg`. Without `-o`, the folder is `dist/<name of the folder of the file>`.
+
+A still image has no moving dot. The arrowhead at the end where the message arrives has the accent colour, so the direction stays clear, also for an arrow that a step runs backwards.
+
+The SVG loads IBM Plex from Google Fonts when it opens in a browser on its own. In an `<img>` tag, and in tools that cannot load fonts from the internet, it uses the fallback fonts, so a text can be a little wider.
 
 ## What the check finds
 
@@ -98,8 +118,9 @@ The text widths are estimates. A title that the check accepts can still be a few
 ## Use from code
 
 ```js
-const { build, check } = require("step-diagrams");
+const { build, check, stepSvg } = require("step-diagrams");
 const html = build(require("./page.js"), { dir: __dirname });
+const svg = stepSvg(require("./diagram.js"), 3, { theme: "light", caption: true });
 ```
 
 ## Use with Claude

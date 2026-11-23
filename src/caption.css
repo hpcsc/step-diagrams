@@ -1,0 +1,5 @@
+.diagram .caption-step { font-family: var(--mono); font-size: 13px; fill: var(--muted); }
+.diagram .caption-phase { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; fill: var(--accent); }
+.diagram .caption-phase.warning { fill: var(--warn); }
+.diagram .caption-text { font-size: 15px; }
+.diagram .caption-status { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); }
