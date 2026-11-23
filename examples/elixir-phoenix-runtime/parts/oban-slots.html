@@ -1,0 +1,24 @@
+<section>
+  <h2>Slots in one deployment</h2>
+  <p>The limit in the config applies to each node. Each deployment runs 2 nodes, so the deployment has two times the slots. <code>Oban.Engines.Basic</code> has no limit across the cluster.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Queue</th><th class="n">Limit on each node</th><th class="n">Slots for 2 nodes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>ingestion</code></td><td class="n">2</td><td class="n">4</td></tr>
+        <tr><td><code>reporting</code></td><td class="n">1</td><td class="n">2</td></tr>
+        <tr><td><code>webhooks</code></td><td class="n">2</td><td class="n">4</td></tr>
+        <tr><td><code>dialing</code></td><td class="n">2</td><td class="n">4</td></tr>
+        <tr><td><code>call_events</code></td><td class="n">1</td><td class="n">2</td></tr>
+        <tr><td><code>call_scheduling</code></td><td class="n">1</td><td class="n">2</td></tr>
+        <tr><td><code>media</code></td><td class="n">2</td><td class="n">4</td></tr>
+        <tr><td><code>maintenance</code></td><td class="n">2</td><td class="n">4</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>All queues</td><td class="n">13</td><td class="n">26</td></tr>
+      </tfoot>
+    </table>
+  </div>
+</section>

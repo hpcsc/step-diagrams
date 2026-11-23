@@ -1,0 +1,50 @@
+<section>
+    <h2>The life of one tab</h2>
+    <figure>
+      <div class="scroll">
+        <svg class="diagram" viewBox="0 0 1000 300" role="img" aria-label="The page request keeps nothing. The LiveView process on node B lives from the connect until node B stops. A new process starts on node A, and Postgres keeps the data the whole time.">
+          <text x="280" y="26" text-anchor="middle" class="t-label">1 · page request</text>
+          <text x="280" y="42" text-anchor="middle" class="t-small">full HTML, no process</text>
+          <text x="430" y="26" text-anchor="middle" class="t-label">2 · connect</text>
+          <text x="430" y="42" text-anchor="middle" class="t-small">a process starts on node B</text>
+          <text x="580" y="26" text-anchor="middle" class="t-label">3 · live</text>
+          <text x="580" y="42" text-anchor="middle" class="t-small">messages and events</text>
+          <text x="730" y="26" text-anchor="middle" class="t-label">4 · node B stops</text>
+          <text x="730" y="42" text-anchor="middle" class="t-small">process and assigns lost</text>
+          <text x="880" y="26" text-anchor="middle" class="t-label">5 · reconnect</text>
+          <text x="880" y="42" text-anchor="middle" class="t-small">a new process on node A</text>
+
+            <line x1="20" y1="56" x2="980" y2="56" class="rule"/>
+          <text x="20" y="86" class="t-label">Browser tab</text>
+          <text x="20" y="102" class="t-small">what the user sees</text>
+          <text x="280" y="92" text-anchor="middle" class="t-mono">loading, then HTML</text>
+          <text x="430" y="92" text-anchor="middle" class="t-mono t-muted">connecting</text>
+          <text x="580" y="92" text-anchor="middle" class="t-mono t-accent">live</text>
+          <text x="730" y="92" text-anchor="middle" class="t-mono t-failed">reconnecting</text>
+          <text x="880" y="92" text-anchor="middle" class="t-mono t-accent">live</text>
+
+            <line x1="20" y1="120" x2="980" y2="120" class="rule"/>
+          <text x="20" y="150" class="t-label">Node A</text>
+          <text x="20" y="166" class="t-small">a request, then a process</text>
+          <rect x="238" y="136" width="84" height="30" rx="6" class="panel"/>
+          <text x="280" y="156" text-anchor="middle" class="t-small">request</text>
+          <rect x="830" y="136" width="160" height="30" rx="6" class="solid"/>
+          <text x="910" y="156" text-anchor="middle" class="t-ink">LiveView process</text>
+
+            <line x1="20" y1="184" x2="980" y2="184" class="rule"/>
+          <text x="20" y="214" class="t-label">Node B</text>
+          <text x="20" y="230" class="t-small">the process of the tab</text>
+          <rect x="390" y="200" width="340" height="30" rx="6" class="solid"/>
+          <text x="560" y="220" text-anchor="middle" class="t-ink">LiveView process: the assigns live here</text>
+          <text x="742" y="220" class="t-small">stops</text>
+
+            <line x1="20" y1="248" x2="980" y2="248" class="rule"/>
+          <text x="20" y="276" class="t-label">Postgres</text>
+          <text x="20" y="292" class="t-small">physical · durable</text>
+          <rect x="210" y="262" width="780" height="26" rx="6" class="panel"/>
+          <text x="600" y="280" text-anchor="middle" class="t-small">the session and the data rows stay</text>
+        </svg>
+      </div>
+      <figcaption>The page request keeps nothing. The process on node B lives from the connect until its node stops, and its assigns do not move to node A. The new process reads the URL and the database again.</figcaption>
+    </figure>
+  </section>

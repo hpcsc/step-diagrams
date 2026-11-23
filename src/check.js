@@ -1,0 +1,104 @@
+const CHAR_WIDTH = { small: 5.7, muted: 6.2, label: 7.0, title: 8.1, mono: 7.2, code: 7.9, head: 7.0, "mono-small": 6.3, list: 6.3, accent: 6.4, done: 6.4, failed: 6.4 };
+const BOX_TITLE = 7.0, BOX_SUB = 5.6, FRAME_LABEL = 6.6;
+
+function pathPoints(d) {
+  const tokens = d.trim().split(/[\s,]+|(?=[A-Za-z])/).filter(Boolean);
+  const points = [];
+  let x = 0, y = 0, command = "M";
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (/^[A-Za-z]/.test(token)) {
+      command = token[0];
+      const rest = token.slice(1);
+      if (rest) tokens.splice(i + 1, 0, rest);
+      continue;
+    }
+    if (command === "M" || command === "L") { x = +token; y = +tokens[++i]; }
+    else if (command === "H") x = +token;
+    else if (command === "V") y = +token;
+    else throw new Error(`path command ${command} is not supported: use M, H, V or L`);
+    points.push([x, y]);
+  }
+  return points;
+}
+
+const inside = (p, r, pad) => p[0] > r.x - pad && p[0] < r.x + r.w + pad && p[1] > r.y - pad && p[1] < r.y + r.h + pad;
+
+function segmentCrosses(a, b, r) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.ceil(length / 2));
+  for (let i = 0; i <= n; i++) {
+    const p = [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n];
+    if (inside(p, r, -2)) return true;
+  }
+  return false;
+}
+
+function textRect(t, value, width) {
+  const w = String(value ?? "").length * width;
+  const x = t.anchor === "middle" ? t.x - w / 2 : t.anchor === "end" ? t.x - w : t.x;
+  return { x, y: t.y - 10, w, h: 13 };
+}
+
+function checkDiagram(d) {
+  const problems = [];
+  const say = message => problems.push(`${d.id}: ${message}`);
+  const elementIds = new Set(), textIds = new Set(), listIds = new Set();
+  const addId = (id, kind) => {
+    if (!id) return;
+    if (elementIds.has(id)) say(`the id "${id}" is used twice`);
+    elementIds.add(id);
+    if (kind === "text") textIds.add(id);
+    if (kind === "list") listIds.add(id);
+  };
+  for (const f of d.frames || []) addId(f.id);
+  for (const b of d.boxes || []) { addId(b.id); addId(b.titleId, "text"); addId(b.subId, "text"); }
+  for (const t of d.texts || []) addId(t.id, "text");
+  for (const l of d.lists || []) addId(l.id, "list");
+  for (const a of d.arrows || []) { addId(a.id); for (const l of a.labels || []) addId(l.id, "text"); }
+
+  const inView = r => r.x >= 0 && r.y >= 0 && r.x + r.w <= d.width + 0.5 && r.y + r.h <= d.height + 0.5;
+  for (const f of d.frames || []) if (!inView(f)) say(`frame ${f.id || f.label} is outside the drawing`);
+  for (const b of d.boxes || []) if (!inView({ ...b, h: b.h || 48 })) say(`box ${b.id} is outside the drawing`);
+
+  (d.steps || []).forEach((s, i) => {
+    const where = `step ${i + 1}`;
+    for (const key of ["failed", "stopped", "hidden", "filled"]) for (const id of s[key] || []) if (!elementIds.has(id)) say(`${where}: ${key} names "${id}", which is not an element`);
+    for (const entry of s.active || []) { const id = entry.replace(/<$/, ""); if (!elementIds.has(id)) say(`${where}: active names "${id}", which is not an element`); }
+    for (const id of Object.keys(s.texts || {})) if (!textIds.has(id)) say(`${where}: texts names "${id}", which is not a text`);
+    for (const id of Object.keys(s.lists || {})) if (!listIds.has(id)) say(`${where}: lists names "${id}", which is not a list`);
+    if (!s.text) say(`${where} has no text`);
+  });
+
+  const values = id => [...new Set((d.steps || []).map(s => (s.texts || {})[id]).filter(v => v !== undefined))];
+  for (const b of d.boxes || []) {
+    const room = b.center ? b.w - 6 : b.w - 16;
+    for (const title of [b.title, ...(b.titleId ? values(b.titleId) : [])]) if (String(title ?? "").length * BOX_TITLE > room) say(`box ${b.id}: the title "${title}" is too long for its width`);
+    for (const sub of [b.sub, ...(b.subId ? values(b.subId) : [])]) if (sub && String(sub).length * BOX_SUB > room) say(`box ${b.id}: the text "${sub}" is too long for its width`);
+  }
+
+  const boxes = (d.boxes || []).map(b => ({ ...b, h: b.h || 48 }));
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) say(`boxes ${a.id} and ${b.id} overlap`);
+  }
+
+  const obstacles = [
+    ...boxes.map(b => ({ name: `box ${b.id}`, ...b })),
+    ...(d.frames || []).filter(f => (f.style || "panel") === "panel").map(f => ({ name: `panel ${f.id || f.label}`, ...f })),
+    ...(d.texts || []).filter(t => !t.id && !t.rotate).map(t => ({ name: `the text "${t.value}"`, ...textRect(t, t.value, CHAR_WIDTH[t.style || "small"] || 6) })),
+    ...(d.frames || []).filter(f => f.label).map(f => ({ name: `the label "${f.label}"`, ...textRect({ x: f.x + 14, y: f.y + 20 }, f.label, FRAME_LABEL) })),
+  ];
+  for (const a of d.arrows || []) {
+    if (a.crossingAllowed) continue;
+    let points;
+    try { points = pathPoints(a.path); } catch (e) { say(`arrow ${a.id}: ${e.message}`); continue; }
+    const start = points[0], end = points[points.length - 1];
+    for (const o of obstacles) {
+      if (inside(start, o, 3) || inside(end, o, 3)) continue;
+      for (let i = 1; i < points.length; i++) if (segmentCrosses(points[i - 1], points[i], o)) { say(`arrow ${a.id} crosses ${o.name}`); break; }
+    }
+  }
+  return problems;
+}
+
+module.exports = { checkDiagram, pathPoints };

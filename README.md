@@ -1,0 +1,126 @@
+# step-diagrams
+
+Diagrams that play step by step. You write a diagram as plain data: boxes, frames, arrows and a list of steps. The library builds one HTML file that opens in any browser. Each step lights the active boxes, moves a dot along the active arrows, and changes the texts that you name.
+
+Use it to show how a mechanism works over time: a request through a pipeline, a job through a queue, a crash through a supervision tree.
+
+The library needs Node 18 or later. It has no dependencies.
+
+## Quick start
+
+1. Copy `examples/hello/diagram.js` and change it.
+2. Check it:
+
+   ```sh
+   node cli.js check my-diagram.js
+   ```
+
+3. Build it:
+
+   ```sh
+   node cli.js build my-diagram.js -o my-diagram.html
+   ```
+
+4. Open `my-diagram.html` in a browser. Play, Previous and Next move through the steps.
+
+## A diagram
+
+```js
+module.exports = {
+  id: "hello",
+  width: 760,
+  height: 230,
+  label: "A browser sends a request to a server, and the response goes back.",
+  boxes: [
+    { id: "browser", x: 30, y: 90, w: 160, title: "Browser", sub: "GET /users/1" },
+    { id: "server", x: 290, y: 90, w: 180, title: "Server", sub: "waits", subId: "server-status" },
+  ],
+  arrows: [{ id: "request", path: "M190 106 H290" }],
+  steps: [
+    { phase: "Request", text: "The browser sends GET /users/1.", active: ["request", "browser"], texts: { "server-status": "gets the request" } },
+  ],
+};
+```
+
+- You place each part with coordinates in the `viewBox` of the drawing.
+- `active` names the boxes, frames and arrows of one step. An active arrow carries a moving dot.
+- `texts` and `lists` change the content of the parts that you named with an id.
+- `failed`, `stopped`, `hidden` and `filled` change how a part looks. These four, `texts` and `lists` carry over to the next steps until a step changes them.
+
+[`docs/format.md`](docs/format.md) describes every field.
+
+## A page
+
+A page holds one or more diagrams, with HTML around them. A page can also have tabs.
+
+```js
+module.exports = {
+  title: "Elixir and Phoenix Runtime",
+  intro: "The parts of a Phoenix app that run on each node.",
+  tabs: [
+    { id: "oban", label: "Oban", blocks: [{ diagram: require("./diagrams/oban"), title: "One deployment", caption: "…" }] },
+  ],
+};
+```
+
+A block is one of:
+- a diagram
+- a fixed piece of HTML, inline or from a file
+- a legend
+- a list of facts
+
+When the page opens, the first diagram plays. On a page with tabs, the first diagram of the open tab plays, and a change of tab pauses the others.
+
+## The command line
+
+```sh
+node cli.js build <page-or-diagram.js> [-o out.html] [--fragment] [--strict]
+node cli.js check <page-or-diagram.js>
+```
+
+- `build` writes one HTML file that opens on its own.
+- `--fragment` leaves out `<html>`, `<head>` and `<body>`, for a host that adds them.
+- `--strict` stops the build when the check finds a problem.
+- `check` prints each problem and exits with code 1 when it finds one.
+
+## What the check finds
+
+- an id that two parts share
+- a step that names a part that does not exist
+- a step without text
+- a box or frame outside the drawing
+- two boxes that overlap
+- a title or a text too long for its box, also for the values that the steps set
+- an arrow that crosses a box, a solid panel, a fixed text or a frame label, when it does not start or end there
+
+The text widths are estimates. A title that the check accepts can still be a few pixels too long, so look at the result once.
+
+## Use from code
+
+```js
+const { build, check } = require("step-diagrams");
+const html = build(require("./page.js"), { dir: __dirname });
+```
+
+## Use with Claude
+
+[`skill/step-diagrams/SKILL.md`](skill/step-diagrams/SKILL.md) tells Claude when to draw a step diagram and how. To install it, link the folder into your skills folder:
+
+```sh
+ln -s "$PWD/skill/step-diagrams" ~/.claude/skills/step-diagrams
+```
+
+## Examples
+
+| Folder | What it shows |
+|---|---|
+| `examples/hello` | the smallest useful diagram |
+| `examples/elixir-phoenix-runtime` | ten tabs: Oban, LiveView, supervision, GenServer, the Ecto pool, config, tasks, telemetry, Plug and LiveComponents |
+
+`npm run examples` builds both into `dist/`. `npm test` runs the tests.
+
+The Oban and LiveView diagrams compute their steps in code, from a model of jobs or of page states. The output is still plain step data, so a diagram file can be data, code, or both.
+
+## The legacy folder
+
+`legacy/` holds the scripts that the examples came from, before the move to this format. Delete it once the examples look right to you.

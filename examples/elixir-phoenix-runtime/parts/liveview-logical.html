@@ -1,0 +1,19 @@
+<section>
+    <h2>What is logical and what is physical</h2>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Part</th><th>What it is</th><th>Logical or physical</th><th>Where and how long</th></tr></thead>
+        <tbody>
+          <tr><td>LiveView module</td><td>The code of a page: <code>mount</code>, <code>handle_params</code>, <code>handle_event</code>, <code>handle_info</code> and <code>render</code></td><td>Logical: code</td><td>In the release on each node</td></tr>
+          <tr><td>Route and <code>live_session</code></td><td>The router entry that names the module, and the <code>on_mount</code> hooks of a group of routes</td><td>Logical: config</td><td>In the router</td></tr>
+          <tr><td>Page request</td><td>One HTTP request that runs the first mount and returns full HTML</td><td>Physical, but short</td><td>Nothing of the page stays after the response</td></tr>
+          <tr><td>Websocket</td><td>One connection from one browser tab</td><td>Physical</td><td>On one node, until the tab closes or the node stops</td></tr>
+          <tr><td>LiveView process</td><td>One process for each LiveView on the open page</td><td>Physical</td><td>On the node of the websocket, while the socket is open</td></tr>
+          <tr><td>Assigns</td><td>The state of the page</td><td>Physical: memory of that process</td><td>Lost when the process stops</td></tr>
+          <tr><td>Subscription</td><td>The process listens to a PubSub topic</td><td>Physical: an entry in PubSub on that node</td><td>Removed when the process stops</td></tr>
+          <tr><td>LiveComponent</td><td>A part of the page with its own state and events</td><td>Logical: it runs inside its parent process</td><td>No process of its own</td></tr>
+          <tr><td>Hook</td><td>An <code>on_mount</code> or <code>attach_hook</code> function</td><td>Logical: code</td><td>Runs inside the request or the LiveView process</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>

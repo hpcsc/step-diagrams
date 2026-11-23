@@ -1,0 +1,16 @@
+<section>
+    <h2>The two mounts</h2>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th></th><th>First mount: the page request</th><th>Second mount: the websocket</th></tr></thead>
+        <tbody>
+          <tr><td>Runs in</td><td>The process of one HTTP request, on any node</td><td>A new LiveView process, on the node of the socket</td></tr>
+          <tr><td><code>connected?/1</code></td><td><code>false</code></td><td><code>true</code></td></tr>
+          <tr><td>Sends</td><td>Full HTML, so the page shows before any JavaScript runs</td><td>The rendered page, and after that only diffs</td></tr>
+          <tr><td>Subscriptions</td><td>None. The process does not stay, so it cannot receive a message.</td><td>Yes. The process stays and receives messages.</td></tr>
+          <tr><td>Data reads</td><td>Yes. <code>mount</code> and <code>handle_params</code> run.</td><td>Yes, again. Heavy reads run twice, unless the code reads them only when connected.</td></tr>
+          <tr><td>After it</td><td>Nothing of the page stays</td><td>The process lives until the socket closes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>

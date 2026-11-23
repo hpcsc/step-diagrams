@@ -1,0 +1,50 @@
+<section>
+  <h2>The life of row 104</h2>
+  <figure>
+    <div class="scroll">
+      <svg class="diagram" viewBox="0 0 1000 272" role="img" aria-label="Row 104 exists from insert until the Pruner deletes it. The job process exists only from the fetch until perform/1 returns. The producer counts one more used slot for that time.">
+        <text x="290" y="26" text-anchor="middle" class="t-label">1 · insert</text>
+        <text x="290" y="42" text-anchor="middle" class="t-small">Oban.insert/1 writes the row</text>
+        <text x="470" y="26" text-anchor="middle" class="t-label">2 · fetch</text>
+        <text x="470" y="42" text-anchor="middle" class="t-small">the producer takes the row</text>
+        <text x="650" y="26" text-anchor="middle" class="t-label">3 · run</text>
+        <text x="650" y="42" text-anchor="middle" class="t-small">the process calls perform/1</text>
+        <text x="830" y="26" text-anchor="middle" class="t-label">4 · return</text>
+        <text x="830" y="42" text-anchor="middle" class="t-small">perform/1 returns :ok</text>
+
+          <line x1="20" y1="56" x2="980" y2="56" class="rule"/>
+        <text x="20" y="86" class="t-label">Postgres row 104</text>
+        <text x="20" y="102" class="t-small">physical · durable</text>
+        <rect x="210" y="70" width="760" height="40" rx="6" class="panel"/>
+        <text x="290" y="95" text-anchor="middle" class="t-mono t-muted">available</text>
+        <text x="470" y="95" text-anchor="middle" class="t-mono t-accent">executing</text>
+        <text x="650" y="95" text-anchor="middle" class="t-mono t-accent">executing</text>
+        <text x="830" y="95" text-anchor="middle" class="t-mono t-done">completed</text>
+        <text x="960" y="95" text-anchor="end" class="t-small">kept 7 days</text>
+
+          <line x1="20" y1="124" x2="980" y2="124" class="rule"/>
+        <text x="20" y="154" class="t-label">ingestion producer</text>
+        <text x="20" y="170" class="t-small">Node B · counts its slots</text>
+        <rect x="222" y="142" width="136" height="32" rx="6" class="logical"/>
+        <text x="290" y="163" text-anchor="middle">1 of 2 slots used</text>
+        <rect x="402" y="142" width="136" height="32" rx="6" class="logical"/>
+        <text x="470" y="163" text-anchor="middle" class="t-accent">2 of 2 slots used</text>
+        <rect x="582" y="142" width="136" height="32" rx="6" class="logical"/>
+        <text x="650" y="163" text-anchor="middle" class="t-accent">2 of 2 slots used</text>
+        <rect x="762" y="142" width="136" height="32" rx="6" class="logical"/>
+        <text x="830" y="163" text-anchor="middle">1 of 2 slots used</text>
+
+          <line x1="20" y1="192" x2="980" y2="192" class="rule"/>
+        <text x="20" y="222" class="t-label">job process</text>
+        <text x="20" y="238" class="t-small">Node B · one BEAM process</text>
+        <text x="290" y="231" text-anchor="middle" class="t-small">no process</text>
+        <text x="458" y="231" text-anchor="end" class="t-small">starts</text>
+        <rect x="470" y="208" width="360" height="38" rx="6" class="solid"/>
+        <text x="650" y="231" text-anchor="middle" class="t-ink">Task process · IngestFile.perform/1</text>
+        <text x="842" y="231" class="t-small">stops</text>
+      </svg>
+    </div>
+    <figcaption>The row exists before the process starts and after the process stops. The slot is only a count in the producer: it goes up at the fetch and down at the return. <code>Oban.Plugins.Pruner</code> deletes the completed row after 7 days. If <code>perform/1</code> fails, the row becomes <code>retryable</code>, and a later fetch starts a new process for the next attempt.</figcaption>
+  </figure>
+  <p class="note">If Node B stops in step 3, the process stops with the VM, but row 104 stays <code>executing</code>. No producer takes an <code>executing</code> row. <code>Oban.Plugins.Lifeline</code> makes the row available again after 60 minutes.</p>
+</section>

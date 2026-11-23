@@ -1,0 +1,87 @@
+module.exports = {
+  id: "telemetry",
+  width: 1000,
+  height: 390,
+  label: "Inside the process that emits an event, telemetry.execute reads the handler table and calls handler A and then handler B. Handler B raises and is detached.",
+  frames: [
+    {x: 20, y: 20, w: 960, h: 230, label: "The process that emits the event, for example an Oban job", style: "group"},
+    {id: "tblPanel", x: 250, y: 280, w: 330, h: 96, label: ":telemetry handler table (ETS)", style: "panel"},
+  ],
+  boxes: [
+    {id: "code", x: 40, y: 70, w: 200, h: 56, title: "your code", sub: "runs the job", subId: "codes"},
+    {id: "exec", x: 280, y: 70, w: 220, h: 56, title: ":telemetry.execute/3", sub: "[:oban, :job, :stop]"},
+    {id: "hA", x: 560, y: 50, w: 200, h: 56, title: "handler A", sub: "writes a log line", subId: "hAs"},
+    {id: "hB", x: 560, y: 150, w: 200, h: 56, title: "handler B", sub: "counts a metric", subId: "hBs"},
+    {id: "back", x: 800, y: 100, w: 160, h: 56, title: "your code", sub: "goes on"},
+    {id: "attach", x: 620, y: 300, w: 340, h: 56, title: ":telemetry.attach/4", sub: "at app start, for A and B"},
+  ],
+  texts: [
+
+  ],
+  lists: [
+    {id: "tbl", x: 266, y: 326, gap: 20, empty: "no handlers"},
+  ],
+  arrows: [
+    {id: "codeExec", path: "M240 98 H280"},
+    {id: "lookup", path: "M390 126 V280"},
+    {id: "execA", path: "M500 88 H530 V78 H560"},
+    {id: "aB", path: "M660 106 V150"},
+    {id: "bBack", path: "M760 178 H780 V128 H800"},
+    {id: "attachTbl", path: "M620 328 H580"},
+  ],
+  steps: [
+    {
+      phase: "Attach",
+      text: "At app start, code calls :telemetry.attach/4 for handler A and handler B. telemetry stores them in an ETS table, by event name.",
+      status: "Runs now in: the app start",
+      active: ["attachTbl", "attach", "tblPanel"],
+      lists: {tbl: ["[:oban, :job, :stop] → A, B"]},
+    },
+    {
+      phase: "Emit",
+      text: "Later a job ends, and Oban calls :telemetry.execute/3 with the event name, the measurements and the metadata.",
+      status: "Runs now in: the job process",
+      active: ["codeExec", "code", "exec"],
+    },
+    {
+      phase: "Emit",
+      text: "telemetry reads the handlers of this event from the table. Then it calls each handler, one after the other, in this same process.",
+      status: "Runs now in: the job process",
+      active: ["lookup", "execA", "exec", "hA", "tblPanel"],
+    },
+    {
+      phase: "Emit",
+      text: "Handler A needs 300 ms, for example for a slow call to a log service. The job waits for it, because the handler runs in the process of the job.",
+      status: "Runs now in: the job process",
+      warning: true,
+      failed: ["hA"],
+      texts: {hAs: "takes 300 ms", codes: "waits"},
+    },
+    {
+      phase: "Emit",
+      text: "Handler B raises an error. telemetry catches it, detaches handler B, and logs the error. The job does not crash.",
+      status: "Runs now in: the job process",
+      warning: true,
+      active: ["aB", "tblPanel"],
+      failed: ["hB"],
+      texts: {hAs: "writes a log line", hBs: "raised: detached"},
+      lists: {tbl: ["[:oban, :job, :stop] → A"]},
+    },
+    {
+      phase: "Emit",
+      text: "execute/3 returns, and the code of the job goes on.",
+      status: "Runs now in: the job process",
+      active: ["bBack", "back"],
+      failed: [],
+      stopped: ["hB"],
+      texts: {codes: "runs the job"},
+    },
+    {
+      phase: "The next event",
+      text: "The next time the event happens, only handler A runs. Handler B gets no events until code attaches it again, and only one log line showed that.",
+      status: "Runs now in: the job process",
+      active: ["codeExec", "execA", "exec", "hA"],
+      stopped: ["hB"],
+    },
+  ],
+};
