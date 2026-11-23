@@ -2,9 +2,12 @@ const fs = require("fs");
 const path = require("path");
 
 const { esc, stepStates, partState, listItemsSvg, dotSvg } = require("./steps");
+const { tokensCss } = require("./theme");
 
-const css = fs.readFileSync(path.join(__dirname, "style.css"), "utf8");
-const runtime = [esc, stepStates, partState, listItemsSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + fs.readFileSync(path.join(__dirname, "runtime.js"), "utf8");
+const readSource = name => fs.readFileSync(path.join(__dirname, name), "utf8");
+const diagramCss = readSource("diagram.css");
+const css = tokensCss + readSource("page.css") + diagramCss;
+const runtime = [esc, stepStates, partState, listItemsSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
 
 function frameHtml(f) {
   const id = f.id ? ` data-id="${esc(f.id)}"` : "";
@@ -77,4 +80,4 @@ function diagramHtml(d) {
 </div>`;
 }
 
-module.exports = { diagramHtml, css, runtime, esc };
+module.exports = { diagramHtml, css, diagramCss, runtime, esc };

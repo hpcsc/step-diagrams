@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { diagramHtml, css, runtime, esc } = require("./markup");
+const { FONTS_URL } = require("./theme");
 const { checkDiagram } = require("./check");
 
 const isDiagram = input => Array.isArray(input.steps) && input.width && input.height;
@@ -59,7 +60,7 @@ function build(input, { dir = process.cwd(), fragment = false } = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="${FONTS_URL}">
 <style>
 ${css}${page.css || ""}
 </style>`;
