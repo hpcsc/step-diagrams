@@ -120,7 +120,3 @@ ln -s "$PWD/skill/step-diagrams" ~/.claude/skills/step-diagrams
 `npm run examples` builds both into `dist/`. `npm test` runs the tests.
 
 The Oban and LiveView diagrams compute their steps in code, from a model of jobs or of page states. The output is still plain step data, so a diagram file can be data, code, or both.
-
-## The legacy folder
-
-`legacy/` holds the scripts that the examples came from, before the move to this format. Delete it once the examples look right to you.
