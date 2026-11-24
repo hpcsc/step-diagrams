@@ -9,7 +9,7 @@ Use it to show how a mechanism works over time: a request through a pipeline, a 
   <img src="docs/images/hello.svg" alt="The hello example plays its 4 steps: the browser sends a request, the server reads a row from the database, the response goes back, and in another request the database refuses the query.">
 </picture>
 
-This image is [`examples/hello/diagram.json`](examples/hello/diagram.json), written with `svg --animated --caption`. `npm run images` writes it again.
+This image is [`examples/hello/diagram.json`](examples/hello/diagram.json), written with `svg --animated --caption`. `npm run images` writes the README images again.
 
 The library needs Node 18 or later. It has no npm dependencies. The `png` and `gif` commands also need Chrome or Chromium, and `gif` needs ffmpeg. In this repository, `mise install` installs the ffmpeg version that `mise.toml` names.
 
@@ -173,6 +173,13 @@ ln -s "$PWD/skill/step-diagrams" ~/.claude/skills/step-diagrams
 | `examples/hello` | the smallest useful diagram, in JSON |
 | `examples/job-lifecycle` | the states of one Oban job row, in JSON: circles for the states, a cylinder for the table, a person for the operator, with message labels and crash badges |
 | `examples/elixir-phoenix-runtime` | ten tabs: Oban, LiveView, supervision, GenServer, the Ecto pool, config, tasks, telemetry, Plug and LiveComponents |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark/job-lifecycle.svg">
+  <img src="docs/images/job-lifecycle.svg" alt="The job lifecycle example plays its 12 steps: one Oban job row fails three times, goes through retryable and discarded, and completes after an operator retries it.">
+</picture>
+
+The image above is `examples/job-lifecycle`, written with `svg --animated --caption --seconds 5`.
 
 `npm run examples` builds all three into `dist/`. `npm test` runs the tests.
 
