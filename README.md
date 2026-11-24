@@ -9,44 +9,44 @@ Use it to show how a mechanism works over time: a request through a pipeline, a 
   <img src="docs/images/hello.svg" alt="The hello example plays its 4 steps: the browser sends a request, the server reads a row from the database, the response goes back, and in another request the database refuses the query.">
 </picture>
 
-This image is [`examples/hello/diagram.js`](examples/hello/diagram.js), written with `svg --animated --caption`. `npm run images` writes it again.
+This image is [`examples/hello/diagram.json`](examples/hello/diagram.json), written with `svg --animated --caption`. `npm run images` writes it again.
 
 The library needs Node 18 or later. It has no npm dependencies. The `png` and `gif` commands also need Chrome or Chromium, and `gif` needs ffmpeg. In this repository, `mise install` installs the ffmpeg version that `mise.toml` names.
 
 ## Quick start
 
-1. Copy `examples/hello/diagram.js` and change it.
+1. Copy `examples/hello/diagram.json` and change it.
 2. Check it:
 
    ```sh
-   node cli.js check my-diagram.js
+   node cli.js check my-diagram.json
    ```
 
 3. Build it:
 
    ```sh
-   node cli.js build my-diagram.js -o my-diagram.html
+   node cli.js build my-diagram.json -o my-diagram.html
    ```
 
 4. Open `my-diagram.html` in a browser. Play, Previous and Next move through the steps.
 
 ## A diagram
 
-```js
-module.exports = {
-  id: "hello",
-  width: 760,
-  height: 230,
-  label: "A browser sends a request to a server, and the response goes back.",
-  boxes: [
-    { id: "browser", x: 30, y: 90, w: 160, title: "Browser", sub: "GET /users/1" },
-    { id: "server", x: 290, y: 90, w: 180, title: "Server", sub: "waits", subId: "server-status" },
+```json
+{
+  "id": "hello",
+  "width": 760,
+  "height": 230,
+  "label": "A browser sends a request to a server, and the response goes back.",
+  "boxes": [
+    { "id": "browser", "x": 30, "y": 90, "w": 160, "title": "Browser", "sub": "GET /users/1" },
+    { "id": "server", "x": 290, "y": 90, "w": 180, "title": "Server", "sub": "waits", "subId": "server-status" }
   ],
-  arrows: [{ id: "request", path: "M190 106 H290" }],
-  steps: [
-    { phase: "Request", text: "The browser sends GET /users/1.", active: ["request", "browser"], texts: { "server-status": "gets the request" } },
-  ],
-};
+  "arrows": [{ "id": "request", "path": "M190 106 H290" }],
+  "steps": [
+    { "phase": "Request", "text": "The browser sends GET /users/1.", "active": ["request", "browser"], "texts": { "server-status": "gets the request" } }
+  ]
+}
 ```
 
 - You place each part with coordinates in the `viewBox` of the drawing.
@@ -55,6 +55,8 @@ module.exports = {
 - `failed`, `stopped`, `hidden` and `filled` change how a part looks. These four, `texts` and `lists` carry over to the next steps until a step changes them.
 
 [`docs/format.md`](docs/format.md) describes every field.
+
+A diagram file is JSON, or a JavaScript module that exports the same object. Write JSON when you can. Any language or tool can write it, and loading it runs no code. Write a module when the steps come from a model, as in the Oban example, or when you want comments and helper functions. The library runs a module as code when it loads it, so load only modules that you trust.
 
 ## A page
 
@@ -81,12 +83,14 @@ When the page opens, the first diagram plays. On a page with tabs, the first dia
 ## The command line
 
 ```sh
-node cli.js build <page-or-diagram.js> [-o out.html] [--fragment] [--strict]
-node cli.js check <page-or-diagram.js>
-node cli.js svg <page-or-diagram.js> (--step <n> | --all | --animated) [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--strict] [-o folder]
-node cli.js png <page-or-diagram.js> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o folder]
-node cli.js gif <page-or-diagram.js> [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--scale <n>] [--strict] [-o folder]
+node cli.js build <file> [-o out.html] [--fragment] [--strict]
+node cli.js check <file>
+node cli.js svg <file> (--step <n> | --all | --animated) [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--strict] [-o folder]
+node cli.js png <file> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o folder]
+node cli.js gif <file> [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--scale <n>] [--strict] [-o folder]
 ```
+
+`<file>` is a diagram or a page, as a `.json` file or a JavaScript module.
 
 - `build` writes one HTML file that opens on its own.
 - `--fragment` leaves out `<html>`, `<head>` and `<body>`, for a host that adds them.
@@ -99,7 +103,7 @@ node cli.js gif <page-or-diagram.js> [--diagram <id>] [--theme light|dark] [--ca
 `svg` writes one SVG file for each step. Each file shows the drawing in the state of its step, and needs no script.
 
 ```sh
-node cli.js svg examples/hello/diagram.js --all --caption -o images
+node cli.js svg examples/hello/diagram.json --all --caption -o images
 ```
 
 - `--step 3` writes step 3 only. `--all` writes every step.
@@ -135,9 +139,9 @@ The text widths are estimates. A title that the check accepts can still be a few
 ```js
 const { build, check, stepSvg, animatedSvg, svgToPng, svgsToPngs, pngsToGif } = require("step-diagrams");
 const html = build(require("./page.js"), { dir: __dirname });
-const svg = stepSvg(require("./diagram.js"), 3, { theme: "light", caption: true });
+const svg = stepSvg(require("./diagram.json"), 3, { theme: "light", caption: true });
 const png = await svgToPng(svg, { scale: 2 });
-const animated = animatedSvg(require("./diagram.js"), { seconds: 4 });
+const animated = animatedSvg(require("./diagram.json"), { seconds: 4 });
 const gif = await pngsToGif(await svgsToPngs([svg, svg]), { seconds: 4 });
 ```
 
@@ -153,7 +157,7 @@ ln -s "$PWD/skill/step-diagrams" ~/.claude/skills/step-diagrams
 
 | Folder | What it shows |
 |---|---|
-| `examples/hello` | the smallest useful diagram |
+| `examples/hello` | the smallest useful diagram, in JSON |
 | `examples/elixir-phoenix-runtime` | ten tabs: Oban, LiveView, supervision, GenServer, the Ecto pool, config, tasks, telemetry, Plug and LiveComponents |
 
 `npm run examples` builds both into `dist/`. `npm test` runs the tests.

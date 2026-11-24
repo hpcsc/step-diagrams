@@ -1,6 +1,6 @@
 # The data format
 
-A diagram file exports one object. A page file exports one object that holds diagrams. Both are plain JavaScript modules, so a file can compute its data.
+A diagram file holds one object. A page file holds one object that holds diagrams. A file is JSON, or a JavaScript module that exports the same object. A module can compute its data, for example the steps from a model of jobs. The library runs a module as code when it loads it, so load only modules that you trust.
 
 ## Diagram
 
@@ -10,6 +10,7 @@ A diagram file exports one object. A page file exports one object that holds dia
 | `width`, `height` | number | The size of the drawing, in `viewBox` units. |
 | `label` | string | A description for screen readers. Say what the diagram shows. |
 | `title` | string | The page title when you build the diagram on its own. |
+| `caption` | string | HTML under the diagram when you build the diagram on its own. |
 | `frames` | list | Rectangles that group or hold other parts. |
 | `boxes` | list | The parts that act: a process, a callback, a plug. |
 | `texts` | list | Fixed texts, and text slots that steps change. |

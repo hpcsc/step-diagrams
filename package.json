@@ -7,8 +7,8 @@
   "files": ["cli.js", "src", "docs"],
   "scripts": {
     "test": "node --test",
-    "examples": "node cli.js build examples/hello/diagram.js -o dist/hello.html && node cli.js build examples/elixir-phoenix-runtime/page.js -o dist/elixir-phoenix-runtime.html",
-    "images": "node cli.js svg examples/hello/diagram.js --animated --caption --seconds 4 -o docs/images && node cli.js svg examples/hello/diagram.js --animated --caption --seconds 4 --theme dark -o docs/images/dark"
+    "examples": "node cli.js build examples/hello/diagram.json -o dist/hello.html && node cli.js build examples/elixir-phoenix-runtime/page.js -o dist/elixir-phoenix-runtime.html",
+    "images": "node cli.js svg examples/hello/diagram.json --animated --caption --seconds 4 -o docs/images && node cli.js svg examples/hello/diagram.json --animated --caption --seconds 4 --theme dark -o docs/images/dark"
   },
   "engines": { "node": ">=18" }
 }

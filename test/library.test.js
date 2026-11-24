@@ -13,7 +13,7 @@ const { pngsToGif, findFfmpeg } = require("../src/gif");
 
 const examples = path.join(__dirname, "..", "examples");
 const cli = path.join(__dirname, "..", "cli.js");
-const hello = path.join(examples, "hello", "diagram.js");
+const hello = path.join(examples, "hello", "diagram.json");
 const run = (...args) => execFileSync(process.execPath, [cli, ...args], { stdio: "pipe" }).toString();
 const tempFolder = () => fs.mkdtempSync(path.join(os.tmpdir(), "step-diagrams-"));
 const missing = find => {
@@ -61,7 +61,7 @@ const small = () => ({
 });
 
 test("examples", async t => {
-  for (const file of ["hello/diagram.js", "elixir-phoenix-runtime/page.js"]) {
+  for (const file of ["hello/diagram.json", "elixir-phoenix-runtime/page.js"]) {
     await t.test(`${file} has no problems and builds`, () => {
       const input = require(path.join(examples, file));
       assert.deepStrictEqual(check(input), []);

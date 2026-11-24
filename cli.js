@@ -13,7 +13,7 @@ const usage = `Usage:
   step-diagrams png <file> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o <folder>]
   step-diagrams gif <file> [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--scale <n>] [--strict] [-o <folder>]
 
-<file> is a diagram or a page.
+<file> is a diagram or a page: a .json file, or a JavaScript module that exports the same object.
 
 build   writes one HTML file that opens on its own. --fragment leaves out <html>, <head> and <body>.
 check   prints each problem that it finds, and exits with code 1 when there is one.
