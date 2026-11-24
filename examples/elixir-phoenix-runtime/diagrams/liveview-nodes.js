@@ -120,7 +120,7 @@ module.exports = {
     { x: 400, y: 30, w: 200, h: 62, rx: 8 },
     { x: 760, y: 30, w: 220, h: 62, rx: 8 },
     ...A.frames, ...B.frames,
-    { x: 380, y: 500, w: 240, h: 70 },
+    { x: 380, y: 500, w: 240, h: 70, shape: "cylinder" },
   ],
   boxes: [{ id: "btn", x: 188, y: 100, w: 80, h: 24, title: "End call", center: true }, ...A.boxes, ...B.boxes],
   texts: [
@@ -132,8 +132,8 @@ module.exports = {
     { id: "agentTitle", x: 870, y: 56, value: "", style: "label", anchor: "middle" },
     { id: "agentSub", x: 870, y: 76, value: "", anchor: "middle" },
     ...A.texts, ...B.texts,
-    { x: 500, y: 527, value: "Postgres", style: "label", anchor: "middle" },
-    { id: "dbSub", x: 500, y: 547, value: "", anchor: "middle" },
+    { x: 500, y: 535, value: "Postgres", style: "label", anchor: "middle" },
+    { id: "dbSub", x: 500, y: 553, value: "", anchor: "middle" },
   ],
   lists: [...A.lists, ...B.lists],
   arrows: [

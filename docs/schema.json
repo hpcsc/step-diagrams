@@ -47,7 +47,8 @@
         "h": { "$ref": "#/$defs/size" },
         "rx": { "type": "number", "minimum": 0, "description": "The corner radius. The default is 10." },
         "label": { "type": "string", "description": "Text at the top left." },
-        "style": { "enum": ["panel", "group", "logical"], "description": "panel (the default): a solid box. group: a tinted dashed area. logical: a dashed outline." }
+        "style": { "enum": ["panel", "group", "logical"], "description": "panel (the default): a solid box. group: a tinted dashed area. logical: a dashed outline." },
+        "shape": { "enum": ["cylinder"], "description": "cylinder: a store, such as a database. The label moves below the top." }
       }
     },
 
@@ -67,7 +68,8 @@
         "titleId": { "$ref": "#/$defs/id", "description": "Lets steps change the title through texts." },
         "subId": { "$ref": "#/$defs/id", "description": "Lets steps change the second line through texts." },
         "style": { "enum": ["logical", "solid"], "description": "logical: a dashed outline. solid: always filled with the accent colour." },
-        "center": { "type": "boolean", "description": "Centres the texts. Use it for narrow boxes." }
+        "center": { "type": "boolean", "description": "Centres the texts. Use it for narrow boxes." },
+        "shape": { "enum": ["cylinder", "circle", "person"], "description": "cylinder: a store. circle: a state or an event, with centred texts. person: a user, with a person icon at the left." }
       }
     },
 

@@ -7,7 +7,7 @@
   "label": "A browser sends a request to a server, the server reads a row from the database, and the response goes back.",
   "frames": [
     { "x": 10, "y": 10, "w": 740, "h": 210, "label": "One request", "style": "group" },
-    { "id": "db", "x": 560, "y": 60, "w": 170, "h": 120, "label": "Database" }
+    { "id": "db", "x": 560, "y": 60, "w": 170, "h": 120, "label": "Database", "shape": "cylinder" }
   ],
   "boxes": [
     { "id": "browser", "x": 30, "y": 90, "w": 160, "title": "Browser", "sub": "GET /users/1" },
@@ -17,7 +17,7 @@
     { "x": 30, "y": 200, "value": "The dot shows where the data goes in each step." }
   ],
   "lists": [
-    { "id": "rows", "x": 576, "y": 110, "empty": "no query yet" }
+    { "id": "rows", "x": 576, "y": 122, "empty": "no query yet" }
   ],
   "arrows": [
     { "id": "request", "path": "M190 106 H290", "labels": [{ "x": 240, "y": 92, "text": "request", "anchor": "middle" }] },

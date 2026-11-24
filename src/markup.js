@@ -50,11 +50,38 @@ function textSlot(view, id, value) {
   return { data: "", value: view.state.texts[id] ?? value };
 }
 
+function cylinderSvg(x, y, w, h, classes, data = "") {
+  const ry = Math.min(10, h / 6), rx = w / 2;
+  const body = `<path d="M${x} ${y + ry} A${rx} ${ry} 0 0 1 ${x + w} ${y + ry} V${y + h - ry} A${rx} ${ry} 0 0 1 ${x} ${y + h - ry} Z" class="${classes}"${data}/>`;
+  return { ry, svg: `${body}<path d="M${x} ${y + ry} A${rx} ${ry} 0 0 0 ${x + w} ${y + ry}" class="rim"${data}/>` };
+}
+
 function frameSvg(f, view) {
   const part = partAttributes(view, f.id);
   if (!part) return "";
-  const label = f.label ? `\n      <text x="${f.x + 14}" y="${f.y + 20}" class="t-label${part.classes}" style="font-size:12px"${part.data}>${esc(f.label)}</text>` : "";
-  return `\n      <rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="${f.rx ?? 10}" class="${f.style || "panel"}${part.classes}"${part.data}/>${label}`;
+  const classes = (f.style || "panel") + part.classes;
+  const cylinder = f.shape === "cylinder" ? cylinderSvg(f.x, f.y, f.w, f.h, classes, part.data) : null;
+  const labelY = f.y + 20 + (cylinder ? 2 * cylinder.ry : 0);
+  const label = f.label ? `\n      <text x="${f.x + 14}" y="${labelY}" class="t-label${part.classes}" style="font-size:12px"${part.data}>${esc(f.label)}</text>` : "";
+  const outline = cylinder ? cylinder.svg : `<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="${f.rx ?? 10}" class="${classes}"${part.data}/>`;
+  return `\n      ${outline}${label}`;
+}
+
+const PERSON_WIDTH = 26;
+
+function boxOutline(b, h) {
+  if (b.shape === "circle") return { svg: `<ellipse cx="${b.x + b.w / 2}" cy="${b.y + h / 2}" rx="${b.w / 2}" ry="${h / 2}" class="shape"/>`, left: 0, top: 0, center: true };
+  if (b.shape === "cylinder") {
+    const cylinder = cylinderSvg(b.x, b.y, b.w, h, "shape");
+    return { svg: cylinder.svg, left: 0, top: cylinder.ry, center: b.center };
+  }
+  const rect = `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}" rx="7" class="shape"/>`;
+  if (b.shape === "person") {
+    const cx = b.x + 16, cy = b.y + h / 2;
+    const icon = `<g class="icon"><circle cx="${cx}" cy="${cy - 6}" r="5"/><path d="M${cx - 9} ${cy + 11} C${cx - 9} ${cy + 1} ${cx + 9} ${cy + 1} ${cx + 9} ${cy + 11} Z"/></g>`;
+    return { svg: rect + icon, left: PERSON_WIDTH, top: 0, center: b.center };
+  }
+  return { svg: rect, left: 0, top: 0, center: b.center };
 }
 
 function boxSvg(b, view) {
@@ -62,10 +89,12 @@ function boxSvg(b, view) {
   if (!part) return "";
   const h = b.h || 48, hasSub = b.sub !== undefined || b.subId;
   const classes = ["box", b.style].filter(Boolean).join(" ") + part.classes;
-  const tx = b.center ? b.x + b.w / 2 : b.x + 10;
-  const anchor = b.center ? ' text-anchor="middle"' : "";
-  const titleY = b.center ? (hasSub ? b.y + h / 2 - 3 : b.y + h / 2 + 4) : (hasSub ? b.y + 20 : b.y + h / 2 + 4);
-  const subY = b.center ? b.y + h / 2 + 13 : b.y + 37;
+  const outline = boxOutline(b, h);
+  const x = b.x + outline.left, w = b.w - outline.left, y = b.y + outline.top, inner = h - outline.top;
+  const tx = outline.center ? x + w / 2 : x + 10;
+  const anchor = outline.center ? ' text-anchor="middle"' : "";
+  const titleY = outline.center ? (hasSub ? y + inner / 2 - 3 : y + inner / 2 + 4) : (hasSub ? y + 20 : y + inner / 2 + 4);
+  const subY = outline.center ? y + inner / 2 + 13 : y + 37;
   const line = (id, value, y, cls) => {
     const linePart = partAttributes(view, id);
     if (!linePart) return "";
@@ -73,7 +102,7 @@ function boxSvg(b, view) {
     return `<text x="${tx}" y="${y}" class="${cls}${linePart.classes}"${anchor}${linePart.data}${slot.data}>${esc(slot.value)}</text>`;
   };
   const sub = hasSub ? line(b.subId, b.sub, subY, "box-sub") : "";
-  return `\n      <g class="${classes}"${part.data}><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}" rx="7"/>${line(b.titleId, b.title, titleY, "box-title")}${sub}</g>`;
+  return `\n      <g class="${classes}"${part.data}>${outline.svg}${line(b.titleId, b.title, titleY, "box-title")}${sub}</g>`;
 }
 
 function textSvg(t, view) {
@@ -226,4 +255,4 @@ function diagramHtml(d) {
 </div>`;
 }
 
-module.exports = { diagramHtml, drawingSvg, markersSvg, calloutLayout, wrap, css, diagramCss, runtime, esc };
+module.exports = { diagramHtml, drawingSvg, markersSvg, calloutLayout, wrap, PERSON_WIDTH, css, diagramCss, runtime, esc };

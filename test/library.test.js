@@ -273,6 +273,12 @@ test("check", async t => {
     assert.ok(check(d).some(p => p.includes('the title "a title that is much too long" is too long')));
   });
 
+  await t.test("a title that fits a box but not a circle of the same size is reported", () => {
+    const d = small();
+    Object.assign(d.boxes[1], { title: "a longer name", shape: "circle" });
+    assert.ok(check(d).includes('small: box b: the title "a longer name" is too long for its width'));
+  });
+
   await t.test("a box outside the drawing is reported", () => {
     const d = small();
     d.boxes[1].x = 350;
@@ -387,6 +393,20 @@ test("stepSvg", async t => {
     const svg = stepSvg(d, 2);
     assert.match(svg, /<g class="callout warning"><line x1="280" y1="120" x2="320" y2="88" class="callout-line"\/>/);
     assert.match(svg, /<text x="170" y="139">B waits for A<\/text><text x="170" y="154">here, for a long<\/text><text x="170" y="169">time.<\/text>/);
+  });
+
+  await t.test("draws a circle, a person and a cylinder, with the texts inside each shape", () => {
+    const d = small();
+    d.height = 200;
+    Object.assign(d.boxes[0], { shape: "person", sub: "a user" });
+    Object.assign(d.boxes[1], { shape: "circle", h: 60 });
+    d.frames = [{ id: "db", x: 20, y: 110, w: 360, h: 80, label: "Database", shape: "cylinder" }];
+    const svg = stepSvg(d, 1);
+    assert.match(svg, /<g class="icon"><circle cx="36" cy="58" r="5"\/>/);
+    assert.match(svg, /<text x="56" y="60" class="box-title">A<\/text>/);
+    assert.match(svg, /<ellipse cx="320" cy="70" rx="60" ry="30" class="shape"\/><text x="320" y="74" class="box-title" text-anchor="middle">B<\/text>/);
+    assert.match(svg, /<path d="M20 120 A180 10 0 0 1 380 120 V180 A180 10 0 0 1 20 180 Z" class="panel"\/><path d="M20 120 A180 10 0 0 0 380 120" class="rim"\/>/);
+    assert.match(svg, /<text x="34" y="150" class="t-label" style="font-size:12px">Database<\/text>/);
   });
 
   await t.test("the caption holds the step number, the phase and the text", () => {

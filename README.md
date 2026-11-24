@@ -50,6 +50,7 @@ The library needs Node 18 or later. It has no npm dependencies. The `png` and `g
 ```
 
 - You place each part with coordinates in the `viewBox` of the drawing.
+- A box or a frame can have a `shape`: a `cylinder` for a store, a `circle` for a state, or a `person` for a user.
 - `active` names the boxes, frames and arrows of one step. An active arrow carries a moving dot.
 - `messages` gives an active arrow a short label, such as `GET /users/1`. The label moves in place of the dot, so the reader sees what moves.
 - `texts`, `lists` and `tables` change the content of the parts that you named with an id.

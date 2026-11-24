@@ -6,7 +6,7 @@ module.exports = {
   frames: [
     {x: 250, y: 30, w: 170, h: 420, label: "MyApp.Repo", style: "logical"},
     {x: 450, y: 30, w: 310, h: 420, label: "Connection pool · pool_size 3", style: "group"},
-    {id: "pgPanel", x: 790, y: 90, w: 190, h: 260, label: "Postgres", style: "panel"},
+    {id: "pgPanel", x: 790, y: 90, w: 190, h: 260, label: "Postgres", style: "panel", shape: "cylinder"},
   ],
   boxes: [
     {id: "p1", x: 30, y: 60, w: 200, h: 56, title: "Request", sub: "a Phoenix request", subId: "p1s"},
@@ -24,7 +24,7 @@ module.exports = {
   ],
   lists: [
     {id: "queue", x: 470, y: 396, gap: 18, empty: "nobody waits"},
-    {id: "pg", x: 806, y: 134, gap: 20, empty: "no query now"},
+    {id: "pg", x: 806, y: 154, gap: 20, empty: "no query now"},
   ],
   arrows: [
     {id: "p1k1", path: "M230 88 H440 V110 H470"},

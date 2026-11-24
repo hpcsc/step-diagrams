@@ -15,24 +15,30 @@ svg.diagram { color: var(--fg); }
 .diagram text.active { fill: var(--accent); font-weight: 600; }
 .diagram text.failed { fill: var(--warn); font-weight: 600; }
 
-.diagram rect.group { fill: var(--frame); stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 6 5; }
-.diagram rect.panel { fill: var(--surface); stroke: var(--fg); stroke-width: 1.25; }
-.diagram rect.logical { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 5 4; }
-.diagram rect.panel.active { stroke: var(--accent); stroke-width: 2.2; }
+.diagram rect.group, .diagram path.group { fill: var(--frame); stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 6 5; }
+.diagram rect.panel, .diagram path.panel { fill: var(--surface); stroke: var(--fg); stroke-width: 1.25; }
+.diagram rect.logical, .diagram path.logical { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.diagram rect.panel.active, .diagram path.panel.active { stroke: var(--accent); stroke-width: 2.2; }
 .diagram rect.solid { fill: var(--accent); stroke: none; }
+.diagram .rim { fill: none; stroke: var(--fg); stroke-width: 1.2; }
 .diagram .t-ink { fill: var(--accent-ink); }
 .diagram .rule { stroke: var(--line); stroke-width: 1; }
-.diagram rect.stopped { stroke-dasharray: 6 5; }
+.diagram rect.stopped, .diagram path.stopped { stroke-dasharray: 6 5; }
+.diagram .panel.active + .rim { stroke: var(--accent); stroke-width: 2.2; }
+.diagram .stopped + .rim { opacity: 0.4; stroke-dasharray: 6 5; }
 
-.diagram .box rect { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; transition: fill 0.3s, stroke 0.3s; }
+.diagram .box .shape { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; transition: fill 0.3s, stroke 0.3s; }
+.diagram .box .icon { fill: var(--muted); }
 .diagram .box .box-title { font-family: var(--mono); font-size: 11.5px; font-weight: 600; }
 .diagram .box .box-sub { font-size: 10.5px; fill: var(--muted); }
-.diagram .box.logical rect { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
-.diagram .box.solid rect, .diagram .box.filled rect { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
-.diagram .box.active rect { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
-.diagram .box.failed rect { fill: var(--warn); stroke: var(--warn); stroke-dasharray: none; }
+.diagram .box.logical .shape { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
+.diagram .box.solid .shape, .diagram .box.filled .shape { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
+.diagram .box.active .shape { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
+.diagram .box.failed .shape { fill: var(--warn); stroke: var(--warn); stroke-dasharray: none; }
 .diagram .box.solid text, .diagram .box.filled text, .diagram .box.active text, .diagram .box.failed text { fill: var(--accent-ink); }
-.diagram .box.stopped rect { stroke-dasharray: 5 4; }
+.diagram .box.solid .icon, .diagram .box.filled .icon, .diagram .box.active .icon, .diagram .box.failed .icon { fill: var(--accent-ink); }
+.diagram .box.solid .rim, .diagram .box.filled .rim, .diagram .box.active .rim, .diagram .box.failed .rim { stroke: var(--accent-ink); }
+.diagram .box.stopped .shape { stroke-dasharray: 5 4; }
 .diagram .stopped { opacity: 0.4; transition: opacity 0.4s; }
 
 .diagram .edge { fill: none; stroke: var(--fg); stroke-width: 1.4; transition: stroke 0.3s; }
@@ -62,5 +68,5 @@ svg.diagram { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) {
   .diagram .moving { display: none; }
   .diagram .changed { animation: none; }
-  .diagram .box rect, .diagram .edge, .diagram .stopped { transition: none; }
+  .diagram .box .shape, .diagram .edge, .diagram .stopped { transition: none; }
 }

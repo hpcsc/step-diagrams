@@ -1,5 +1,5 @@
 const { pathPoints, pathMiddle } = require("./geometry");
-const { calloutLayout } = require("./markup");
+const { calloutLayout, PERSON_WIDTH } = require("./markup");
 
 const CHAR_WIDTH = { plain: 6.2, small: 5.7, muted: 6.2, label: 7.0, title: 8.1, mono: 7.2, code: 7.9, head: 7.0, "mono-small": 6.3, list: 6.3, accent: 6.4, done: 6.4, failed: 6.4 };
 const BOX_TITLE = 7.0, BOX_SUB = 5.6, FRAME_LABEL = 6.6, MESSAGE = 6, ARROW_LABEL = 5.7;
@@ -81,7 +81,7 @@ function checkDiagram(d) {
 
   const values = id => [...new Set((d.steps || []).map(s => (s.texts || {})[id]).filter(v => v !== undefined))];
   for (const b of d.boxes || []) {
-    const room = b.center ? b.w - 6 : b.w - 16;
+    const room = b.shape === "circle" ? b.w * 0.7 : b.shape === "person" ? b.w - 16 - PERSON_WIDTH : b.center ? b.w - 6 : b.w - 16;
     for (const title of [b.title, ...(b.titleId ? values(b.titleId) : [])]) if (String(title ?? "").length * BOX_TITLE > room) say(`box ${b.id}: the title "${title}" is too long for its width`);
     for (const sub of [b.sub, ...(b.subId ? values(b.subId) : [])]) if (sub && String(sub).length * BOX_SUB > room) say(`box ${b.id}: the text "${sub}" is too long for its width`);
   }

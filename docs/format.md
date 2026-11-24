@@ -33,6 +33,7 @@ All ids share one name space: a frame, a box, a text, a list and an arrow cannot
 | `rx` | The corner radius. The default is 10. |
 | `label` | Optional. Text at the top left. |
 | `style` | `panel` (the default): a solid box that holds parts. `group`: a tinted dashed area. `logical`: a dashed outline for something that is not physical. |
+| `shape` | Optional. `cylinder` draws the frame as a store, such as a database. The label moves below the top. |
 
 An active panel gets an outline in the accent colour.
 
@@ -48,6 +49,7 @@ An active panel gets an outline in the accent colour.
 | `titleId`, `subId` | Optional. Ids that let steps change the title or the second line, through `texts`. |
 | `style` | Optional. `logical`: a dashed outline. `solid`: always filled with the accent colour. |
 | `center` | Optional. `true` centres the texts. Use it for narrow boxes. |
+| `shape` | Optional. `cylinder` for a store, `circle` for a state or an event, `person` for a user. A circle always centres its texts. A person box has a person icon at the left, so its texts have 26 units less room. A shape keeps the rectangle of the box for the check and for the arrows. |
 
 A box can be `active` (accent fill), `failed` (warning fill), `filled` (accent fill that carries over), or `stopped` (faded and dashed).
 
