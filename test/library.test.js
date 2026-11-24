@@ -87,6 +87,15 @@ function gifDelays(gif) {
   }
   return delays;
 }
+const withTable = () => {
+  const d = small();
+  d.height = 220;
+  d.tables = [{ id: "jobs", x: 20, y: 140, columns: [{ title: "ID", width: 60, style: "mono" }, { title: "STATE", width: 120 }] }];
+  d.steps[0].tables = { jobs: [["101", { text: "running", style: "active" }]] };
+  d.steps.push({ text: "Nothing changes in the table." });
+  return d;
+};
+
 const small = () => ({
   id: "small",
   width: 400,
@@ -194,6 +203,16 @@ test("check", async t => {
     const d = small();
     d.steps[0].active.push("nope");
     assert.deepStrictEqual(check(d), ['small: step 1: active names "nope", which is not an element']);
+  });
+
+  await t.test("a table with too many cells, a cell too long for its column, and an unknown table are reported", () => {
+    const d = withTable();
+    d.steps[1].tables = { jobs: [["101", "a state that is much too long", "x"]], nope: [] };
+    assert.deepStrictEqual(check(d), [
+      'small: step 2: a row of the table "jobs" has 3 cells, and the table has 2 columns',
+      'small: step 2: tables names "nope", which is not a table',
+      'small: table jobs: the cell "a state that is much too long" is too long for the column "STATE"',
+    ]);
   });
 
   await t.test("a message on an arrow that is not active is reported", () => {
@@ -314,6 +333,12 @@ test("stepSvg", async t => {
     const d = small();
     d.steps[0].messages = { ab: "GET /" };
     assert.match(stepSvg(d, 1), /<g class="message"><rect x="179" y="56" width="42" height="16" rx="8"\/><text x="200" y="67.5" text-anchor="middle">GET \/<\/text><\/g>/);
+  });
+
+  await t.test("draws the rows of a table under its column titles, also in a later step", () => {
+    const svg = stepSvg(withTable(), 2);
+    assert.match(svg, /<text x="20" y="140" class="t-head">ID<\/text><text x="80" y="140" class="t-head">STATE<\/text>/);
+    assert.match(svg, /<text x="20" y="168" class="t-mono">101<\/text><text x="80" y="168" class="t-list t-active">running<\/text>/);
   });
 
   await t.test("the caption holds the step number, the phase and the text", () => {

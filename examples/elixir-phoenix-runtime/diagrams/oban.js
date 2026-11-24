@@ -93,13 +93,13 @@ function rowItems(state) {
     if (r.lostOn) return { text: `no process: Node ${r.lostOn} stopped`, style: "failed" };
     return `Node ${r.node}, ${r.queue} slot ${r.slot + 1}${attempt}`;
   };
-  return {
-    "rows-id": rows.map(r => (r.state === "executing" ? { text: String(r.id), style: stateStyle(r) } : String(r.id))),
-    "rows-queue": rows.map(r => r.queue),
-    "rows-worker": rows.map(r => WORKER[r.queue]),
-    "rows-state": rows.map(r => ({ text: r.state, style: stateStyle(r) })),
-    "rows-taken": rows.map(takenBy),
-  };
+  return rows.map(r => [
+    r.state === "executing" ? { text: String(r.id), style: stateStyle(r) } : String(r.id),
+    r.queue,
+    WORKER[r.queue],
+    { text: r.state, style: stateStyle(r) },
+    takenBy(r),
+  ]);
 }
 
 function statusLine(state) {
@@ -140,7 +140,7 @@ const steps = EVENTS.map(event => {
     filled,
     failed: state.nodes.B.status === "stopping" ? ["titleB", ...QUEUES.map(([q]) => `st-B-${q}`)] : state.nodes.B.status === "stopped" ? ["titleB"] : [],
     stopped: state.nodes.B.status === "stopped" ? NODE_B_PARTS : [],
-    lists: rowItems(state),
+    tables: { jobs: rowItems(state) },
   };
 });
 
@@ -194,18 +194,18 @@ module.exports = {
     ...B.texts,
     { x: 46, y: 484, value: "Postgres", style: "title" },
     { x: 46, y: 502, value: "One database for the deployment. The oban_jobs rows stay when a process or a node stops.", style: "muted" },
-    { x: 46, y: 530, value: "ID", style: "head" },
-    { x: 96, y: 530, value: "QUEUE", style: "head" },
-    { x: 210, y: 530, value: "WORKER", style: "head" },
-    { x: 520, y: 530, value: "STATE", style: "head" },
-    { x: 640, y: 530, value: "TAKEN BY", style: "head" },
   ],
-  lists: [
-    { id: "rows-id", x: 46, y: 558, gap: 24, style: "mono" },
-    { id: "rows-queue", x: 96, y: 558, gap: 24, style: "mono" },
-    { id: "rows-worker", x: 210, y: 558, gap: 24, style: "mono" },
-    { id: "rows-state", x: 520, y: 558, gap: 24, style: "mono" },
-    { id: "rows-taken", x: 640, y: 558, gap: 24, style: "plain" },
+  tables: [
+    {
+      id: "jobs", x: 46, y: 530, gap: 24,
+      columns: [
+        { title: "ID", width: 50, style: "mono" },
+        { title: "QUEUE", width: 114, style: "mono" },
+        { title: "WORKER", width: 310, style: "mono" },
+        { title: "STATE", width: 120, style: "mono" },
+        { title: "TAKEN BY", width: 300, style: "plain" },
+      ],
+    },
   ],
   arrows: [
     { id: "link", path: "M380 70 V54 H620 V70", both: true, labels: [{ x: 500, y: 46, text: "cluster link · Oban.Notifiers.PG", anchor: "middle" }] },

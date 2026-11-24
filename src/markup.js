@@ -1,14 +1,14 @@
 const fs = require("fs");
 const path = require("path");
 
-const { esc, stepStates, partState, listItemsSvg, messageSvg, dotSvg } = require("./steps");
+const { esc, stepStates, partState, listItemsSvg, tableRowsSvg, messageSvg, dotSvg } = require("./steps");
 const { pathMiddle } = require("./geometry");
 const { tokensCss } = require("./theme");
 
 const readSource = name => fs.readFileSync(path.join(__dirname, name), "utf8");
 const diagramCss = readSource("diagram.css");
 const css = tokensCss + readSource("page.css") + diagramCss;
-const runtime = [esc, stepStates, partState, listItemsSvg, messageSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
+const runtime = [esc, stepStates, partState, listItemsSvg, tableRowsSvg, messageSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
 
 const STATE_CLASSES = ["active", "failed", "stopped", "filled"];
 
@@ -70,6 +70,27 @@ function listSvg(l, view) {
   return `\n      <g>${listItemsSvg(view.state.lists[l.id] || [], list)}</g>`;
 }
 
+function tableLayout(t) {
+  let x = t.x;
+  const columns = t.columns.map(c => {
+    const column = { x, style: c.style || "list" };
+    x += c.width;
+    return column;
+  });
+  return { x: t.x, y: t.y, gap: t.gap || 22, columns, empty: t.empty };
+}
+
+function tableSvg(t, view) {
+  const part = partAttributes(view, t.id);
+  if (!part) return "";
+  const table = tableLayout(t);
+  const titles = t.columns.map((c, i) => `<text x="${table.columns[i].x}" y="${t.y}" class="t-head">${esc(c.title)}</text>`).join("");
+  const rows = view.state
+    ? `<g>${tableRowsSvg(view.state.tables[t.id] || [], table)}</g>`
+    : `<g data-table="${esc(t.id)}" data-layout="${esc(JSON.stringify(table))}"></g>`;
+  return `\n      <g${part.data}>${titles}${rows}</g>`;
+}
+
 function arrowSvg(a, view) {
   const part = partAttributes(view, a.id, a.optional);
   if (!part) return "";
@@ -109,6 +130,7 @@ function drawingSvg(d, view) {
     ...(d.boxes || []).map(b => boxSvg(b, view)),
     ...(d.texts || []).map(t => textSvg(t, view)),
     ...(d.lists || []).map(l => listSvg(l, view)),
+    ...(d.tables || []).map(t => tableSvg(t, view)),
     ...(d.arrows || []).map(a => arrowSvg(a, view)),
   ].join("");
 }

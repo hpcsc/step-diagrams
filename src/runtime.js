@@ -31,6 +31,12 @@ function mountDiagram(root, steps) {
       g.classList.toggle("changed", !!prev && JSON.stringify(prev.lists[id] || []) !== JSON.stringify(items));
     });
 
+    root.querySelectorAll("[data-table]").forEach(g => {
+      const id = g.dataset.table, rows = s.tables[id] || [];
+      g.innerHTML = tableRowsSvg(rows, JSON.parse(g.dataset.layout));
+      g.classList.toggle("changed", !!prev && JSON.stringify(prev.tables[id] || []) !== JSON.stringify(rows));
+    });
+
     root.querySelectorAll("[data-arrow]").forEach(g => {
       const entry = s.active.find(a => a.id === g.dataset.id);
       const edge = g.querySelector(".edge"), marker = `url(#${prefix}-${entry ? "head-active" : "head"})`;

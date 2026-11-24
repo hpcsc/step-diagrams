@@ -27,6 +27,7 @@
         "boxes": { "type": "array", "items": { "$ref": "#/$defs/box" } },
         "texts": { "type": "array", "items": { "$ref": "#/$defs/text" } },
         "lists": { "type": "array", "items": { "$ref": "#/$defs/list" } },
+        "tables": { "type": "array", "items": { "$ref": "#/$defs/table" } },
         "arrows": { "type": "array", "items": { "$ref": "#/$defs/arrow" } },
         "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } }
       }
@@ -100,7 +101,36 @@
       }
     },
 
-    "listItem": {
+    "table": {
+      "type": "object",
+      "description": "A table with column titles. Steps set its rows.",
+      "required": ["id", "x", "y", "columns"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate", "description": "The baseline of the column titles. The first row is 28 units lower." },
+        "gap": { "$ref": "#/$defs/size", "description": "The distance between rows. The default is 22." },
+        "empty": { "type": "string", "description": "The text to show when the table has no rows." },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["title", "width"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string" },
+              "width": { "$ref": "#/$defs/size" },
+              "style": { "enum": ["list", "mono", "plain"], "description": "The style of the cells. The default is list." }
+            }
+          }
+        }
+      }
+    },
+
+    "item": {
+      "description": "A line of a list, or a cell of a table.",
       "anyOf": [
         { "type": "string" },
         {
@@ -157,7 +187,8 @@
         "active": { "type": "array", "items": { "type": "string", "pattern": "^[^<]+<?$" }, "description": "Ids of the active parts. End an arrow id with < to move the dot backwards." },
         "messages": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "Labels for active arrows: what each one carries in this step. The label moves along the arrow in place of the dot." },
         "texts": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Values for text slots, box titles, second lines and arrow labels." },
-        "lists": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/listItem" } } },
+        "lists": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/item" } } },
+        "tables": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "array", "items": { "$ref": "#/$defs/item" } } }, "description": "The rows of each table. A row is a list of cells, one for each column." },
         "failed": { "$ref": "#/$defs/ids", "description": "Parts that crashed or refused. Set [] to clear." },
         "stopped": { "$ref": "#/$defs/ids", "description": "Parts that no longer run." },
         "hidden": { "$ref": "#/$defs/ids", "description": "Parts that do not exist at this moment." },

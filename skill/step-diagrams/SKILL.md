@@ -17,7 +17,8 @@ A reader believes a diagram more than prose. An arrow that is plausible but wron
 
 - A **frame** is a place: a node, a process, a browser, a database.
 - A **box** is a thing that acts: a callback, a plug, a job, a handler.
-- A **list** shows content that changes: a mailbox, a table, the assigns of a process.
+- A **list** shows content that changes: a mailbox, the assigns of a process.
+- A **table** shows rows with columns that change: the rows of a database table, the jobs of a queue.
 - An **arrow** is a message or a call between two parts.
 
 Show the parts that the mechanism depends on, and leave out the rest.
@@ -35,7 +36,7 @@ Show the parts that the mechanism depends on, and leave out the rest.
 - `text` says what happens, in one to three plain sentences. `status` holds one line of counts or a location, when that helps.
 - Give each moving message a label with `messages`, for example `{:add, 5}`, when the payload matters to the mechanism. Keep the label to about 12 characters.
 - Use `failed` for a crash or a refusal, `stopped` for a part that no longer runs, `hidden` for a part that does not exist yet, and `optional: true` on an arrow for a message that happens once.
-- Remember which fields carry over: `texts`, `lists`, `failed`, `stopped`, `hidden` and `filled`. Set `failed: []` to clear it.
+- Remember which fields carry over: `texts`, `lists`, `tables`, `failed`, `stopped`, `hidden` and `filled`. Set `failed: []` to clear it.
 - When the steps follow a model, such as jobs in a queue, compute them in the diagram file. Do not copy states by hand.
 
 ## 5. Check, build, look

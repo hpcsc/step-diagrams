@@ -17,6 +17,7 @@ A diagram file holds one object. A page file holds one object that holds diagram
 | `boxes` | list | The parts that act: a process, a callback, a plug. |
 | `texts` | list | Fixed texts, and text slots that steps change. |
 | `lists` | list | Places for a list of lines that steps change. |
+| `tables` | list | Tables with column titles. Steps set their rows. |
 | `arrows` | list | Lines between parts. |
 | `steps` | list | The states that the player shows, in order. |
 
@@ -72,6 +73,18 @@ A box can be `active` (accent fill), `failed` (warning fill), `filled` (accent f
 
 A step sets a list to an array. An item is a string, or `{ text, style }` with the style `muted`, `active`, `done` or `failed`.
 
+### Tables
+
+| Field | Meaning |
+|---|---|
+| `id` | Required. |
+| `x`, `y` | The start of the first column, and the baseline of the column titles. The first row is 28 units lower. |
+| `columns` | `[{ title, width, style }]`. `style` is the style of the cells: `list` (the default), `mono` or `plain`. |
+| `gap` | The distance between rows. The default is 22. |
+| `empty` | The text to show when the table has no rows. |
+
+A step sets the rows of a table to an array of rows. A row is an array of cells, one for each column. A cell is a string, or `{ text, style }` as for a list.
+
 ### Arrows
 
 | Field | Meaning |
@@ -96,6 +109,7 @@ A step sets a list to an array. An item is a string, or `{ text, style }` with t
 | `messages` | no | `{ arrowId: text }`: what an active arrow carries in this step, for example `:get` or `GET /users/1`. The label moves along the arrow in place of the dot. In a still image, and in the player with reduced motion, it stays at the middle of the arrow. Keep it short: each character needs about 6 units. |
 | `texts` | yes | `{ id: value }` for text slots, box titles, box second lines and arrow labels. |
 | `lists` | yes | `{ id: [items] }`. |
+| `tables` | yes | `{ id: [rows] }`. |
 | `failed` | yes | Ids of parts that crashed or refused. |
 | `stopped` | yes | Ids of parts that no longer run. |
 | `hidden` | yes | Ids of parts that do not exist at this moment. |

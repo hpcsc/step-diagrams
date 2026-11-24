@@ -4,11 +4,12 @@ function esc(t) {
 
 function stepStates(steps) {
   const states = [];
-  let carried = { texts: {}, lists: {}, failed: [], stopped: [], hidden: [], filled: [] };
+  let carried = { texts: {}, lists: {}, tables: {}, failed: [], stopped: [], hidden: [], filled: [] };
   for (const step of steps) {
     carried = {
       texts: { ...carried.texts, ...(step.texts || {}) },
       lists: { ...carried.lists, ...(step.lists || {}) },
+      tables: { ...carried.tables, ...(step.tables || {}) },
       failed: step.failed || carried.failed,
       stopped: step.stopped || carried.stopped,
       hidden: step.hidden || carried.hidden,
@@ -40,6 +41,16 @@ function listItemsSvg(items, list) {
   }).join("");
 }
 
+function tableRowsSvg(rows, table) {
+  const top = table.y + 28;
+  if (!rows.length) return `<text x="${table.x}" y="${top}" class="t-small">${esc(table.empty)}</text>`;
+  return rows.map((row, r) => row.map((cell, c) => {
+    const styled = cell !== null && typeof cell === "object";
+    const style = styled && cell.style ? " t-" + cell.style : "";
+    return `<text x="${table.columns[c].x}" y="${top + r * table.gap}" class="t-${table.columns[c].style}${style}">${esc(styled ? cell.text : cell)}</text>`;
+  }).join("")).join("");
+}
+
 function messageSvg(text, x, y) {
   const w = String(text).length * 6 + 12;
   return `<g class="message"><rect x="${x - w / 2}" y="${y - 8}" width="${w}" height="16" rx="8"/><text x="${x}" y="${y + 3.5}" text-anchor="middle">${esc(text)}</text></g>`;
@@ -51,4 +62,4 @@ function dotSvg(path, reverse, message) {
   return `<g class="moving">${token}<animateMotion dur="1.3s" repeatCount="indefinite" path="${path}"${backwards}/></g>`;
 }
 
-module.exports = { esc, stepStates, partState, listItemsSvg, messageSvg, dotSvg };
+module.exports = { esc, stepStates, partState, listItemsSvg, tableRowsSvg, messageSvg, dotSvg };
