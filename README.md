@@ -1,72 +1,113 @@
 # step-diagrams
 
-Diagrams that play step by step. You write a diagram as plain data: boxes, frames, arrows and a list of steps. The library builds one HTML file that opens in any browser. Each step lights the active boxes, moves a dot along the active arrows, and changes the texts that you name.
+Diagrams that play step by step. You write a diagram as plain data: boxes, arrows and a list of steps. Each step lights the parts that act, moves a labelled dot along each message, and changes the texts, lists and tables that you name.
 
-Use it to show how a mechanism works over time: a request through a pipeline, a job through a queue, a crash through a supervision tree.
+Use it to show how a mechanism works over time: a request through a pipeline, a job through a queue, a crash through a supervision tree. One file gives a web page with a player, images for slides and documents, an animated SVG for a README, or a GIF for chat.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark/job-lifecycle.svg">
+  <img src="docs/images/job-lifecycle.svg" alt="The job lifecycle example plays its 12 steps: one Oban job row fails three times, goes through retryable and discarded, and completes after an operator retries it.">
+</picture>
+
+This image is [`examples/job-lifecycle/diagram.json`](examples/job-lifecycle/diagram.json), written with `svg --animated --caption`.
+
+## Install
+
+```sh
+git clone git@github.com:hpcsc/step-diagrams.git
+cd step-diagrams
+```
+
+You need Node 18 or later. The library has no npm dependencies. Two commands need more:
+
+- `png` and `gif` need Chrome or Chromium.
+- `gif` needs ffmpeg. In this repository, `mise install` installs it.
+
+## Quick start
+
+1. Write `my-diagram.json`:
+
+   ```json
+   {
+     "$schema": "docs/schema.json",
+     "id": "hello",
+     "width": 760,
+     "height": 230,
+     "label": "A browser sends a request to a server.",
+     "boxes": [
+       { "id": "browser", "x": 30, "y": 90, "w": 160, "title": "Browser" },
+       { "id": "server", "x": 290, "y": 90, "w": 180, "title": "Server", "sub": "waits", "subId": "status" }
+     ],
+     "arrows": [{ "id": "request", "path": "M190 114 H290" }],
+     "steps": [
+       { "phase": "Request", "text": "The browser sends GET /users/1.", "active": ["request", "browser"], "messages": { "request": "GET /users/1" }, "texts": { "status": "gets the request" } }
+     ]
+   }
+   ```
+
+   With `$schema`, your editor completes the field names and marks a misspelled field.
+
+2. Check it, and fix each problem that the check prints:
+
+   ```sh
+   node cli.js check my-diagram.json
+   ```
+
+3. Build a page, and open it in a browser. Play, Previous and Next move through the steps.
+
+   ```sh
+   node cli.js build my-diagram.json -o my-diagram.html
+   ```
+
+<details>
+<summary>The result: <code>examples/hello</code>, a larger version of this diagram</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark/hello.svg">
   <img src="docs/images/hello.svg" alt="The hello example plays its 4 steps: the browser sends a request, the server reads a row from the database, the response goes back, and in another request the database refuses the query.">
 </picture>
 
-This image is [`examples/hello/diagram.json`](examples/hello/diagram.json), written with `svg --animated --caption`. `npm run images` writes the README images again.
+</details>
 
-The library needs Node 18 or later. It has no npm dependencies. The `png` and `gif` commands also need Chrome or Chromium, and `gif` needs ffmpeg. In this repository, `mise install` installs the ffmpeg version that `mise.toml` names.
+## How a diagram works
 
-## Quick start
+A diagram is a drawing and a list of steps. You place each part with coordinates in the `viewBox` of the drawing.
 
-1. Copy `examples/hello/diagram.json` and change it.
-2. Check it:
+| Part | What it is |
+|---|---|
+| `boxes` | A part that acts: a callback, a job, a plug. A box can be a `cylinder`, a `circle` or a `person`. |
+| `frames` | A rectangle that holds or groups parts: a node, a process, a browser. A frame can be a `cylinder`. |
+| `arrows` | A message or a call between two parts |
+| `texts`, `lists`, `tables` | Fixed text, and content that the steps change |
+| `callouts` | A note that points at one part, in the steps that make it active |
 
-   ```sh
-   node cli.js check my-diagram.json
-   ```
+| A step field | What it does | Carries over |
+|---|---|---|
+| `text`, `phase`, `status` | Says what happens, above the drawing | no |
+| `active` | Lights parts. An active arrow moves a dot. | no |
+| `messages` | Puts a label on the dot of an active arrow | no |
+| `badges` | Marks a crash on a box, or a lost message on an arrow | no |
+| `texts`, `lists`, `tables` | Change the content of a part | yes |
+| `failed`, `stopped`, `hidden`, `filled` | Change how a part looks | yes |
 
-3. Build it:
+A field that carries over keeps its value until a later step sets it again. [`docs/format.md`](docs/format.md) describes every field.
 
-   ```sh
-   node cli.js build my-diagram.json -o my-diagram.html
-   ```
+## Outputs
 
-4. Open `my-diagram.html` in a browser. Play, Previous and Next move through the steps.
+| Command | What it writes | Use it for |
+|---|---|---|
+| `build` | One HTML page with a player | A web page, or a page with many diagrams in tabs |
+| `svg --all` | One SVG image for each step | Slides and documents |
+| `svg --animated` | One SVG that plays every step | A README, or any page that shows images |
+| `png --all` | One PNG image for each step | Tools that do not take SVG |
+| `gif` | One animated GIF | Slack, and slides that play a GIF |
 
-## A diagram
+`--step <n>` writes one step instead of all, `--caption` puts the text of each step under the image, and `--theme dark` uses the dark colours. [`docs/cli.md`](docs/cli.md) describes every command and option.
 
-```json
-{
-  "id": "hello",
-  "width": 760,
-  "height": 230,
-  "label": "A browser sends a request to a server, and the response goes back.",
-  "boxes": [
-    { "id": "browser", "x": 30, "y": 90, "w": 160, "title": "Browser", "sub": "GET /users/1" },
-    { "id": "server", "x": 290, "y": 90, "w": 180, "title": "Server", "sub": "waits", "subId": "server-status" }
-  ],
-  "arrows": [{ "id": "request", "path": "M190 106 H290" }],
-  "steps": [
-    { "phase": "Request", "text": "The browser sends GET /users/1.", "active": ["request", "browser"], "texts": { "server-status": "gets the request" } }
-  ]
-}
-```
+<details>
+<summary>Pages: more than one diagram, and tabs</summary>
 
-- You place each part with coordinates in the `viewBox` of the drawing.
-- A box or a frame can have a `shape`: a `cylinder` for a store, a `circle` for a state, or a `person` for a user.
-- `active` names the boxes, frames and arrows of one step. An active arrow carries a moving dot.
-- `messages` gives an active arrow a short label, such as `GET /users/1`. The label moves in place of the dot, so the reader sees what moves.
-- `texts`, `lists` and `tables` change the content of the parts that you named with an id.
-- `badges` marks a box that crashes in this step, or a message that is lost.
-- A callout is a note with a line to one part. It shows in the steps that name it in `active`.
-- `failed`, `stopped`, `hidden` and `filled` change how a part looks. These four, `texts`, `lists` and `tables` carry over to the next steps until a step changes them.
-
-[`docs/format.md`](docs/format.md) describes every field.
-
-A diagram file is JSON, or a JavaScript module that exports the same object. Write JSON when you can. Any language or tool can write it, and loading it runs no code. Write a module when the steps come from a model, as in the Oban example, or when you want comments and helper functions. The library runs a module as code when it loads it, so load only modules that you trust.
-
-For a JSON file, set `"$schema"` to the path of [`docs/schema.json`](docs/schema.json), as the hello example does. Your editor then completes the field names and marks a misspelled field.
-
-## A page
-
-A page holds one or more diagrams, with HTML around them. A page can also have tabs.
+A page holds one or more diagrams, with HTML around them:
 
 ```json
 {
@@ -78,85 +119,37 @@ A page holds one or more diagrams, with HTML around them. A page can also have t
 }
 ```
 
-A diagram block names the diagram file by its path, relative to the page file. A JavaScript page can also put the diagram object itself in the block.
+A block is a diagram, fixed HTML, a legend or a list of facts. A diagram block names its file relative to the page file. When the page opens, the first diagram plays. On a page with tabs, the first diagram of the open tab plays. [`docs/format.md`](docs/format.md#page) describes every block.
 
-A block is one of:
-- a diagram
-- a fixed piece of HTML, inline or from a file
-- a legend
-- a list of facts
+</details>
 
-When the page opens, the first diagram plays. On a page with tabs, the first diagram of the open tab plays, and a change of tab pauses the others.
+<details>
+<summary>JSON or JavaScript</summary>
 
-## The command line
+A diagram or a page is a `.json` file, or a JavaScript module that exports the same object.
 
-```sh
-node cli.js build <file> [-o out.html] [--fragment] [--strict]
-node cli.js check <file>
-node cli.js svg <file> (--step <n> | --all | --animated) [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--strict] [-o folder]
-node cli.js png <file> (--step <n> | --all) [--diagram <id>] [--theme light|dark] [--caption] [--scale <n>] [--strict] [-o folder]
-node cli.js gif <file> [--diagram <id>] [--theme light|dark] [--caption] [--seconds <n>] [--scale <n>] [--strict] [-o folder]
-```
+Write JSON when you can. Any language or tool can write it, and loading it runs no code. Write a module when the steps come from a model, as in [`oban.js`](examples/elixir-phoenix-runtime/diagrams/oban.js), or when you want comments and helper functions. The library runs a module as code when it loads it, so load only modules that you trust.
 
-`<file>` is a diagram or a page, as a `.json` file or a JavaScript module.
+</details>
 
-- `build` writes one HTML file that opens on its own.
-- `--fragment` leaves out `<html>`, `<head>` and `<body>`, for a host that adds them.
-- `--strict` stops the command when the check finds a problem.
-- `check` prints each problem and exits with code 1 when it finds one.
-- `svg`, `png` and `gif` write images for slides, documents and chat. See the next section.
+<details>
+<summary>Use from code</summary>
 
-## Images for slides and documents
-
-`svg` writes one SVG file for each step. Each file shows the drawing in the state of its step, and needs no script.
-
-```sh
-node cli.js svg examples/hello/diagram.json --all --caption -o images
-```
-
-- `--step 3` writes step 3 only. `--all` writes every step.
-- A page holds more than one diagram, and `svg` writes the steps of each one. `--diagram <id>` writes only that diagram.
-- `--caption` writes the step number, the phase, the text and the status under the drawing. Without it, the image holds the drawing only, and the text can go in the document or in the notes of the slide.
-- `--theme dark` uses the dark colours. The default is `light`.
-- The files are `<folder>/<diagram id>-<step>.svg`, for example `images/hello-03.svg`. Without `-o`, the folder is `dist/<name of the folder of the file>`.
-
-A still image has no moving dot. The arrowhead at the end where the message arrives has the accent colour, so the direction stays clear, also for an arrow that a step runs backwards.
-
-`--animated` writes one SVG file for each diagram, `<folder>/<diagram id>.svg`, that shows the steps one after the other and starts again after the last one. Each step shows for 5.6 seconds, as in the player, and `--seconds <n>` changes that. The dots move along the active arrows. A browser plays the file also in an `<img>` tag, for example in a README on GitHub. The file has no Pause, Previous or Next, and a tool that cannot run CSS animations shows only the first step.
-
-`png` writes the same images as PNG files, for tools that do not take SVG. It opens each SVG in headless Chrome and saves a screenshot, four at a time. `--scale` sets the pixels for each unit of the drawing: the default 2 gives an image 2000 pixels wide for a drawing 1000 units wide. The command finds Chrome or Chromium in the usual places. Set `CHROME_PATH` to use another program file.
-
-`gif` writes one animated GIF for each diagram, `<folder>/<diagram id>.gif`, for places that play a GIF but not an SVG, such as Slack or a slide. It makes the PNG of each step first, and then ffmpeg joins them with one palette for all steps. `--seconds` and `--scale` work as above, so the Oban example with captions gives a GIF of 2000 × 1800 pixels and about 700 KB. A GIF has no moving dots. Set `FFMPEG_PATH` when the command does not find ffmpeg.
-
-The SVG loads IBM Plex from Google Fonts when it opens in a browser on its own. In an `<img>` tag, and in tools that cannot load fonts from the internet, it uses the fallback fonts, so a text can be a little wider.
-
-## What the check finds
-
-- an id that two parts share
-- a step that names a part that does not exist
-- a step without text
-- a box or frame outside the drawing
-- two boxes that overlap
-- a title or a text too long for its box, also for the values that the steps set, and a cell too long for its column
-- a table row with more cells than the table has columns
-- an arrow that crosses a box, a solid panel, a fixed text or a frame label, when it does not start or end there
-- a message on an arrow that is not active in its step
-- a message label that covers a fixed text, a frame label or an arrow label, when it stays at the middle of its arrow in a still image
-
-The text widths are estimates. A title that the check accepts can still be a few pixels too long, so look at the result once.
-
-## Use from code
+Install the library from your clone with `npm install <path to the clone>`. Then:
 
 ```js
 const { build, check, stepSvg, animatedSvg, svgToPng, svgsToPngs, pngsToGif } = require("step-diagrams");
+
 const html = build(require("./page.json"), { dir: __dirname });
 const svg = stepSvg(require("./diagram.json"), 3, { theme: "light", caption: true });
-const png = await svgToPng(svg, { scale: 2 });
 const animated = animatedSvg(require("./diagram.json"), { seconds: 4 });
+const png = await svgToPng(svg, { scale: 2 });
 const gif = await pngsToGif(await svgsToPngs([svg, svg]), { seconds: 4 });
 ```
 
-`dir` is the folder that the paths in a page start from: the diagram files and the `file` blocks. `check` takes the same `dir`.
+`dir` is the folder that the paths in a page start from: the diagram files and the `file` blocks. `check` takes the same `dir`. The command `npx step-diagrams` also works in that project.
+
+</details>
 
 ## Use with Claude
 
@@ -170,17 +163,20 @@ ln -s "$PWD/skill/step-diagrams" ~/.claude/skills/step-diagrams
 
 | Folder | What it shows |
 |---|---|
-| `examples/hello` | the smallest useful diagram, in JSON |
-| `examples/job-lifecycle` | the states of one Oban job row, in JSON: circles for the states, a cylinder for the table, a person for the operator, with message labels and crash badges |
-| `examples/elixir-phoenix-runtime` | ten tabs: Oban, LiveView, supervision, GenServer, the Ecto pool, config, tasks, telemetry, Plug and LiveComponents |
+| [`examples/hello`](examples/hello/diagram.json) | The smallest useful diagram, in JSON |
+| [`examples/job-lifecycle`](examples/job-lifecycle/diagram.json) | The states of one Oban job row, in JSON: circles, a cylinder and a person, with message labels and crash badges |
+| [`examples/elixir-phoenix-runtime`](examples/elixir-phoenix-runtime/page.js) | A page with ten tabs: Oban, LiveView, supervision, GenServer, the Ecto pool, config, tasks, telemetry, Plug and LiveComponents |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark/job-lifecycle.svg">
-  <img src="docs/images/job-lifecycle.svg" alt="The job lifecycle example plays its 12 steps: one Oban job row fails three times, goes through retryable and discarded, and completes after an operator retries it.">
-</picture>
+<details>
+<summary>Development</summary>
 
-The image above is `examples/job-lifecycle`, written with `svg --animated --caption --seconds 5`.
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the tests. The PNG and GIF tests skip when Chrome or ffmpeg is missing. |
+| `npm run examples` | Builds the example pages into `dist/` |
+| `npm run images` | Writes the README images in `docs/images` from the examples |
+| `mise install` | Installs the ffmpeg version that `mise.toml` names |
 
-`npm run examples` builds all three into `dist/`. `npm test` runs the tests.
+The CI runs on each push to `main`, with Node 18, 24 and 26. It runs the tests, builds the examples, and fails when the README images differ from what `npm run images` writes. Run `npm run images` after a change to an example or to the styles.
 
-The Oban and LiveView diagrams compute their steps in code, from a model of jobs or of page states. The output is still plain step data, so a diagram file can be data, code, or both.
+</details>
