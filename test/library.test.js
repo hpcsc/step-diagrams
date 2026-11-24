@@ -409,6 +409,13 @@ test("stepSvg", async t => {
     assert.match(svg, /<text x="34" y="150" class="t-label" style="font-size:12px">Database<\/text>/);
   });
 
+  await t.test("puts the crash mark of a circle on the circle, not at the corner of its rectangle", () => {
+    const d = small();
+    Object.assign(d.boxes[1], { shape: "circle", h: 60 });
+    d.steps[0].badges = { b: "crash" };
+    assert.match(stepSvg(d, 1), /<g class="badge crash"><circle cx="362.42640687119285" cy="48.78679656440357" r="10"\/>/);
+  });
+
   await t.test("the caption holds the step number, the phase and the text", () => {
     const svg = stepSvg(small(), 1, { caption: true });
     assert.match(svg, /Step 1 of 1<tspan dx="14" class="caption-phase">ONE<\/tspan>/);

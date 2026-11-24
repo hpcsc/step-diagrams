@@ -177,7 +177,10 @@ const BADGE_FROM_END = 16;
 function badgePlaces(d, id) {
   const part = [...(d.boxes || []), ...(d.frames || [])].find(p => p.id === id);
   if (part) {
-    const corner = [part.x + part.w - 2, part.y + 2];
+    const h = part.h || 48;
+    const corner = part.shape === "circle"
+      ? [part.x + part.w / 2 + (part.w / 2) * Math.SQRT1_2, part.y + h / 2 - (h / 2) * Math.SQRT1_2]
+      : [part.x + part.w - 2, part.y + (part.shape === "cylinder" ? Math.min(10, h / 6) : 2)];
     return { forward: corner, backward: corner };
   }
   const arrow = (d.arrows || []).find(a => a.id === id);
