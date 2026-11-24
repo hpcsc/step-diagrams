@@ -47,6 +47,7 @@ module.exports = {
       warning: true,
       active: ["r1exit"],
       failed: ["t1", "c1"],
+      badges: {t1: "crash", c1: "crash"},
       texts: {t1s: "crashed", c1s: "crashed with the task"},
     },
     {
@@ -69,6 +70,7 @@ module.exports = {
       warning: true,
       active: ["r2down"],
       failed: ["t2"],
+      badges: {t2: "crash"},
       texts: {t2s: "crashed", c2s: "got :DOWN, stays alive"},
     },
     {
@@ -92,6 +94,7 @@ module.exports = {
       warning: true,
       active: ["r3res", "ha"],
       failed: ["t3"],
+      badges: {t3: "crash"},
       texts: {t3s: "crashed", has: "{:exit, reason}"},
     },
     {

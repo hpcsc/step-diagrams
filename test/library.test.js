@@ -122,6 +122,12 @@ test("examples", async t => {
 });
 
 test("build", async t => {
+  await t.test("a part with a badge in any step gets a place for the badge on the page", () => {
+    const d = small();
+    d.steps[0].badges = { b: "crash" };
+    assert.match(build(d), /<g data-badge="b" data-forward="378 42" data-backward="378 42"><\/g>/);
+  });
+
   await t.test("each arrow on the page knows its middle, for a message with reduced motion", () => {
     assert.match(build(small()), /data-arrow data-middle="200 64"/);
   });
@@ -212,6 +218,17 @@ test("check", async t => {
       'small: step 2: a row of the table "jobs" has 3 cells, and the table has 2 columns',
       'small: step 2: tables names "nope", which is not a table',
       'small: table jobs: the cell "a state that is much too long" is too long for the column "STATE"',
+    ]);
+  });
+
+  await t.test("a badge of the wrong kind for its part is reported", () => {
+    const d = small();
+    d.steps[0].badges = { ab: "crash", a: "lost", nope: "crash", b: "late" };
+    assert.deepStrictEqual(check(d), [
+      'small: step 1: badges gives "crash" to the arrow "ab": use crash on a box or a frame',
+      'small: step 1: badges gives "lost" to "a": use lost on an arrow',
+      'small: step 1: badges names "nope", which is not a box, a frame or an arrow',
+      'small: step 1: badges gives "late" to "b": use crash or lost',
     ]);
   });
 
@@ -339,6 +356,20 @@ test("stepSvg", async t => {
     const svg = stepSvg(withTable(), 2);
     assert.match(svg, /<text x="20" y="140" class="t-head">ID<\/text><text x="80" y="140" class="t-head">STATE<\/text>/);
     assert.match(svg, /<text x="20" y="168" class="t-mono">101<\/text><text x="80" y="168" class="t-list t-active">running<\/text>/);
+  });
+
+  await t.test("draws a crash mark at the corner of a box, and a lost mark near the arriving end of an arrow", () => {
+    const d = small();
+    d.steps[0].badges = { b: "crash", ab: "lost" };
+    const svg = stepSvg(d, 1);
+    assert.match(svg, /<g class="badge crash"><circle cx="378" cy="42" r="10"\/>/);
+    assert.match(svg, /<g class="badge lost"><circle cx="244" cy="64" r="9"\/>/);
+  });
+
+  await t.test("puts the lost mark at the start of an arrow that the step runs backwards", () => {
+    const d = small();
+    Object.assign(d.steps[0], { active: ["ab<"], badges: { ab: "lost" } });
+    assert.match(stepSvg(d, 1), /<g class="badge lost"><circle cx="156" cy="64" r="9"\/>/);
   });
 
   await t.test("the caption holds the step number, the phase and the text", () => {

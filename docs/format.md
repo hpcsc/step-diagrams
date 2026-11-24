@@ -107,6 +107,7 @@ A step sets the rows of a table to an array of rows. A row is an array of cells,
 | `status` | no | One line under the text, for example the counts at this moment. |
 | `active` | no | Ids of the boxes, frames, texts and arrows of this step. End an arrow id with `<` to move the dot backwards. |
 | `messages` | no | `{ arrowId: text }`: what an active arrow carries in this step, for example `:get` or `GET /users/1`. The label moves along the arrow in place of the dot. In a still image, and in the player with reduced motion, it stays at the middle of the arrow. Keep it short: each character needs about 6 units. |
+| `badges` | no | `{ id: kind }`: a mark for this step only. `crash` on a box or a frame draws a lightning mark at its top right corner. `lost` on an arrow draws an X near the end where the message arrives, for a message that is lost or dropped. |
 | `texts` | yes | `{ id: value }` for text slots, box titles, box second lines and arrow labels. |
 | `lists` | yes | `{ id: [items] }`. |
 | `tables` | yes | `{ id: [rows] }`. |

@@ -1,14 +1,14 @@
 const fs = require("fs");
 const path = require("path");
 
-const { esc, stepStates, partState, listItemsSvg, tableRowsSvg, messageSvg, dotSvg } = require("./steps");
-const { pathMiddle } = require("./geometry");
+const { esc, stepStates, partState, listItemsSvg, tableRowsSvg, badgeSvg, messageSvg, dotSvg } = require("./steps");
+const { pathMiddle, pathNearEnd } = require("./geometry");
 const { tokensCss } = require("./theme");
 
 const readSource = name => fs.readFileSync(path.join(__dirname, name), "utf8");
 const diagramCss = readSource("diagram.css");
 const css = tokensCss + readSource("page.css") + diagramCss;
-const runtime = [esc, stepStates, partState, listItemsSvg, tableRowsSvg, messageSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
+const runtime = [esc, stepStates, partState, listItemsSvg, tableRowsSvg, badgeSvg, messageSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
 
 const STATE_CLASSES = ["active", "failed", "stopped", "filled"];
 
@@ -119,6 +119,30 @@ function arrowSvg(a, view) {
   return `\n      <g class="arrow${part.classes}"><path d="${a.path}" class="${edgeClass}"${markers}/>${labels}${dots}</g>`;
 }
 
+const BADGE_FROM_END = 16;
+
+function badgePlaces(d, id) {
+  const part = [...(d.boxes || []), ...(d.frames || [])].find(p => p.id === id);
+  if (part) {
+    const corner = [part.x + part.w - 2, part.y + 2];
+    return { forward: corner, backward: corner };
+  }
+  const arrow = (d.arrows || []).find(a => a.id === id);
+  return { forward: pathNearEnd(arrow.path, BADGE_FROM_END), backward: pathNearEnd(arrow.path, BADGE_FROM_END, true) };
+}
+
+function badgesSvg(d, view) {
+  const ids = [...new Set((d.steps || []).flatMap(s => Object.keys(s.badges || {})))];
+  return ids.map(id => {
+    const places = badgePlaces(d, id);
+    if (!view.state) return `\n      <g data-badge="${esc(id)}" data-forward="${places.forward.join(" ")}" data-backward="${places.backward.join(" ")}"></g>`;
+    const kind = (view.state.badges || {})[id];
+    if (!kind || partState(view.state, id, false).hidden) return "";
+    const entry = view.state.active.find(e => e.id === id);
+    return "\n      " + badgeSvg(kind, ...(entry && entry.reverse ? places.backward : places.forward));
+  }).join("");
+}
+
 function markersSvg(prefix) {
   const marker = (name, cls) => `<marker id="${prefix}-${name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="${cls}"/></marker>`;
   return `<defs>${marker("head", "head")}${marker("head-active", "head-active")}</defs>`;
@@ -132,6 +156,7 @@ function drawingSvg(d, view) {
     ...(d.lists || []).map(l => listSvg(l, view)),
     ...(d.tables || []).map(t => tableSvg(t, view)),
     ...(d.arrows || []).map(a => arrowSvg(a, view)),
+    badgesSvg(d, view),
   ].join("");
 }
 

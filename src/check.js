@@ -52,6 +52,13 @@ function checkDiagram(d) {
     for (const entry of s.active || []) { const id = entry.replace(/<$/, ""); if (!elementIds.has(id)) say(`${where}: active names "${id}", which is not an element`); }
     for (const id of Object.keys(s.texts || {})) if (!textIds.has(id)) say(`${where}: texts names "${id}", which is not a text`);
     for (const id of Object.keys(s.lists || {})) if (!listIds.has(id)) say(`${where}: lists names "${id}", which is not a list`);
+    for (const [id, kind] of Object.entries(s.badges || {})) {
+      const onPart = [...(d.boxes || []), ...(d.frames || [])].some(p => p.id === id);
+      if (!onPart && !arrowIds.has(id)) say(`${where}: badges names "${id}", which is not a box, a frame or an arrow`);
+      else if (kind === "crash" && !onPart) say(`${where}: badges gives "crash" to the arrow "${id}": use crash on a box or a frame`);
+      else if (kind === "lost" && onPart) say(`${where}: badges gives "lost" to "${id}": use lost on an arrow`);
+      else if (kind !== "crash" && kind !== "lost") say(`${where}: badges gives "${kind}" to "${id}": use crash or lost`);
+    }
     for (const [id, rows] of Object.entries(s.tables || {})) {
       const table = (d.tables || []).find(t => t.id === id);
       if (!table) { say(`${where}: tables names "${id}", which is not a table`); continue; }

@@ -62,6 +62,7 @@ module.exports = {
       warning: true,
       active: ["crash"],
       failed: ["c3"],
+      badges: {c3: "crash"},
       texts: {st3: "crashed"},
     },
     {
@@ -109,6 +110,7 @@ module.exports = {
       warning: true,
       active: ["crash"],
       failed: ["c3"],
+      badges: {c3: "crash"},
       stopped: [],
       texts: {st1: "running", st2: "running", st3: "crashes again and again", st4: "running", "sup-s":"restarts in 5 s: 4 of 3"},
     },

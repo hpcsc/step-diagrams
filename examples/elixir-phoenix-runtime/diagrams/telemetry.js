@@ -64,6 +64,7 @@ module.exports = {
       warning: true,
       active: ["aB", "tblPanel"],
       failed: ["hB"],
+      badges: {hB: "crash"},
       texts: {hAs: "writes a log line", hBs: "raised: detached"},
       lists: {tbl: ["[:oban, :job, :stop] → A"]},
     },

@@ -35,6 +35,7 @@ Show the parts that the mechanism depends on, and leave out the rest.
 - One step moves one thing: one message, one callback, one change of state.
 - `text` says what happens, in one to three plain sentences. `status` holds one line of counts or a location, when that helps.
 - Give each moving message a label with `messages`, for example `{:add, 5}`, when the payload matters to the mechanism. Keep the label to about 12 characters.
+- In the step where a part crashes, add `badges: { id: "crash" }` as well as `failed`. For a message that is lost or dropped, add `badges: { arrowId: "lost" }`.
 - Use `failed` for a crash or a refusal, `stopped` for a part that no longer runs, `hidden` for a part that does not exist yet, and `optional: true` on an arrow for a message that happens once.
 - Remember which fields carry over: `texts`, `lists`, `tables`, `failed`, `stopped`, `hidden` and `filled`. Set `failed: []` to clear it.
 - When the steps follow a model, such as jobs in a queue, compute them in the diagram file. Do not copy states by hand.

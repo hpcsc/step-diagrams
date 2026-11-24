@@ -47,6 +47,13 @@ function mountDiagram(root, steps) {
       g.querySelector(".dots").innerHTML = !entry ? "" : !reduce ? dotSvg(edge.getAttribute("d"), entry.reverse, message) : message ? messageSvg(message, ...middle) : "";
     });
 
+    root.querySelectorAll("[data-badge]").forEach(g => {
+      const id = g.dataset.badge, kind = (s.badges || {})[id];
+      const entry = s.active.find(a => a.id === id);
+      const place = (entry && entry.reverse ? g.dataset.backward : g.dataset.forward).split(" ").map(Number);
+      g.innerHTML = kind && !s.hidden.includes(id) ? badgeSvg(kind, ...place) : "";
+    });
+
     control("step").textContent = `Step ${index + 1} of ${states.length}`;
     control("phase").textContent = s.phase || "";
     control("phase").classList.toggle("warning", !!s.warning);

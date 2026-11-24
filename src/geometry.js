@@ -33,4 +33,12 @@ function pathMiddle(d) {
   return points[points.length - 1];
 }
 
-module.exports = { pathPoints, pathMiddle };
+function pathNearEnd(d, distance, atStart = false) {
+  const points = pathPoints(d);
+  const [end, before] = atStart ? [points[0], points[1]] : [points[points.length - 1], points[points.length - 2]];
+  const length = Math.hypot(before[0] - end[0], before[1] - end[1]);
+  const share = length ? Math.min(distance, length / 2) / length : 0;
+  return [end[0] + (before[0] - end[0]) * share, end[1] + (before[1] - end[1]) * share];
+}
+
+module.exports = { pathPoints, pathMiddle, pathNearEnd };

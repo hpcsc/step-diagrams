@@ -131,6 +131,7 @@ module.exports = {
       status: "Runs now in: the server",
       active: ["reply"],
       messages: {reply: "reply"},
+      badges: {reply: "lost"},
       failed: [],
       texts: {stA: "late reply dropped"},
     },

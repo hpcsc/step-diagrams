@@ -46,6 +46,10 @@ svg.diagram { color: #e4e8ef; }
 .diagram .head { fill: currentColor; }
 .diagram .head-active { fill: #7ea4ff; }
 .diagram .dot { fill: #7ea4ff; }
+.diagram .badge.crash circle { fill: #f0a062; stroke: #1a202b; stroke-width: 2; }
+.diagram .badge.crash path { fill: #0c1221; }
+.diagram .badge.lost circle { fill: #1a202b; stroke: #f0a062; stroke-width: 1.5; }
+.diagram .badge.lost path { stroke: #f0a062; stroke-width: 2; stroke-linecap: round; }
 .diagram .arrow .message rect { fill: #7ea4ff; }
 .diagram .arrow .message text { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10px; font-weight: 600; fill: #0c1221; }
 

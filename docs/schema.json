@@ -186,6 +186,7 @@
         "status": { "type": "string", "description": "One line under the text." },
         "active": { "type": "array", "items": { "type": "string", "pattern": "^[^<]+<?$" }, "description": "Ids of the active parts. End an arrow id with < to move the dot backwards." },
         "messages": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "Labels for active arrows: what each one carries in this step. The label moves along the arrow in place of the dot." },
+        "badges": { "type": "object", "additionalProperties": { "enum": ["crash", "lost"] }, "description": "A mark for this step only: crash on a box or a frame, lost on an arrow." },
         "texts": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Values for text slots, box titles, second lines and arrow labels." },
         "lists": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/item" } } },
         "tables": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "array", "items": { "$ref": "#/$defs/item" } } }, "description": "The rows of each table. A row is a list of cells, one for each column." },
