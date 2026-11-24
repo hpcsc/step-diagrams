@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="760" height="314" viewBox="0 0 760 314" role="img" aria-label="A browser sends a request to a server, the server reads a row from the database, and the response goes back. The image shows the 4 steps in turn, 4 s each.">
+<style><![CDATA[
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap");
+svg.diagram { color: #1a2130; }
+.diagram text { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1a2130; font-size: 12px; }
+.diagram .t-small { fill: #5a6476; font-size: 11px; }
+.diagram .t-muted { fill: #5a6476; }
+.diagram .t-label { font-size: 13px; font-weight: 600; }
+.diagram .t-title { font-size: 15px; font-weight: 600; }
+.diagram .t-mono { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; }
+.diagram .t-code { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 600; }
+.diagram .t-head { fill: #5a6476; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; }
+.diagram .t-mono-small { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; fill: #5a6476; }
+.diagram .t-list { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; }
+.diagram .t-accent, .diagram .t-active { fill: #2d5fd6; font-weight: 600; }
+.diagram .t-done { fill: #1c7a4b; font-weight: 600; }
+.diagram .t-failed { fill: #b0521a; font-weight: 600; }
+.diagram text.active { fill: #2d5fd6; font-weight: 600; }
+.diagram text.failed { fill: #b0521a; font-weight: 600; }
+
+.diagram rect.group { fill: #eaeef4; stroke: #5a6476; stroke-width: 1.25; stroke-dasharray: 6 5; }
+.diagram rect.panel { fill: #ffffff; stroke: #1a2130; stroke-width: 1.25; }
+.diagram rect.logical { fill: none; stroke: #5a6476; stroke-width: 1.25; stroke-dasharray: 5 4; }
+.diagram rect.panel.active { stroke: #2d5fd6; stroke-width: 2.2; }
+.diagram rect.solid { fill: #2d5fd6; stroke: none; }
+.diagram .t-ink { fill: #ffffff; }
+.diagram .rule { stroke: #cbd2dd; stroke-width: 1; }
+.diagram rect.stopped { stroke-dasharray: 6 5; }
+
+.diagram .box rect { fill: #ffffff; stroke: #1a2130; stroke-width: 1.2; transition: fill 0.3s, stroke 0.3s; }
+.diagram .box .box-title { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; font-weight: 600; }
+.diagram .box .box-sub { font-size: 10.5px; fill: #5a6476; }
+.diagram .box.logical rect { fill: none; stroke: #5a6476; stroke-dasharray: 5 4; }
+.diagram .box.solid rect, .diagram .box.filled rect { fill: #2d5fd6; stroke: #2d5fd6; stroke-dasharray: none; }
+.diagram .box.active rect { fill: #2d5fd6; stroke: #2d5fd6; stroke-dasharray: none; }
+.diagram .box.failed rect { fill: #b0521a; stroke: #b0521a; stroke-dasharray: none; }
+.diagram .box.solid text, .diagram .box.filled text, .diagram .box.active text, .diagram .box.failed text { fill: #ffffff; }
+.diagram .box.stopped rect { stroke-dasharray: 5 4; }
+.diagram .stopped { opacity: 0.4; transition: opacity 0.4s; }
+
+.diagram .edge { fill: none; stroke: #1a2130; stroke-width: 1.4; transition: stroke 0.3s; }
+.diagram .edge.dashed { stroke-dasharray: 5 4; }
+.diagram .arrow text { fill: #5a6476; font-size: 11px; }
+.diagram .arrow.active .edge { stroke: #2d5fd6; stroke-width: 2.2; }
+.diagram .arrow.active text { fill: #2d5fd6; }
+.diagram .head { fill: currentColor; }
+.diagram .head-active { fill: #2d5fd6; }
+.diagram .dot { fill: #2d5fd6; }
+
+.diagram .changed { animation: fade-in 0.7s ease-out; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram .dot { display: none; }
+  .diagram .changed { animation: none; }
+  .diagram .box rect, .diagram .edge, .diagram .stopped { transition: none; }
+}
+.diagram .caption-step { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; fill: #5a6476; }
+.diagram .caption-phase { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; fill: #2d5fd6; }
+.diagram .caption-phase.warning { fill: #b0521a; }
+.diagram .caption-text { font-size: 15px; }
+.diagram .caption-status { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #5a6476; }
+.step { visibility: hidden; animation: show-step 16s linear infinite; }
+.step.first { visibility: visible; }
+@keyframes show-step { 0% { visibility: visible; } 25% { visibility: hidden; } 100% { visibility: hidden; } }
+
+]]></style>
+<rect width="100%" height="100%" fill="#f5f7fa"/>
+<defs><marker id="d-hello-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="d-hello-head-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head-active"/></marker></defs><g class="step first" style="animation-delay: 0s">
+      <rect x="10" y="10" width="740" height="210" rx="10" class="group"/>
+      <text x="24" y="30" class="t-label" style="font-size:12px">One request</text>
+      <rect x="560" y="60" width="170" height="120" rx="10" class="panel"/>
+      <text x="574" y="80" class="t-label" style="font-size:12px">Database</text>
+      <g class="box active"><rect x="30" y="90" width="160" height="48" rx="7"/><text x="40" y="110" class="box-title">Browser</text><text x="40" y="127" class="box-sub">GET /users/1</text></g>
+      <g class="box"><rect x="290" y="90" width="180" height="48" rx="7"/><text x="300" y="110" class="box-title">Server</text><text x="300" y="127" class="box-sub">gets the request</text></g>
+      <text x="30" y="200" class="t-small">The dot shows where the data goes in each step.</text>
+      <g><text x="576" y="110" class="t-small">no query yet</text></g>
+      <g class="arrow active"><path d="M190 106 H290" class="edge" marker-end="url(#d-hello-head-active)"/><text x="240" y="98" text-anchor="middle">request</text><g class="dots"><circle class="dot" r="4.5"><animateMotion dur="1.3s" repeatCount="indefinite" path="M190 106 H290"/></circle></g></g>
+      <g class="arrow"><path d="M470 114 H560" class="edge" marker-end="url(#d-hello-head)"/></g>
+      <g class="arrow"><path d="M290 130 H190" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="150" text-anchor="middle">response</text></g>
+<line x1="24" y1="238" x2="736" y2="238" class="rule"/>
+<text x="24" y="266" class="caption-step">Step 1 of 4<tspan dx="14" class="caption-phase">REQUEST</tspan></text>
+<text x="24" y="290" class="caption-text">The browser sends GET /users/1 to the server.</text>
+</g>
+<g class="step" style="animation-delay: 4s">
+      <rect x="10" y="10" width="740" height="210" rx="10" class="group"/>
+      <text x="24" y="30" class="t-label" style="font-size:12px">One request</text>
+      <rect x="560" y="60" width="170" height="120" rx="10" class="panel active"/>
+      <text x="574" y="80" class="t-label active" style="font-size:12px">Database</text>
+      <g class="box"><rect x="30" y="90" width="160" height="48" rx="7"/><text x="40" y="110" class="box-title">Browser</text><text x="40" y="127" class="box-sub">GET /users/1</text></g>
+      <g class="box active"><rect x="290" y="90" width="180" height="48" rx="7"/><text x="300" y="110" class="box-title">Server</text><text x="300" y="127" class="box-sub">gets the request</text></g>
+      <text x="30" y="200" class="t-small">The dot shows where the data goes in each step.</text>
+      <g><text x="576" y="110" class="t-list">SELECT … FROM users</text><text x="576" y="128" class="t-list">1 row</text></g>
+      <g class="arrow"><path d="M190 106 H290" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="98" text-anchor="middle">request</text></g>
+      <g class="arrow active"><path d="M470 114 H560" class="edge" marker-end="url(#d-hello-head-active)"/><g class="dots"><circle class="dot" r="4.5"><animateMotion dur="1.3s" repeatCount="indefinite" path="M470 114 H560"/></circle></g></g>
+      <g class="arrow"><path d="M290 130 H190" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="150" text-anchor="middle">response</text></g>
+<line x1="24" y1="238" x2="736" y2="238" class="rule"/>
+<text x="24" y="266" class="caption-step">Step 2 of 4<tspan dx="14" class="caption-phase">QUERY</tspan></text>
+<text x="24" y="290" class="caption-text">The server reads the user from the database.</text>
+</g>
+<g class="step" style="animation-delay: 8s">
+      <rect x="10" y="10" width="740" height="210" rx="10" class="group"/>
+      <text x="24" y="30" class="t-label" style="font-size:12px">One request</text>
+      <rect x="560" y="60" width="170" height="120" rx="10" class="panel"/>
+      <text x="574" y="80" class="t-label" style="font-size:12px">Database</text>
+      <g class="box active"><rect x="30" y="90" width="160" height="48" rx="7"/><text x="40" y="110" class="box-title">Browser</text><text x="40" y="127" class="box-sub">GET /users/1</text></g>
+      <g class="box"><rect x="290" y="90" width="180" height="48" rx="7"/><text x="300" y="110" class="box-title">Server</text><text x="300" y="127" class="box-sub">sent a 200</text></g>
+      <text x="30" y="200" class="t-small">The dot shows where the data goes in each step.</text>
+      <g><text x="576" y="110" class="t-list">SELECT … FROM users</text><text x="576" y="128" class="t-list">1 row</text></g>
+      <g class="arrow"><path d="M190 106 H290" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="98" text-anchor="middle">request</text></g>
+      <g class="arrow"><path d="M470 114 H560" class="edge" marker-end="url(#d-hello-head)"/></g>
+      <g class="arrow active"><path d="M290 130 H190" class="edge" marker-end="url(#d-hello-head-active)"/><text x="240" y="150" text-anchor="middle">response</text><g class="dots"><circle class="dot" r="4.5"><animateMotion dur="1.3s" repeatCount="indefinite" path="M290 130 H190"/></circle></g></g>
+<line x1="24" y1="238" x2="736" y2="238" class="rule"/>
+<text x="24" y="266" class="caption-step">Step 3 of 4<tspan dx="14" class="caption-phase">RESPONSE</tspan></text>
+<text x="24" y="290" class="caption-text">The server sends the page back to the browser.</text>
+</g>
+<g class="step" style="animation-delay: 12s">
+      <rect x="10" y="10" width="740" height="210" rx="10" class="group"/>
+      <text x="24" y="30" class="t-label" style="font-size:12px">One request</text>
+      <rect x="560" y="60" width="170" height="120" rx="10" class="panel failed"/>
+      <text x="574" y="80" class="t-label failed" style="font-size:12px">Database</text>
+      <g class="box"><rect x="30" y="90" width="160" height="48" rx="7"/><text x="40" y="110" class="box-title">Browser</text><text x="40" y="127" class="box-sub">GET /users/1</text></g>
+      <g class="box failed"><rect x="290" y="90" width="180" height="48" rx="7"/><text x="300" y="110" class="box-title">Server</text><text x="300" y="127" class="box-sub">sent a 500</text></g>
+      <text x="30" y="200" class="t-small">The dot shows where the data goes in each step.</text>
+      <g><text x="576" y="110" class="t-list t-failed">connection refused</text></g>
+      <g class="arrow"><path d="M190 106 H290" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="98" text-anchor="middle">request</text></g>
+      <g class="arrow"><path d="M470 114 H560" class="edge" marker-end="url(#d-hello-head)"/></g>
+      <g class="arrow"><path d="M290 130 H190" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="150" text-anchor="middle">response</text></g>
+<line x1="24" y1="238" x2="736" y2="238" class="rule"/>
+<text x="24" y="266" class="caption-step">Step 4 of 4<tspan dx="14" class="caption-phase warning">A FAILED QUERY</tspan></text>
+<text x="24" y="290" class="caption-text">In another request, the database refuses the query, and the server answers with an error.</text>
+</g>
+</svg>

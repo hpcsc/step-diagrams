@@ -4,6 +4,13 @@ Diagrams that play step by step. You write a diagram as plain data: boxes, frame
 
 Use it to show how a mechanism works over time: a request through a pipeline, a job through a queue, a crash through a supervision tree.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark/hello.svg">
+  <img src="docs/images/hello.svg" alt="The hello example plays its 4 steps: the browser sends a request, the server reads a row from the database, the response goes back, and in another request the database refuses the query.">
+</picture>
+
+This image is [`examples/hello/diagram.js`](examples/hello/diagram.js), written with `svg --animated --caption`. `npm run images` writes it again.
+
 The library needs Node 18 or later. It has no npm dependencies. The `png` and `gif` commands also need Chrome or Chromium, and `gif` needs ffmpeg. In this repository, `mise install` installs the ffmpeg version that `mise.toml` names.
 
 ## Quick start
