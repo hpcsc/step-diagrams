@@ -337,6 +337,12 @@ test("check", async t => {
     assert.ok(check(d).includes('small: box b: the title "a longer name" is too long for its width'));
   });
 
+  await t.test("a cylinder too low for its second line is reported", () => {
+    const d = small();
+    Object.assign(d.boxes[1], { shape: "cylinder", sub: "rows" });
+    assert.ok(check(d).includes("small: box b: a cylinder with a second line needs a height of at least 64"));
+  });
+
   await t.test("a box outside the drawing is reported", () => {
     const d = small();
     d.boxes[1].x = 350;
@@ -465,6 +471,13 @@ test("stepSvg", async t => {
     assert.match(svg, /<ellipse cx="320" cy="70" rx="60" ry="30" class="shape"\/><text x="320" y="74" class="box-title" text-anchor="middle">B<\/text>/);
     assert.match(svg, /<path d="M20 120 A180 10 0 0 1 380 120 V180 A180 10 0 0 1 20 180 Z" class="panel"\/><path d="M20 120 A180 10 0 0 0 380 120" class="rim"\/>/);
     assert.match(svg, /<text x="34" y="150" class="t-label" style="font-size:12px">Database<\/text>/);
+  });
+
+  await t.test("centres the texts of a cylinder box in its body, below the rim", () => {
+    const d = small();
+    d.height = 140;
+    Object.assign(d.boxes[1], { shape: "cylinder", h: 80, sub: "rows" });
+    assert.match(stepSvg(d, 1), /<text x="270" y="82" class="box-title">B<\/text><text x="270" y="98" class="box-sub">rows<\/text>/);
   });
 
   await t.test("puts the crash mark of a circle on the circle, not at the corner of its rectangle", () => {

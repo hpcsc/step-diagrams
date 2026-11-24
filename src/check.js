@@ -81,6 +81,7 @@ function checkDiagram(d) {
 
   const values = id => [...new Set((d.steps || []).map(s => (s.texts || {})[id]).filter(v => v !== undefined))];
   for (const b of d.boxes || []) {
+    if (b.shape === "cylinder" && (b.sub !== undefined || b.subId) && (b.h || 48) < 64) say(`box ${b.id}: a cylinder with a second line needs a height of at least 64`);
     const room = b.shape === "circle" ? b.w * 0.7 : b.shape === "person" ? b.w - 16 - PERSON_WIDTH : b.center ? b.w - 6 : b.w - 16;
     for (const title of [b.title, ...(b.titleId ? values(b.titleId) : [])]) if (String(title ?? "").length * BOX_TITLE > room) say(`box ${b.id}: the title "${title}" is too long for its width`);
     for (const sub of [b.sub, ...(b.subId ? values(b.subId) : [])]) if (sub && String(sub).length * BOX_SUB > room) say(`box ${b.id}: the text "${sub}" is too long for its width`);

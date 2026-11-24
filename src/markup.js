@@ -90,7 +90,7 @@ function boxOutline(b, h) {
   if (b.shape === "circle") return { svg: `<ellipse cx="${b.x + b.w / 2}" cy="${b.y + h / 2}" rx="${b.w / 2}" ry="${h / 2}" class="shape"/>`, left: 0, top: 0, center: true };
   if (b.shape === "cylinder") {
     const cylinder = cylinderSvg(b.x, b.y, b.w, h, "shape");
-    return { svg: cylinder.svg, left: 0, top: cylinder.ry, center: b.center };
+    return { svg: cylinder.svg, left: 0, top: 2 * cylinder.ry, bottom: cylinder.ry, center: b.center, middle: true };
   }
   const rect = `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}" rx="7" class="shape"/>`;
   if (b.shape === "person") {
@@ -108,11 +108,12 @@ function boxSvg(b, view) {
   const opens = opener(b, view);
   const classes = ["box", b.style].filter(Boolean).join(" ") + part.classes + opens.classes;
   const outline = boxOutline(b, h);
-  const x = b.x + outline.left, w = b.w - outline.left, y = b.y + outline.top, inner = h - outline.top;
+  const x = b.x + outline.left, w = b.w - outline.left, y = b.y + outline.top, inner = h - outline.top - (outline.bottom || 0);
   const tx = outline.center ? x + w / 2 : x + 10;
   const anchor = outline.center ? ' text-anchor="middle"' : "";
-  const titleY = outline.center ? (hasSub ? y + inner / 2 - 3 : y + inner / 2 + 4) : (hasSub ? y + 20 : y + inner / 2 + 4);
-  const subY = outline.center ? y + inner / 2 + 13 : y + 37;
+  const middle = outline.center || outline.middle;
+  const titleY = middle ? (hasSub ? y + inner / 2 - 3 : y + inner / 2 + 4) : (hasSub ? y + 20 : y + inner / 2 + 4);
+  const subY = middle ? y + inner / 2 + 13 : y + 37;
   const line = (id, value, y, cls) => {
     const linePart = partAttributes(view, id);
     if (!linePart) return "";

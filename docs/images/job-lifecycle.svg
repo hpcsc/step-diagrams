@@ -97,7 +97,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 0 of 3</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 0 of 3</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow active"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-active)"/><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M200 104 H262"/></g></g></g>
@@ -119,7 +119,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 1 of 3</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 1 of 3</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -141,7 +141,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box active filled"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 1 of 3, 1 error</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 1 of 3, 1 error</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -165,7 +165,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 1 of 3, 1 error</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 1 of 3, 1 error</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -187,7 +187,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 2 of 3, 1 error</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 2 of 3, 1 error</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -209,7 +209,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box active filled"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 2 of 3, 2 errors</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 2 of 3, 2 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -232,7 +232,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 3 of 3, 2 errors</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 3 of 3, 2 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -254,7 +254,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box active failed"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 3 of 3, 3 errors</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 3 of 3, 3 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -277,7 +277,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box active failed"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 3 of 3, 3 errors</text></g>
+      <g class="box"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 3 of 3, 3 errors</text></g>
       <g class="box active"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -299,7 +299,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 3 of 4, 3 errors</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 3 of 4, 3 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -322,7 +322,7 @@ svg.diagram { color: #1a2130; }
       <g class="box"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 4 of 4, 3 errors</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 4 of 4, 3 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
@@ -344,7 +344,7 @@ svg.diagram { color: #1a2130; }
       <g class="box active filled"><ellipse cx="720" cy="112" rx="60" ry="32" class="shape"/><text x="720" y="116" class="box-title" text-anchor="middle">completed</text></g>
       <g class="box"><ellipse cx="320" cy="262" rx="60" ry="32" class="shape"/><text x="320" y="266" class="box-title" text-anchor="middle">retryable</text></g>
       <g class="box"><ellipse cx="520" cy="400" rx="60" ry="32" class="shape"/><text x="520" y="404" class="box-title" text-anchor="middle">discarded</text></g>
-      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="240" class="box-title">oban_jobs · row 42</text><text x="660" y="257" class="box-sub">attempt 4 of 4, 3 errors</text></g>
+      <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 4 of 4, 3 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
       <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
