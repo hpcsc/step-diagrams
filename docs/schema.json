@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "step-diagrams file",
+  "description": "A diagram, or a page that holds diagrams. docs/format.md describes each field.",
+  "anyOf": [{ "$ref": "#/$defs/diagram" }, { "$ref": "#/$defs/page" }],
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "ids": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+    "coordinate": { "type": "number" },
+    "size": { "type": "number", "exclusiveMinimum": 0 },
+    "anchor": { "enum": ["middle", "end"], "description": "Where x is on the text. Without it, x is the start of the text." },
+
+    "diagram": {
+      "type": "object",
+      "description": "A drawing and the steps that the player shows.",
+      "required": ["id", "width", "height", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "$schema": { "type": "string" },
+        "id": { "$ref": "#/$defs/id", "description": "Unique on the page. The HTML ids of the player start with d-<id>." },
+        "width": { "$ref": "#/$defs/size", "description": "The width of the drawing, in viewBox units." },
+        "height": { "$ref": "#/$defs/size", "description": "The height of the drawing, in viewBox units." },
+        "label": { "type": "string", "description": "A description for screen readers." },
+        "title": { "type": "string", "description": "The page title when you build the diagram on its own." },
+        "caption": { "type": "string", "description": "HTML under the diagram when you build the diagram on its own." },
+        "frames": { "type": "array", "items": { "$ref": "#/$defs/frame" } },
+        "boxes": { "type": "array", "items": { "$ref": "#/$defs/box" } },
+        "texts": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "lists": { "type": "array", "items": { "$ref": "#/$defs/list" } },
+        "arrows": { "type": "array", "items": { "$ref": "#/$defs/arrow" } },
+        "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } }
+      }
+    },
+
+    "frame": {
+      "type": "object",
+      "description": "A rectangle that groups or holds other parts.",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Needed when a step makes the frame active or stopped. The label gets the same id." },
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate" },
+        "w": { "$ref": "#/$defs/size" },
+        "h": { "$ref": "#/$defs/size" },
+        "rx": { "type": "number", "minimum": 0, "description": "The corner radius. The default is 10." },
+        "label": { "type": "string", "description": "Text at the top left." },
+        "style": { "enum": ["panel", "group", "logical"], "description": "panel (the default): a solid box. group: a tinted dashed area. logical: a dashed outline." }
+      }
+    },
+
+    "box": {
+      "type": "object",
+      "description": "A part that acts: a process, a callback, a plug.",
+      "required": ["id", "x", "y", "w"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate" },
+        "w": { "$ref": "#/$defs/size" },
+        "h": { "$ref": "#/$defs/size", "description": "The default is 48." },
+        "title": { "type": "string", "description": "The first line, in a monospace font." },
+        "sub": { "type": "string", "description": "The second line, smaller." },
+        "titleId": { "$ref": "#/$defs/id", "description": "Lets steps change the title through texts." },
+        "subId": { "$ref": "#/$defs/id", "description": "Lets steps change the second line through texts." },
+        "style": { "enum": ["logical", "solid"], "description": "logical: a dashed outline. solid: always filled with the accent colour." },
+        "center": { "type": "boolean", "description": "Centres the texts. Use it for narrow boxes." }
+      }
+    },
+
+    "text": {
+      "type": "object",
+      "description": "A fixed text, or a text slot that steps change.",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Lets steps change the text, and make it active or failed." },
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate" },
+        "value": { "type": "string", "description": "The text at the start." },
+        "style": { "enum": ["small", "muted", "label", "title", "mono", "code", "head", "mono-small", "accent", "done", "failed"], "description": "The default is small." },
+        "anchor": { "$ref": "#/$defs/anchor" },
+        "rotate": { "type": "number", "description": "Degrees, for example -90 for a vertical label." }
+      }
+    },
+
+    "list": {
+      "type": "object",
+      "description": "A place for lines that steps change.",
+      "required": ["id", "x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate", "description": "The baseline of the first line." },
+        "gap": { "$ref": "#/$defs/size", "description": "The distance between lines. The default is 18." },
+        "style": { "enum": ["list", "mono", "plain"], "description": "The style of each line. The default is list." },
+        "empty": { "type": "string", "description": "The text to show when the list is empty." }
+      }
+    },
+
+    "listItem": {
+      "anyOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": {
+            "text": { "type": "string" },
+            "style": { "enum": ["muted", "active", "done", "failed"] }
+          }
+        }
+      ]
+    },
+
+    "arrow": {
+      "type": "object",
+      "description": "A line between parts. The arrowhead is at the end of the path.",
+      "required": ["id", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "path": { "type": "string", "pattern": "^\\s*M[\\sMHVL0-9.,-]*$", "description": "An SVG path with absolute M, H, V and L commands only." },
+        "both": { "type": "boolean", "description": "Adds an arrowhead at the start." },
+        "labels": { "type": "array", "items": { "$ref": "#/$defs/label" } },
+        "optional": { "type": "boolean", "description": "Shows the arrow only in the steps that make it active." },
+        "dashed": { "type": "boolean" },
+        "crossingAllowed": { "type": "boolean", "description": "Stops the check from reporting this arrow when it crosses a part." }
+      }
+    },
+
+    "label": {
+      "type": "object",
+      "required": ["x", "y", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Makes the label a text slot." },
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate" },
+        "text": { "type": "string" },
+        "anchor": { "$ref": "#/$defs/anchor" }
+      }
+    },
+
+    "step": {
+      "type": "object",
+      "description": "One state that the player shows. texts, lists, failed, stopped, hidden and filled carry over to the next steps.",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "phase": { "type": "string", "description": "A short name for a group of steps." },
+        "warning": { "type": "boolean", "description": "Shows the phase in the warning colour." },
+        "text": { "type": "string", "minLength": 1, "description": "What happens in this step, in one to three sentences." },
+        "status": { "type": "string", "description": "One line under the text." },
+        "active": { "type": "array", "items": { "type": "string", "pattern": "^[^<]+<?$" }, "description": "Ids of the active parts. End an arrow id with < to move the dot backwards." },
+        "texts": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Values for text slots, box titles, second lines and arrow labels." },
+        "lists": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/listItem" } } },
+        "failed": { "$ref": "#/$defs/ids", "description": "Parts that crashed or refused. Set [] to clear." },
+        "stopped": { "$ref": "#/$defs/ids", "description": "Parts that no longer run." },
+        "hidden": { "$ref": "#/$defs/ids", "description": "Parts that do not exist at this moment." },
+        "filled": { "$ref": "#/$defs/ids", "description": "Boxes that hold something." }
+      }
+    },
+
+    "page": {
+      "type": "object",
+      "description": "A page that holds diagrams, with HTML around them.",
+      "required": ["title"],
+      "anyOf": [{ "required": ["blocks"] }, { "required": ["tabs"] }],
+      "additionalProperties": false,
+      "properties": {
+        "$schema": { "type": "string" },
+        "title": { "type": "string" },
+        "heading": { "type": "string", "description": "A heading that differs from the title." },
+        "intro": { "type": "string", "description": "HTML under the heading." },
+        "css": { "type": "string", "description": "More CSS for the page." },
+        "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "blocks"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id", "description": "The address #<id> opens the tab." },
+              "label": { "type": "string" },
+              "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+            }
+          }
+        }
+      }
+    },
+
+    "block": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["diagram"],
+          "additionalProperties": false,
+          "properties": {
+            "diagram": { "anyOf": [{ "type": "string", "description": "The path of a diagram file, relative to the page file." }, { "$ref": "#/$defs/diagram" }] },
+            "title": { "type": "string" },
+            "caption": { "type": "string", "description": "HTML under the diagram." }
+          }
+        },
+        { "type": "object", "required": ["html"], "additionalProperties": false, "properties": { "html": { "type": "string" } } },
+        { "type": "object", "required": ["file"], "additionalProperties": false, "properties": { "file": { "type": "string", "description": "An HTML file, relative to the page file." } } },
+        {
+          "type": "object",
+          "required": ["legend"],
+          "additionalProperties": false,
+          "properties": {
+            "legend": {
+              "type": "array",
+              "items": { "type": "array", "prefixItems": [{ "enum": ["panel", "logical", "solid"] }, { "type": "string" }], "items": false, "minItems": 2 }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["facts"],
+          "additionalProperties": false,
+          "properties": {
+            "facts": { "type": "array", "items": { "type": "string" } },
+            "title": { "type": "string", "description": "The default is Good to know." }
+          }
+        }
+      ]
+    }
+  }
+}

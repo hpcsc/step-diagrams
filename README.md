@@ -58,6 +58,8 @@ The library needs Node 18 or later. It has no npm dependencies. The `png` and `g
 
 A diagram file is JSON, or a JavaScript module that exports the same object. Write JSON when you can. Any language or tool can write it, and loading it runs no code. Write a module when the steps come from a model, as in the Oban example, or when you want comments and helper functions. The library runs a module as code when it loads it, so load only modules that you trust.
 
+For a JSON file, set `"$schema"` to the path of [`docs/schema.json`](docs/schema.json), as the hello example does. Your editor then completes the field names and marks a misspelled field.
+
 ## A page
 
 A page holds one or more diagrams, with HTML around them. A page can also have tabs.

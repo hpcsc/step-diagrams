@@ -28,6 +28,46 @@ const noChrome = missing(findChrome);
 const noChromeOrFfmpeg = noChrome || missing(findFfmpeg);
 const pngSize = png => ({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) });
 
+const schema = require("../docs/schema.json");
+
+function schemaErrors(value) {
+  const resolve = ref => ref.slice(2).split("/").reduce((node, key) => node[key], schema);
+  const typeOf = v => (Array.isArray(v) ? "array" : v === null ? "null" : typeof v);
+  const check = (s, v, at) => {
+    if (s.$ref) return check(resolve(s.$ref), v, at);
+    const errors = [];
+    if (s.anyOf) {
+      const results = s.anyOf.map(option => check(option, v, at));
+      if (results.every(r => r.length)) errors.push(...results.sort((a, b) => a.length - b.length)[0]);
+    }
+    if (s.enum && !s.enum.includes(v)) errors.push(`${at} is ${JSON.stringify(v)}, not one of ${s.enum.join(", ")}`);
+    if (s.type && typeOf(v) !== s.type) return [...errors, `${at} is ${typeOf(v)}, not ${s.type}`];
+    if (s.minLength !== undefined && v.length < s.minLength) errors.push(`${at} is shorter than ${s.minLength}`);
+    if (s.pattern && !new RegExp(s.pattern).test(v)) errors.push(`${at} does not match ${s.pattern}`);
+    if (s.minimum !== undefined && v < s.minimum) errors.push(`${at} is below ${s.minimum}`);
+    if (s.exclusiveMinimum !== undefined && !(v > s.exclusiveMinimum)) errors.push(`${at} is not above ${s.exclusiveMinimum}`);
+    if (typeOf(v) === "object") {
+      for (const key of s.required || []) if (!(key in v)) errors.push(`${at} has no ${key}`);
+      for (const [key, item] of Object.entries(v)) {
+        if (s.properties && key in s.properties) errors.push(...check(s.properties[key], item, `${at}.${key}`));
+        else if (s.additionalProperties === false) errors.push(`${at} has the unknown field ${key}`);
+        else if (typeof s.additionalProperties === "object") errors.push(...check(s.additionalProperties, item, `${at}.${key}`));
+      }
+    }
+    if (typeOf(v) === "array") {
+      if (s.minItems !== undefined && v.length < s.minItems) errors.push(`${at} has fewer than ${s.minItems} items`);
+      const prefix = s.prefixItems || [];
+      v.forEach((item, i) => {
+        if (i < prefix.length) errors.push(...check(prefix[i], item, `${at}[${i}]`));
+        else if (s.items === false) errors.push(`${at} has more than ${prefix.length} items`);
+        else if (s.items) errors.push(...check(s.items, item, `${at}[${i}]`));
+      });
+    }
+    return errors;
+  };
+  return check(schema, JSON.parse(JSON.stringify(value)), "$");
+}
+
 function gifDelays(gif) {
   const colorTable = packed => (packed & 0x80 ? 3 * 2 ** ((packed & 7) + 1) : 0);
   const delays = [];
@@ -112,6 +152,32 @@ test("a page that names its diagram files", async t => {
     fs.writeFileSync(path.join(folder, "page.json"), JSON.stringify(page()));
     run("svg", path.join(folder, "page.json"), "--all", "-o", path.join(folder, "out"));
     assert.strictEqual(fs.readdirSync(path.join(folder, "out")).length, 4);
+  });
+});
+
+test("the JSON Schema", async t => {
+  await t.test("fits the hello example", () => {
+    assert.deepStrictEqual(schemaErrors(require(hello)), []);
+  });
+
+  await t.test("fits the page of the runtime example, with all its diagrams", () => {
+    assert.deepStrictEqual(schemaErrors(require(path.join(examples, "elixir-phoenix-runtime", "page.js"))), []);
+  });
+
+  await t.test("fits a page that names its diagram files", () => {
+    assert.deepStrictEqual(schemaErrors({ title: "Requests", tabs: [{ id: "one", label: "One", blocks: [{ diagram: "diagram.json" }] }] }), []);
+  });
+
+  await t.test("finds a misspelled field", () => {
+    const d = small();
+    d.boxes[0].tittle = "A";
+    assert.ok(schemaErrors(d).includes("$.boxes[0] has the unknown field tittle"));
+  });
+
+  await t.test("refuses a curve in an arrow path", () => {
+    const d = small();
+    d.arrows[0].path = "M140 64 C200 0 200 0 260 64";
+    assert.ok(schemaErrors(d).some(e => e.startsWith("$.arrows[0].path does not match")));
   });
 });
 

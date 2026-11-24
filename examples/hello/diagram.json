@@ -1,4 +1,5 @@
 {
+  "$schema": "../../docs/schema.json",
   "id": "hello",
   "title": "A web request",
   "width": 760,

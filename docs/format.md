@@ -2,6 +2,8 @@
 
 A diagram file holds one object. A page file holds one object that holds diagrams. A file is JSON, or a JavaScript module that exports the same object. A module can compute its data, for example the steps from a model of jobs. The library runs a module as code when it loads it, so load only modules that you trust.
 
+[`schema.json`](schema.json) describes the same format as a JSON Schema. Put `"$schema"` with the path of that file at the top of a JSON diagram or page, for example `"$schema": "../../docs/schema.json"`. An editor such as VS Code then completes the field names, shows what each field does, and marks an unknown field or a wrong value. The check of the library does not use the schema.
+
 ## Diagram
 
 | Field | Type | Meaning |

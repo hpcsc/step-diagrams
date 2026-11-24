@@ -3,7 +3,7 @@ name: step-diagrams
 description: Draw an animated, step-by-step diagram of how a mechanism works — a request through a pipeline, a job through a queue, a message between processes, a crash through a supervision tree — as one HTML file built with the step-diagrams library. Use when asked to illustrate, animate, or explain step by step how a system, framework or protocol moves data or control between its parts, or to add such a diagram to an existing step-diagrams page.
 ---
 
-Draw the diagram with the step-diagrams library. The library is in the repository that holds this skill: `cli.js` is two folders up from this file. Read `docs/format.md` there before you write a diagram, and keep `examples/hello/diagram.json` open as the model. Write the diagram as JSON. Write a JavaScript module instead only when the steps come from a model, as in `examples/elixir-phoenix-runtime/diagrams/oban.js`.
+Draw the diagram with the step-diagrams library. The library is in the repository that holds this skill: `cli.js` is two folders up from this file. Read `docs/format.md` there before you write a diagram, and keep `examples/hello/diagram.json` open as the model. Write the diagram as JSON, with `"$schema"` set to the path of `docs/schema.json`. Write a JavaScript module instead only when the steps come from a model, as in `examples/elixir-phoenix-runtime/diagrams/oban.js`.
 
 ## 1. Get the mechanism right first
 
