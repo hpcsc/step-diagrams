@@ -19,6 +19,7 @@ A diagram file holds one object. A page file holds one object that holds diagram
 | `lists` | list | Places for a list of lines that steps change. |
 | `tables` | list | Tables with column titles. Steps set their rows. |
 | `arrows` | list | Lines between parts. |
+| `callouts` | list | Notes with a line to one point, for the steps that make them active. |
 | `steps` | list | The states that the player shows, in order. |
 
 All ids share one name space: a frame, a box, a text, a list and an arrow cannot have the same id.
@@ -96,6 +97,18 @@ A step sets the rows of a table to an array of rows. A row is an array of cells,
 | `optional` | `true` shows the arrow only in the steps that make it active. Use it for a message that happens once. |
 | `dashed` | `true` draws a dashed line. |
 | `crossingAllowed` | `true` stops the check from reporting this arrow when it crosses a part. |
+
+### Callouts
+
+| Field | Meaning |
+|---|---|
+| `id` | Required. A callout shows only in the steps that name this id in `active`. |
+| `x`, `y`, `w` | The top left corner and the width. The text wraps to the width, and the height follows from the number of lines. |
+| `text` | The note. |
+| `to` | Optional. The point `[x, y]` that the line goes to, from the nearest edge of the note. |
+| `warning` | `true` uses the warning colour, for example for a note about a bug. |
+
+A callout draws over the other parts. Put it where it covers nothing that its steps need.
 
 ## Steps
 

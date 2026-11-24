@@ -1,27 +1,12 @@
 const fs = require("fs");
 const path = require("path");
 const { esc, stepStates } = require("./steps");
-const { drawingSvg, markersSvg, diagramCss } = require("./markup");
+const { drawingSvg, markersSvg, diagramCss, wrap } = require("./markup");
 const { FONTS_URL, COLORS, resolveTokens } = require("./theme");
 
 const captionCss = fs.readFileSync(path.join(__dirname, "caption.css"), "utf8");
 const CAPTION_TEXT_WIDTH = 7.5;
 const STEP_SECONDS = 5.6;
-
-function wrap(text, maxChars) {
-  const lines = [];
-  let line = "";
-  for (const word of String(text).split(" ")) {
-    if (line && line.length + 1 + word.length > maxChars) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = line ? `${line} ${word}` : word;
-    }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
 
 function captionSvg(d, state, number, total, top) {
   const x = 24;

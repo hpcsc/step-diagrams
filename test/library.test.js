@@ -232,6 +232,12 @@ test("check", async t => {
     ]);
   });
 
+  await t.test("a callout outside the drawing is reported", () => {
+    const d = small();
+    d.callouts = [{ id: "note", x: 300, y: 80, w: 120, text: "A long note that needs a few lines of text.", to: [500, 10] }];
+    assert.deepStrictEqual(check(d), ["small: callout note is outside the drawing", "small: callout note points outside the drawing"]);
+  });
+
   await t.test("a message on an arrow that is not active is reported", () => {
     const d = small();
     d.steps[0].active = ["a"];
@@ -370,6 +376,17 @@ test("stepSvg", async t => {
     const d = small();
     Object.assign(d.steps[0], { active: ["ab<"], badges: { ab: "lost" } });
     assert.match(stepSvg(d, 1), /<g class="badge lost"><circle cx="156" cy="64" r="9"\/>/);
+  });
+
+  await t.test("draws a callout only in the steps that make it active, with a line to its point", () => {
+    const d = small();
+    d.height = 200;
+    d.callouts = [{ id: "note", x: 160, y: 120, w: 120, text: "B waits for A here, for a long time.", to: [320, 88], warning: true }];
+    d.steps.push({ text: "B waits.", active: ["note"] });
+    assert.doesNotMatch(stepSvg(d, 1), /class="callout/);
+    const svg = stepSvg(d, 2);
+    assert.match(svg, /<g class="callout warning"><line x1="280" y1="120" x2="320" y2="88" class="callout-line"\/>/);
+    assert.match(svg, /<text x="170" y="139">B waits for A<\/text><text x="170" y="154">here, for a long<\/text><text x="170" y="169">time.<\/text>/);
   });
 
   await t.test("the caption holds the step number, the phase and the text", () => {

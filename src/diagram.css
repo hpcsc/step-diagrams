@@ -43,6 +43,12 @@ svg.diagram { color: var(--fg); }
 .diagram .head { fill: currentColor; }
 .diagram .head-active { fill: var(--accent); }
 .diagram .dot { fill: var(--accent); }
+.diagram .callout rect { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+.diagram .callout text { font-size: 11.5px; }
+.diagram .callout-line { stroke: var(--accent); stroke-width: 1.5; }
+.diagram .callout-point { fill: var(--accent); }
+.diagram .callout.warning rect, .diagram .callout.warning .callout-line { stroke: var(--warn); }
+.diagram .callout.warning .callout-point { fill: var(--warn); }
 .diagram .badge.crash circle { fill: var(--warn); stroke: var(--surface); stroke-width: 2; }
 .diagram .badge.crash path { fill: var(--accent-ink); }
 .diagram .badge.lost circle { fill: var(--surface); stroke: var(--warn); stroke-width: 1.5; }

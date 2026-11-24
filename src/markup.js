@@ -11,6 +11,30 @@ const css = tokensCss + readSource("page.css") + diagramCss;
 const runtime = [esc, stepStates, partState, listItemsSvg, tableRowsSvg, badgeSvg, messageSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
 
 const STATE_CLASSES = ["active", "failed", "stopped", "filled"];
+const CALLOUT = { charWidth: 6.2, padding: 10, lineHeight: 15 };
+
+function wrap(text, maxChars) {
+  const lines = [];
+  let line = "";
+  for (const word of String(text).split(" ")) {
+    if (line && line.length + 1 + word.length > maxChars) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function calloutLayout(c) {
+  const lines = wrap(c.text, Math.floor((c.w - 2 * CALLOUT.padding) / CALLOUT.charWidth));
+  const h = 2 * CALLOUT.padding + lines.length * CALLOUT.lineHeight - 3;
+  const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
+  const from = c.to ? [clamp(c.to[0], c.x, c.x + c.w), clamp(c.to[1], c.y, c.y + h)] : null;
+  return { lines, h, from };
+}
 
 function partAttributes(view, id, optional = false) {
   if (!view.state) return { classes: "", data: id ? ` data-id="${esc(id)}"` : "" };
@@ -143,6 +167,18 @@ function badgesSvg(d, view) {
   }).join("");
 }
 
+function calloutSvg(c, view) {
+  const part = partAttributes(view, c.id, true);
+  if (!part) return "";
+  const { lines, h, from } = calloutLayout(c);
+  const pointer = from && (from[0] !== c.to[0] || from[1] !== c.to[1])
+    ? `<line x1="${from[0]}" y1="${from[1]}" x2="${c.to[0]}" y2="${c.to[1]}" class="callout-line"/><circle cx="${c.to[0]}" cy="${c.to[1]}" r="3" class="callout-point"/>`
+    : "";
+  const text = lines.map((line, i) => `<text x="${c.x + CALLOUT.padding}" y="${c.y + CALLOUT.padding + 9 + i * CALLOUT.lineHeight}">${esc(line)}</text>`).join("");
+  const hidden = view.state ? "" : ' data-optional="true" hidden';
+  return `\n      <g class="callout${c.warning ? " warning" : ""}"${part.data}${hidden}>${pointer}<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${h}" rx="6"/>${text}</g>`;
+}
+
 function markersSvg(prefix) {
   const marker = (name, cls) => `<marker id="${prefix}-${name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="${cls}"/></marker>`;
   return `<defs>${marker("head", "head")}${marker("head-active", "head-active")}</defs>`;
@@ -157,6 +193,7 @@ function drawingSvg(d, view) {
     ...(d.tables || []).map(t => tableSvg(t, view)),
     ...(d.arrows || []).map(a => arrowSvg(a, view)),
     badgesSvg(d, view),
+    ...(d.callouts || []).map(c => calloutSvg(c, view)),
   ].join("");
 }
 
@@ -189,4 +226,4 @@ function diagramHtml(d) {
 </div>`;
 }
 
-module.exports = { diagramHtml, drawingSvg, markersSvg, css, diagramCss, runtime, esc };
+module.exports = { diagramHtml, drawingSvg, markersSvg, calloutLayout, wrap, css, diagramCss, runtime, esc };

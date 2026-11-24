@@ -20,6 +20,7 @@ A reader believes a diagram more than prose. An arrow that is plausible but wron
 - A **list** shows content that changes: a mailbox, the assigns of a process.
 - A **table** shows rows with columns that change: the rows of a database table, the jobs of a queue.
 - An **arrow** is a message or a call between two parts.
+- A **callout** is a note that points at one part in one step. Use it when the step text talks about a part that the reader cannot find at once.
 
 Show the parts that the mechanism depends on, and leave out the rest.
 

@@ -29,6 +29,7 @@
         "lists": { "type": "array", "items": { "$ref": "#/$defs/list" } },
         "tables": { "type": "array", "items": { "$ref": "#/$defs/table" } },
         "arrows": { "type": "array", "items": { "$ref": "#/$defs/arrow" } },
+        "callouts": { "type": "array", "items": { "$ref": "#/$defs/callout" } },
         "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } }
       }
     },
@@ -171,6 +172,22 @@
         "y": { "$ref": "#/$defs/coordinate" },
         "text": { "type": "string" },
         "anchor": { "$ref": "#/$defs/anchor" }
+      }
+    },
+
+    "callout": {
+      "type": "object",
+      "description": "A note with a line to one point. It shows only in the steps that make it active.",
+      "required": ["id", "x", "y", "w", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate" },
+        "w": { "$ref": "#/$defs/size", "description": "The width. The text wraps to it, and the height follows from the lines." },
+        "text": { "type": "string", "minLength": 1 },
+        "to": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "items": false, "minItems": 2, "description": "The point [x, y] that the line goes to." },
+        "warning": { "type": "boolean", "description": "Uses the warning colour." }
       }
     },
 

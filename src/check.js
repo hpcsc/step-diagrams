@@ -1,4 +1,5 @@
 const { pathPoints, pathMiddle } = require("./geometry");
+const { calloutLayout } = require("./markup");
 
 const CHAR_WIDTH = { plain: 6.2, small: 5.7, muted: 6.2, label: 7.0, title: 8.1, mono: 7.2, code: 7.9, head: 7.0, "mono-small": 6.3, list: 6.3, accent: 6.4, done: 6.4, failed: 6.4 };
 const BOX_TITLE = 7.0, BOX_SUB = 5.6, FRAME_LABEL = 6.6, MESSAGE = 6, ARROW_LABEL = 5.7;
@@ -38,11 +39,16 @@ function checkDiagram(d) {
   for (const t of d.texts || []) addId(t.id, "text");
   for (const l of d.lists || []) addId(l.id, "list");
   for (const t of d.tables || []) addId(t.id, "table");
+  for (const c of d.callouts || []) addId(c.id);
   for (const a of d.arrows || []) { addId(a.id); for (const l of a.labels || []) addId(l.id, "text"); }
 
   const inView = r => r.x >= 0 && r.y >= 0 && r.x + r.w <= d.width + 0.5 && r.y + r.h <= d.height + 0.5;
   for (const f of d.frames || []) if (!inView(f)) say(`frame ${f.id || f.label} is outside the drawing`);
   for (const b of d.boxes || []) if (!inView({ ...b, h: b.h || 48 })) say(`box ${b.id} is outside the drawing`);
+  for (const c of d.callouts || []) {
+    if (!inView({ ...c, h: calloutLayout(c).h })) say(`callout ${c.id} is outside the drawing`);
+    if (c.to && !inView({ x: c.to[0], y: c.to[1], w: 0, h: 0 })) say(`callout ${c.id} points outside the drawing`);
+  }
   const tableWidth = t => t.columns.reduce((sum, c) => sum + c.width, 0);
   for (const t of d.tables || []) if (t.x < 0 || t.x + tableWidth(t) > d.width + 0.5) say(`table ${t.id} is wider than the drawing`);
 

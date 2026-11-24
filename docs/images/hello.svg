@@ -46,6 +46,12 @@ svg.diagram { color: #1a2130; }
 .diagram .head { fill: currentColor; }
 .diagram .head-active { fill: #2d5fd6; }
 .diagram .dot { fill: #2d5fd6; }
+.diagram .callout rect { fill: #ffffff; stroke: #2d5fd6; stroke-width: 1.5; }
+.diagram .callout text { font-size: 11.5px; }
+.diagram .callout-line { stroke: #2d5fd6; stroke-width: 1.5; }
+.diagram .callout-point { fill: #2d5fd6; }
+.diagram .callout.warning rect, .diagram .callout.warning .callout-line { stroke: #b0521a; }
+.diagram .callout.warning .callout-point { fill: #b0521a; }
 .diagram .badge.crash circle { fill: #b0521a; stroke: #ffffff; stroke-width: 2; }
 .diagram .badge.crash path { fill: #ffffff; }
 .diagram .badge.lost circle { fill: #ffffff; stroke: #b0521a; stroke-width: 1.5; }

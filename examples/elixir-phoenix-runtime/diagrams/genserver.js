@@ -37,6 +37,10 @@ module.exports = {
     {id: "infoSt", path: "M760 354 H880 V310"},
     {id: "reply", path: "M660 70 V52 H140 V70", optional: true},
   ],
+  callouts: [
+    {id: "unaware", x: 560, y: 130, w: 220, text: "The server does not know that caller A gave up.", to: [660, 118], warning: true},
+    {id: "wait", x: 560, y: 392, w: 390, text: "Each new message waits here until handle_call/3 returns.", to: [510, 404]},
+  ],
   steps: [
     {
       phase: "Three messages",
@@ -112,6 +116,7 @@ module.exports = {
       text: "After 5 s, GenServer.call/3 gives up, and caller A exits with a timeout, unless it catches the exit. The server does not know this, and goes on with the slow work.",
       status: "Runs now in: caller A",
       warning: true,
+      active: ["unaware"],
       failed: ["hc", "stA"],
       texts: {stA: "exited: timeout"},
     },
@@ -120,7 +125,7 @@ module.exports = {
       text: "Meanwhile, new messages from other callers wait in the mailbox, because the server handles one message at a time.",
       status: "Runs now in: the server",
       warning: true,
-      active: ["bIn", "tIn"],
+      active: ["bIn", "tIn", "wait"],
       messages: {bIn: "{:add, 1}", tIn: ":tick"},
       texts: {stB: "its cast waits", stT: "its message waits"},
       lists: {mb: ["{:cast, {:add, 1}}", ":tick"]},
