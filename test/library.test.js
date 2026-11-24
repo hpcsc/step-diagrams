@@ -110,7 +110,7 @@ const small = () => ({
 });
 
 test("examples", async t => {
-  for (const file of ["hello/diagram.json", "elixir-phoenix-runtime/page.js"]) {
+  for (const file of ["hello/diagram.json", "job-lifecycle/diagram.json", "elixir-phoenix-runtime/page.js"]) {
     await t.test(`${file} has no problems and builds`, () => {
       const input = require(path.join(examples, file));
       assert.deepStrictEqual(check(input), []);
@@ -177,6 +177,10 @@ test("a page that names its diagram files", async t => {
 test("the JSON Schema", async t => {
   await t.test("fits the hello example", () => {
     assert.deepStrictEqual(schemaErrors(require(hello)), []);
+  });
+
+  await t.test("fits the job lifecycle example", () => {
+    assert.deepStrictEqual(schemaErrors(require(path.join(examples, "job-lifecycle", "diagram.json"))), []);
   });
 
   await t.test("fits the page of the runtime example, with all its diagrams", () => {

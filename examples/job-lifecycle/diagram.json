@@ -1,0 +1,124 @@
+{
+  "$schema": "../../docs/schema.json",
+  "id": "job-lifecycle",
+  "title": "The life of an Oban job",
+  "width": 1000,
+  "height": 460,
+  "label": "The states of one Oban job row: available, executing, retryable, discarded and completed. The stager makes a retryable row available again, and an operator retries a discarded row.",
+  "boxes": [
+    { "id": "app", "x": 30, "y": 80, "w": 170, "title": "App code", "sub": "Oban.insert/1" },
+    { "id": "available", "x": 260, "y": 80, "w": 120, "h": 64, "title": "available", "shape": "circle" },
+    { "id": "executing", "x": 460, "y": 80, "w": 120, "h": 64, "title": "executing", "shape": "circle" },
+    { "id": "completed", "x": 660, "y": 80, "w": 120, "h": 64, "title": "completed", "shape": "circle" },
+    { "id": "retryable", "x": 260, "y": 230, "w": 120, "h": 64, "title": "retryable", "shape": "circle" },
+    { "id": "discarded", "x": 460, "y": 368, "w": 120, "h": 64, "title": "discarded", "shape": "circle" },
+    { "id": "table", "x": 650, "y": 210, "w": 170, "h": 92, "title": "oban_jobs · row 42", "sub": "attempt 0 of 3", "subId": "row", "shape": "cylinder" },
+    { "id": "operator", "x": 780, "y": 376, "w": 170, "title": "Operator", "sub": "Oban Web, Retry", "shape": "person" }
+  ],
+  "texts": [
+    { "x": 30, "y": 40, "value": "MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3", "style": "muted" }
+  ],
+  "arrows": [
+    { "id": "insert", "path": "M200 104 H262" },
+    { "id": "fetch", "path": "M380 112 H460", "labels": [{ "x": 420, "y": 100, "text": "fetch", "anchor": "middle" }] },
+    { "id": "ok", "path": "M580 112 H660", "labels": [{ "x": 620, "y": 100, "text": ":ok", "anchor": "middle" }] },
+    { "id": "error", "path": "M490 140 V262 H380", "labels": [{ "x": 435, "y": 254, "text": "error", "anchor": "middle" }] },
+    { "id": "stage", "path": "M320 230 V144", "labels": [{ "x": 330, "y": 190, "text": "stager, when due" }] },
+    { "id": "discard", "path": "M550 140 V372", "labels": [{ "x": 560, "y": 330, "text": "error, no attempts left" }] },
+    { "id": "retry", "path": "M460 400 H230 V128 H268", "labels": [{ "x": 345, "y": 392, "text": "retry", "anchor": "middle" }] },
+    { "id": "call", "path": "M780 400 H580", "labels": [{ "x": 680, "y": 390, "text": "Oban.retry_job/2", "anchor": "middle" }] }
+  ],
+  "steps": [
+    {
+      "phase": "Insert",
+      "text": "Code calls Oban.insert/1 for a SendEmail job. Its row starts as available, with attempt 0 of 3.",
+      "active": ["insert", "app", "available", "table"],
+      "messages": { "insert": "job 42" },
+      "filled": ["available"]
+    },
+    {
+      "phase": "First attempt",
+      "text": "A producer with a free slot fetches the row. The row becomes executing, and its attempt goes up to 1 before perform/1 runs.",
+      "active": ["fetch", "executing", "table"],
+      "messages": { "fetch": "job 42" },
+      "filled": ["executing"],
+      "texts": { "row": "attempt 1 of 3" }
+    },
+    {
+      "phase": "First attempt",
+      "warning": true,
+      "text": "perform/1 raises an error. An attempt is left, so the row becomes retryable. Oban adds the error to the errors list, and sets scheduled_at after a backoff.",
+      "active": ["error", "retryable", "table"],
+      "badges": { "executing": "crash" },
+      "filled": ["retryable"],
+      "texts": { "row": "attempt 1 of 3, 1 error" }
+    },
+    {
+      "phase": "Second attempt",
+      "text": "When scheduled_at passes, the stager makes the row available again.",
+      "active": ["stage", "available", "table"],
+      "filled": ["available"]
+    },
+    {
+      "phase": "Second attempt",
+      "text": "A producer fetches the row again, on any node. This is attempt 2 of 3.",
+      "active": ["fetch", "executing", "table"],
+      "messages": { "fetch": "job 42" },
+      "filled": ["executing"],
+      "texts": { "row": "attempt 2 of 3, 1 error" }
+    },
+    {
+      "phase": "Second attempt",
+      "warning": true,
+      "text": "Attempt 2 fails too. The row is retryable again, and the backoff is longer this time.",
+      "active": ["error", "retryable", "table"],
+      "badges": { "executing": "crash" },
+      "filled": ["retryable"],
+      "texts": { "row": "attempt 2 of 3, 2 errors" }
+    },
+    {
+      "phase": "Last attempt",
+      "text": "After the backoff, the stager makes the row available, and a producer fetches it for attempt 3 of 3.",
+      "active": ["stage", "fetch", "executing", "table"],
+      "filled": ["executing"],
+      "texts": { "row": "attempt 3 of 3, 2 errors" }
+    },
+    {
+      "phase": "Last attempt",
+      "warning": true,
+      "text": "Attempt 3 fails, and no attempt is left, so the row becomes discarded. No producer fetches a discarded row.",
+      "active": ["discard", "discarded", "table"],
+      "badges": { "executing": "crash" },
+      "filled": [],
+      "failed": ["discarded"],
+      "texts": { "row": "attempt 3 of 3, 3 errors" }
+    },
+    {
+      "phase": "Manual retry",
+      "text": "An operator clicks Retry in Oban Web, which calls Oban.retry_job/2 for the row.",
+      "active": ["call", "operator", "discarded"]
+    },
+    {
+      "phase": "Manual retry",
+      "text": "retry_job/2 makes the row available. No attempt was left, so it also raises max_attempts to 4: one more than the attempts so far.",
+      "active": ["retry", "available", "table"],
+      "failed": [],
+      "filled": ["available"],
+      "texts": { "row": "attempt 3 of 4, 3 errors" }
+    },
+    {
+      "phase": "Success",
+      "text": "A producer fetches the row for attempt 4 of 4.",
+      "active": ["fetch", "executing", "table"],
+      "messages": { "fetch": "job 42" },
+      "filled": ["executing"],
+      "texts": { "row": "attempt 4 of 4, 3 errors" }
+    },
+    {
+      "phase": "Success",
+      "text": "perform/1 returns :ok, and the row becomes completed. Its errors list still holds the 3 errors.",
+      "active": ["ok", "completed", "table"],
+      "filled": ["completed"]
+    }
+  ]
+}

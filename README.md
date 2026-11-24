@@ -171,8 +171,9 @@ ln -s "$PWD/skill/step-diagrams" ~/.claude/skills/step-diagrams
 | Folder | What it shows |
 |---|---|
 | `examples/hello` | the smallest useful diagram, in JSON |
+| `examples/job-lifecycle` | the states of one Oban job row, in JSON: circles for the states, a cylinder for the table, a person for the operator, with message labels and crash badges |
 | `examples/elixir-phoenix-runtime` | ten tabs: Oban, LiveView, supervision, GenServer, the Ecto pool, config, tasks, telemetry, Plug and LiveComponents |
 
-`npm run examples` builds both into `dist/`. `npm test` runs the tests.
+`npm run examples` builds all three into `dist/`. `npm test` runs the tests.
 
 The Oban and LiveView diagrams compute their steps in code, from a model of jobs or of page states. The output is still plain step data, so a diagram file can be data, code, or both.
