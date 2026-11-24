@@ -181,6 +181,7 @@ module.exports = {
   id: "oban",
   width: 1000,
   height: 768,
+  title: "Oban on two nodes",
   label: "Two nodes, each with its own producer and slots for each queue, share one Postgres table of job rows. The steps change which slots hold a job process and which state each row has.",
   frames: [
     { x: 10, y: 8, w: 980, h: 752, rx: 12, label: "One deployment · ECS service, desired_count = 2", style: "group" },

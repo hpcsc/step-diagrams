@@ -1,24 +1,41 @@
 const fs = require("fs");
 const path = require("path");
-const { diagramHtml, css, runtime, esc } = require("./markup");
+const { figureHtml, levelsOf, css, runtime, esc } = require("./markup");
 const { FONTS_URL } = require("./theme");
 const { checkDiagram } = require("./check");
 
 const isDiagram = input => Array.isArray(input.steps) && input.width && input.height;
 
-function loadDiagram(name, dir) {
+function loadDiagram(name, dir, who) {
   let file;
   try {
     file = require.resolve(path.resolve(dir, name));
   } catch {
-    throw new Error(`a block names the diagram file "${name}", which is not in ${dir}`);
+    throw new Error(`${who} names the diagram file "${name}", which is not in ${dir}`);
   }
-  return require(file);
+  return { diagram: require(file), dir: path.dirname(file) };
+}
+
+function withLevels(d, dir, trail = []) {
+  if (trail.includes(d.id)) throw new Error(`the diagram "${d.id}" opens itself: ${[...trail, d.id].join(" > ")}`);
+  const open = part => {
+    if (!part.opens) return part;
+    const child = typeof part.opens === "string" ? loadDiagram(part.opens, dir, `the part "${part.id}" of "${d.id}"`) : { diagram: part.opens, dir };
+    return { ...part, opens: withLevels(child.diagram, child.dir, [...trail, d.id]) };
+  };
+  const levels = {};
+  if (d.boxes) levels.boxes = d.boxes.map(open);
+  if (d.frames) levels.frames = d.frames.map(open);
+  return { ...d, ...levels };
 }
 
 function asPage(input, dir) {
-  if (isDiagram(input)) return { title: input.title || input.id, blocks: [{ diagram: input, caption: input.caption }] };
-  const withDiagram = block => (typeof block.diagram === "string" ? { ...block, diagram: loadDiagram(block.diagram, dir) } : block);
+  if (isDiagram(input)) return { title: input.title || input.id, blocks: [{ diagram: withLevels(input, dir), caption: input.caption }] };
+  const withDiagram = block => {
+    if (!block.diagram) return block;
+    const loaded = typeof block.diagram === "string" ? loadDiagram(block.diagram, dir, "a block") : { diagram: block.diagram, dir };
+    return { ...block, diagram: withLevels(loaded.diagram, loaded.dir) };
+  };
   const page = { ...input };
   if (input.blocks) page.blocks = input.blocks.map(withDiagram);
   if (input.tabs) page.tabs = input.tabs.map(tab => ({ ...tab, blocks: tab.blocks.map(withDiagram) }));
@@ -39,7 +56,7 @@ function blockHtml(block, dir) {
   if (block.diagram) {
     const title = block.title ? `\n  <h2>${esc(block.title)}</h2>` : "";
     const caption = block.caption ? `\n    <figcaption>${block.caption}</figcaption>` : "";
-    return `<section>${title}\n  <figure>${diagramHtml(block.diagram)}${caption}\n  </figure>\n</section>`;
+    return `<section>${title}\n  <figure>${figureHtml(block.diagram)}${caption}\n  </figure>\n</section>`;
   }
   throw new Error(`a block needs html, file, legend, facts or diagram: ${JSON.stringify(Object.keys(block))}`);
 }
@@ -49,7 +66,7 @@ const blocksHtml = (blocks, dir) => blocks.map(b => blockHtml(b, dir)).join("\n"
 function diagramsOf(input, { dir = process.cwd() } = {}) {
   const page = asPage(input, dir);
   const blocks = page.tabs ? page.tabs.flatMap(t => t.blocks) : page.blocks || [];
-  return blocks.filter(b => b.diagram).map(b => b.diagram);
+  return blocks.filter(b => b.diagram).flatMap(b => levelsOf(b.diagram));
 }
 
 function check(input, { dir = process.cwd() } = {}) {

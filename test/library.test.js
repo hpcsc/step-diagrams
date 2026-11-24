@@ -3,7 +3,7 @@ const assert = require("node:assert");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { execFileSync } = require("child_process");
+const { execFileSync, spawnSync } = require("child_process");
 const { build, check } = require("../src/build");
 const { pathPoints, pathMiddle } = require("../src/geometry");
 const { stepStates, partState } = require("../src/steps");
@@ -15,6 +15,7 @@ const examples = path.join(__dirname, "..", "examples");
 const cli = path.join(__dirname, "..", "cli.js");
 const hello = path.join(examples, "hello", "diagram.json");
 const run = (...args) => execFileSync(process.execPath, [cli, ...args], { stdio: "pipe" }).toString();
+const warnings = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" }).stderr;
 const tempFolder = () => fs.mkdtempSync(path.join(os.tmpdir(), "step-diagrams-"));
 const missing = find => {
   try {
@@ -110,10 +111,10 @@ const small = () => ({
 });
 
 test("examples", async t => {
-  for (const file of ["hello/diagram.json", "job-lifecycle/diagram.json", "elixir-phoenix-runtime/page.js"]) {
+  for (const file of ["hello/diagram.json", "job-lifecycle/diagram.json", "levels/diagram.json", "elixir-phoenix-runtime/page.js"]) {
     await t.test(`${file} has no problems and builds`, () => {
       const input = require(path.join(examples, file));
-      assert.deepStrictEqual(check(input), []);
+      assert.deepStrictEqual(check(input, { dir: path.dirname(path.join(examples, file)) }), []);
       const html = build(input, { dir: path.dirname(path.join(examples, file)) });
       assert.match(html, /^<!doctype html>/);
       assert.match(html, /function mountDiagram/);
@@ -179,6 +180,10 @@ test("the JSON Schema", async t => {
     assert.deepStrictEqual(schemaErrors(require(hello)), []);
   });
 
+  await t.test("fits the levels example", () => {
+    assert.deepStrictEqual(schemaErrors(require(path.join(examples, "levels", "diagram.json"))), []);
+  });
+
   await t.test("fits the job lifecycle example", () => {
     assert.deepStrictEqual(schemaErrors(require(path.join(examples, "job-lifecycle", "diagram.json"))), []);
   });
@@ -201,6 +206,55 @@ test("the JSON Schema", async t => {
     const d = small();
     d.arrows[0].path = "M140 64 C200 0 200 0 260 64";
     assert.ok(schemaErrors(d).some(e => e.startsWith("$.arrows[0].path does not match")));
+  });
+});
+
+test("levels", async t => {
+  const withLevel = () => {
+    const d = small();
+    d.boxes[1].opens = { ...small(), id: "closer", title: "Inside B" };
+    return d;
+  };
+
+  await t.test("a page shows the root and hides each closer diagram, and the part that opens one is a button", () => {
+    const html = build(withLevel());
+    assert.match(html, /<div class="levels" data-levels>\n  <nav class="crumbs" aria-label="Levels" data-crumbs><\/nav>/);
+    assert.match(html, /id="d-small" data-diagram data-title="small">/);
+    assert.match(html, /id="d-closer" data-diagram data-title="Inside B" hidden>/);
+    assert.match(html, /<g class="box opens" data-id="b" data-opens="d-closer" tabindex="0" role="button" aria-label="Open the closer diagram: Inside B">/);
+  });
+
+  await t.test("still images have no mark and no button", () => {
+    assert.doesNotMatch(stepSvg(withLevel(), 1), /data-opens|<g class="open-mark"/);
+  });
+
+  await t.test("every level is a diagram for the check and for images", () => {
+    const d = withLevel();
+    d.boxes[1].opens.steps[0].text = "";
+    assert.deepStrictEqual(check(d), ["closer: step 1 has no text"]);
+  });
+
+  await t.test("a diagram that opens itself through another level is refused", () => {
+    const folder = tempFolder();
+    const file = (name, opens) => fs.writeFileSync(path.join(folder, name), JSON.stringify({ ...small(), id: name, boxes: [{ ...small().boxes[0], opens }, small().boxes[1]] }));
+    file("a.json", "b.json");
+    file("b.json", "a.json");
+    assert.throws(() => check(require(path.join(folder, "a.json")), { dir: folder }), /the diagram "a.json" opens itself: a.json > b.json > a.json/);
+  });
+
+  await t.test("an image command warns that images do not connect the levels", () => {
+    const out = tempFolder();
+    const levels = path.join(examples, "levels", "diagram.json");
+    assert.match(warnings("svg", levels, "--animated", "-o", out), /warning: the diagram "system" opens other diagrams: hello, oban, job-lifecycle\. svg writes each one as separate files/);
+    assert.strictEqual(warnings("svg", levels, "--animated", "--diagram", "oban", "-o", out), "");
+    assert.strictEqual(warnings("build", levels, "-o", path.join(out, "page.html")), "");
+  });
+
+  await t.test("svg --all writes the steps of every level, from files relative to the diagram", () => {
+    const out = tempFolder();
+    run("svg", path.join(examples, "levels", "diagram.json"), "--all", "-o", out);
+    const diagrams = new Set(fs.readdirSync(out).map(name => name.replace(/-\d+\.svg$/, "")));
+    assert.deepStrictEqual([...diagrams].sort(), ["hello", "job-lifecycle", "oban", "system"]);
   });
 });
 

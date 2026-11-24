@@ -56,15 +56,32 @@ function cylinderSvg(x, y, w, h, classes, data = "") {
   return { ry, svg: `${body}<path d="M${x} ${y + ry} A${rx} ${ry} 0 0 0 ${x + w} ${y + ry}" class="rim"${data}/>` };
 }
 
+function opener(part, view) {
+  if (view.state || !part.opens) return { classes: "", data: "", focus: "" };
+  const title = part.opens.title || part.opens.id;
+  return {
+    classes: " opens",
+    data: ` data-opens="d-${esc(part.opens.id)}"`,
+    focus: ` tabindex="0" role="button" aria-label="Open the closer diagram: ${esc(title)}"`,
+  };
+}
+
+function openMarkSvg(x, y) {
+  return `<g class="open-mark"><circle cx="${x}" cy="${y}" r="7"/><path d="M${x - 3} ${y} H${x + 3} M${x} ${y - 3} V${y + 3}"/></g>`;
+}
+
 function frameSvg(f, view) {
   const part = partAttributes(view, f.id);
   if (!part) return "";
-  const classes = (f.style || "panel") + part.classes;
-  const cylinder = f.shape === "cylinder" ? cylinderSvg(f.x, f.y, f.w, f.h, classes, part.data) : null;
+  const opens = opener(f, view);
+  const classes = (f.style || "panel") + part.classes + opens.classes;
+  const data = part.data + opens.data;
+  const cylinder = f.shape === "cylinder" ? cylinderSvg(f.x, f.y, f.w, f.h, classes, data + opens.focus) : null;
   const labelY = f.y + 20 + (cylinder ? 2 * cylinder.ry : 0);
-  const label = f.label ? `\n      <text x="${f.x + 14}" y="${labelY}" class="t-label${part.classes}" style="font-size:12px"${part.data}>${esc(f.label)}</text>` : "";
-  const outline = cylinder ? cylinder.svg : `<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="${f.rx ?? 10}" class="${classes}"${part.data}/>`;
-  return `\n      ${outline}${label}`;
+  const label = f.label ? `\n      <text x="${f.x + 14}" y="${labelY}" class="t-label${part.classes}${opens.classes}" style="font-size:12px"${data}>${esc(f.label)}</text>` : "";
+  const outline = cylinder ? cylinder.svg : `<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="${f.rx ?? 10}" class="${classes}"${data}${opens.focus}/>`;
+  const mark = opens.data ? openMarkSvg(f.x + f.w - 16, f.y + (cylinder ? 2 * cylinder.ry : 0) + 16) : "";
+  return `\n      ${outline}${label}${mark}`;
 }
 
 const PERSON_WIDTH = 26;
@@ -88,7 +105,8 @@ function boxSvg(b, view) {
   const part = partAttributes(view, b.id);
   if (!part) return "";
   const h = b.h || 48, hasSub = b.sub !== undefined || b.subId;
-  const classes = ["box", b.style].filter(Boolean).join(" ") + part.classes;
+  const opens = opener(b, view);
+  const classes = ["box", b.style].filter(Boolean).join(" ") + part.classes + opens.classes;
   const outline = boxOutline(b, h);
   const x = b.x + outline.left, w = b.w - outline.left, y = b.y + outline.top, inner = h - outline.top;
   const tx = outline.center ? x + w / 2 : x + 10;
@@ -102,7 +120,8 @@ function boxSvg(b, view) {
     return `<text x="${tx}" y="${y}" class="${cls}${linePart.classes}"${anchor}${linePart.data}${slot.data}>${esc(slot.value)}</text>`;
   };
   const sub = hasSub ? line(b.subId, b.sub, subY, "box-sub") : "";
-  return `\n      <g class="${classes}"${part.data}>${outline.svg}${line(b.titleId, b.title, titleY, "box-title")}${sub}</g>`;
+  const mark = opens.data ? openMarkSvg(b.x + b.w - 11, b.y + (b.shape === "cylinder" ? Math.min(10, h / 6) * 2 : 0) + 11) : "";
+  return `\n      <g class="${classes}"${part.data}${opens.data}${opens.focus}>${outline.svg}${line(b.titleId, b.title, titleY, "box-title")}${sub}${mark}</g>`;
 }
 
 function textSvg(t, view) {
@@ -229,11 +248,25 @@ function drawingSvg(d, view) {
   ].join("");
 }
 
-function diagramHtml(d) {
+function levelsOf(d, seen = new Map()) {
+  if (seen.has(d.id)) return [...seen.values()];
+  seen.set(d.id, d);
+  for (const part of [...(d.boxes || []), ...(d.frames || [])]) if (part.opens && typeof part.opens === "object") levelsOf(part.opens, seen);
+  return [...seen.values()];
+}
+
+function figureHtml(d) {
+  const levels = levelsOf(d);
+  if (levels.length === 1) return diagramHtml(d);
+  const players = levels.map((level, i) => diagramHtml(level, { hidden: i > 0 })).join("");
+  return `\n<div class="levels" data-levels>\n  <nav class="crumbs" aria-label="Levels" data-crumbs></nav>${players}\n</div>`;
+}
+
+function diagramHtml(d, { hidden = false } = {}) {
   const prefix = "d-" + d.id;
   const json = JSON.stringify(d.steps).replace(/</g, "\\u003c");
   return `
-<div class="diagram-player" id="${prefix}" data-diagram>
+<div class="diagram-player" id="${prefix}" data-diagram data-title="${esc(d.title || d.id)}"${hidden ? " hidden" : ""}>
   <div class="player">
     <div class="player-top">
       <span class="player-step" data-control="step"></span>
@@ -258,4 +291,4 @@ function diagramHtml(d) {
 </div>`;
 }
 
-module.exports = { diagramHtml, drawingSvg, markersSvg, calloutLayout, wrap, PERSON_WIDTH, css, diagramCss, runtime, esc };
+module.exports = { diagramHtml, figureHtml, levelsOf, drawingSvg, markersSvg, calloutLayout, wrap, PERSON_WIDTH, css, diagramCss, runtime, esc };

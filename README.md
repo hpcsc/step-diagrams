@@ -81,6 +81,8 @@ A diagram is a drawing and a list of steps. You place each part with coordinates
 | `texts`, `lists`, `tables` | Fixed text, and content that the steps change |
 | `callouts` | A note that points at one part, in the steps that make it active |
 
+A box or a frame can also open a closer diagram with `opens`: a level, with its own steps. A path of links above the player leads back up. [`examples/levels`](examples/levels/diagram.json) opens the other examples this way.
+
 | A step field | What it does | Carries over |
 |---|---|---|
 | `text`, `phase`, `status` | Says what happens, above the drawing | no |
@@ -164,6 +166,7 @@ ln -s "$PWD/skill/step-diagrams" ~/.claude/skills/step-diagrams
 | Folder | What it shows |
 |---|---|
 | [`examples/hello`](examples/hello/diagram.json) | The smallest useful diagram, in JSON |
+| [`examples/levels`](examples/levels/diagram.json) | A small system whose boxes open three closer diagrams: one request, Oban on two nodes, and the life of a job |
 | [`examples/job-lifecycle`](examples/job-lifecycle/diagram.json) | The states of one Oban job row, in JSON: circles, a cylinder and a person, with message labels and crash badges |
 | [`examples/elixir-phoenix-runtime`](examples/elixir-phoenix-runtime/page.js) | A page with ten tabs: Oban, LiveView, supervision, GenServer, the Ecto pool, config, tasks, telemetry, Plug and LiveComponents |
 

@@ -34,6 +34,7 @@ All ids share one name space: a frame, a box, a text, a list and an arrow cannot
 | `label` | Optional. Text at the top left. |
 | `style` | `panel` (the default): a solid box that holds parts. `group`: a tinted dashed area. `logical`: a dashed outline for something that is not physical. |
 | `shape` | Optional. `cylinder` draws the frame as a store, such as a database. The label moves below the top. |
+| `opens` | Optional. A closer diagram. See [Levels](#levels). |
 
 An active panel gets an outline in the accent colour.
 
@@ -50,6 +51,7 @@ An active panel gets an outline in the accent colour.
 | `style` | Optional. `logical`: a dashed outline. `solid`: always filled with the accent colour. |
 | `center` | Optional. `true` centres the texts. Use it for narrow boxes. |
 | `shape` | Optional. `cylinder` for a store, `circle` for a state or an event, `person` for a user. A circle always centres its texts. A person box has a person icon at the left, so its texts have 26 units less room. A shape keeps the rectangle of the box for the check and for the arrows. |
+| `opens` | Optional. A closer diagram. See [Levels](#levels). |
 
 A box can be `active` (accent fill), `failed` (warning fill), `filled` (accent fill that carries over), or `stopped` (faded and dashed).
 
@@ -111,6 +113,20 @@ A step sets the rows of a table to an array of rows. A row is an array of cells,
 | `warning` | `true` uses the warning colour, for example for a note about a bug. |
 
 A callout draws over the other parts. Put it where it covers nothing that its steps need.
+
+### Levels
+
+A box or a frame can open a closer diagram: a level. `opens` is the path of the diagram file, relative to the file that names it. A JavaScript file can also put the diagram object itself there.
+
+```json
+{ "id": "oban", "x": 500, "y": 200, "w": 180, "title": "Oban", "opens": "../elixir-phoenix-runtime/diagrams/oban.js" }
+```
+
+- In the player, the part gets a small + mark. A click on the part, or Enter when the part has the focus, shows the closer diagram in the same place, at step 1.
+- A path of links above the player leads back up. Each link shows the `title` of its diagram, or the `id` when there is no title.
+- A level is a full diagram with its own steps, so it can have every part that a diagram has. A level can open more levels.
+- `svg`, `png` and `gif` write every level as an ordinary diagram, named by its id, and print a warning: the images have no + mark, and nothing in them leads from one level to another. Only the page that `build` makes connects the levels.
+- Every level must have its own id on the page. A diagram that opens itself, also through other levels, is an error.
 
 ## Steps
 

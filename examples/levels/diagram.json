@@ -1,0 +1,49 @@
+{
+  "$schema": "../../docs/schema.json",
+  "id": "system",
+  "title": "A web app with background jobs",
+  "width": 1000,
+  "height": 280,
+  "label": "A user, a Phoenix app, Postgres, Oban and a SendEmail worker. Three boxes open closer diagrams: one request, Oban on two nodes, and the life of one job row.",
+  "boxes": [
+    { "id": "user", "x": 20, "y": 60, "w": 140, "title": "User", "sub": "a browser", "shape": "person" },
+    { "id": "app", "x": 250, "y": 60, "w": 180, "title": "Phoenix app", "sub": "one request", "opens": "../hello/diagram.json" },
+    { "id": "postgres", "x": 520, "y": 46, "w": 180, "h": 76, "title": "Postgres", "sub": "users, oban_jobs", "shape": "cylinder" },
+    { "id": "oban", "x": 520, "y": 200, "w": 180, "title": "Oban", "sub": "producers on 2 nodes", "opens": "../elixir-phoenix-runtime/diagrams/oban.js" },
+    { "id": "worker", "x": 780, "y": 200, "w": 200, "title": "SendEmail", "sub": "one job row", "opens": "../job-lifecycle/diagram.json" }
+  ],
+  "texts": [
+    { "x": 30, "y": 260, "value": "A box with a + opens a closer diagram. The path above the player leads back up." }
+  ],
+  "arrows": [
+    { "id": "request", "path": "M160 84 H250" },
+    { "id": "write", "path": "M430 84 H520" },
+    { "id": "fetch", "path": "M610 122 V200" },
+    { "id": "run", "path": "M700 224 H780" }
+  ],
+  "steps": [
+    {
+      "phase": "Request",
+      "text": "A user signs up, and the Phoenix app handles the request. The app box opens one request, step by step.",
+      "active": ["request", "user", "app"],
+      "messages": { "request": "POST /signup" }
+    },
+    {
+      "phase": "Request",
+      "text": "In one transaction, the app writes the user and inserts a SendEmail job row.",
+      "active": ["write", "app", "postgres"],
+      "messages": { "write": "INSERT" }
+    },
+    {
+      "phase": "Job",
+      "text": "A producer of Oban fetches the job row. The Oban box opens the producers and their slots on two nodes.",
+      "active": ["fetch", "postgres", "oban"],
+      "messages": { "fetch": "job 42" }
+    },
+    {
+      "phase": "Job",
+      "text": "The job runs perform/1. The SendEmail box opens what happens to the row when perform/1 fails.",
+      "active": ["run", "oban", "worker"]
+    }
+  ]
+}

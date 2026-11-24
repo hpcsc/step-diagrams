@@ -64,12 +64,14 @@ node cli.js svg <file> (--step <n> | --all | --animated) [--diagram <id>] [--the
 | `--all` | Writes one file for each step. |
 | `--animated` | Writes one file for each diagram, `<folder>/<diagram id>.svg`, that shows the steps one after the other. |
 | `--seconds <n>` | With `--animated`: the time of each step. The default is 5.6, as in the player. |
-| `--diagram <id>` | For a page: writes only that diagram. Without it, the command writes every diagram of the page. |
+| `--diagram <id>` | For a page, or a diagram with levels: writes only that diagram. Without it, the command writes every diagram, also every level. |
 | `--caption` | Writes the step number, the phase, the text and the status under the drawing. Every image of a diagram gets the height of the longest caption. |
 | `--theme dark` | Uses the dark colours. The default is `light`. |
 | `-o <folder>` | The output folder. The default is `dist/<name of the folder of the file>`. |
 
 A still image has no moving dot. The arrowhead at the end where the message arrives gets the accent colour, so the direction stays clear, also for an arrow that a step runs backwards. A message label stays at the middle of its arrow.
+
+When a diagram opens other diagrams, `svg`, `png` and `gif` write each level as separate files, named by its id, and print a warning. The images show no + mark and no way from one level to another: only `build` makes a page that connects the levels. Use `--diagram <id>` to write one level.
 
 An animated SVG starts again after the last step, and its dots and message labels move. A browser plays it also in an `<img>` tag, for example in a README on GitHub. It has no Pause, Previous or Next, and a tool that cannot run CSS animations shows only the first step.
 

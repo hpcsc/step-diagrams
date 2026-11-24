@@ -49,6 +49,12 @@ svg.diagram { color: var(--fg); }
 .diagram .head { fill: currentColor; }
 .diagram .head-active { fill: var(--accent); }
 .diagram .dot { fill: var(--accent); }
+.diagram .opens { cursor: pointer; }
+.diagram .opens:focus { outline: none; }
+.diagram .box.opens:hover .shape, .diagram .box.opens:focus-visible .shape, .diagram rect.opens:hover, .diagram rect.opens:focus-visible { stroke: var(--accent); stroke-width: 2.4; }
+.diagram .open-mark { pointer-events: none; }
+.diagram .open-mark circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.2; }
+.diagram .open-mark path { stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; }
 .diagram .callout rect { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
 .diagram .callout text { font-size: 11.5px; }
 .diagram .callout-line { stroke: var(--accent); stroke-width: 1.5; }

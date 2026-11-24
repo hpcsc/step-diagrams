@@ -86,7 +86,11 @@ function mountDiagram(root, steps) {
   control("restart").addEventListener("click", () => { setPlaying(false); go(0); });
 
   render(false);
-  return { play: () => { if (!reduce) setPlaying(true); }, pause: () => setPlaying(false) };
+  return {
+    play: () => { if (!reduce) setPlaying(true); },
+    pause: () => setPlaying(false),
+    reset: () => { setPlaying(false); go(0); },
+  };
 }
 
 function mountPage() {
@@ -97,9 +101,10 @@ function mountPage() {
   });
   const panels = [...document.querySelectorAll("[role=tabpanel]")];
   const firstPlayer = scope => {
-    const root = scope.querySelector("[data-diagram]");
+    const root = scope.querySelector("[data-diagram]:not([hidden])");
     return root ? players[root.id] : null;
   };
+  document.querySelectorAll("[data-levels]").forEach(container => mountLevels(container, players));
   if (!panels.length) {
     const player = firstPlayer(document);
     if (player) player.play();
@@ -116,6 +121,59 @@ function mountPage() {
     if (player) player.play();
   }
   window.addEventListener("hashchange", show);
+  show();
+}
+
+function mountLevels(container, players) {
+  const roots = [...container.querySelectorAll(":scope > [data-diagram]")];
+  const crumbs = container.querySelector("[data-crumbs]");
+  const titleOf = id => document.getElementById(id).dataset.title;
+  let trail = [roots[0].id];
+
+  function show() {
+    const current = trail[trail.length - 1];
+    for (const root of roots) {
+      root.hidden = root.id !== current;
+      players[root.id].pause();
+    }
+    crumbs.hidden = trail.length === 1;
+    crumbs.innerHTML = trail
+      .map((id, i) => (i === trail.length - 1 ? `<span aria-current="location" tabindex="-1">${esc(titleOf(id))}</span>` : `<button type="button" data-crumb="${i}">${esc(titleOf(id))}</button>`))
+      .join('<span class="crumb-sep" aria-hidden="true">›</span>');
+  }
+
+  function open(id) {
+    trail.push(id);
+    show();
+    players[id].reset();
+    players[id].play();
+    crumbs.querySelector("[aria-current]").focus({ preventScroll: true });
+    const opened = document.getElementById(id);
+    if (opened.getBoundingClientRect().top < 0) opened.scrollIntoView({ block: "start" });
+  }
+
+  container.addEventListener("click", event => {
+    const crumb = event.target.closest("[data-crumb]");
+    if (crumb) {
+      const left = trail[Number(crumb.dataset.crumb) + 1];
+      trail = trail.slice(0, Number(crumb.dataset.crumb) + 1);
+      show();
+      const parent = trail[trail.length - 1];
+      players[parent].play();
+      const opener = document.getElementById(parent).querySelector(`[data-opens="${left}"]`);
+      if (opener) opener.focus({ preventScroll: true });
+      return;
+    }
+    const part = event.target.closest("[data-opens]");
+    if (part) open(part.dataset.opens);
+  });
+  container.addEventListener("keydown", event => {
+    const part = event.target.closest && event.target.closest("[data-opens]");
+    if (part && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      open(part.dataset.opens);
+    }
+  });
   show();
 }
 

@@ -24,6 +24,8 @@ A reader believes a diagram more than prose. An arrow that is plausible but wron
 
 Show the parts that the mechanism depends on, and leave out the rest.
 
+When a system has more parts than one diagram can show clearly, about 15 boxes, draw a root diagram of its areas. Give each area box `opens` with the path of a closer diagram file. Each level has its own steps.
+
 ## 3. Lay it out
 
 - Put every part on a grid. Leave at least 14 units between two boxes that an arrow joins, and 40 units where an arrow needs a label.

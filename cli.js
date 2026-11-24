@@ -46,7 +46,12 @@ if (!file || !["build", "check", "svg", "png", "gif"].includes(command)) fail(us
 const full = path.resolve(file);
 const dir = path.dirname(full);
 const input = require(full);
-const problems = check(input, { dir });
+let problems;
+try {
+  problems = check(input, { dir });
+} catch (e) {
+  fail(e.message);
+}
 for (const p of problems) console.error((command === "check" ? "problem: " : "warning: ") + p);
 
 if (command === "check") {
@@ -102,8 +107,18 @@ async function imagesOf(d) {
   return [[`${d.id}.gif`, await pngsToGif(pngs, { seconds })]];
 }
 
+function warnAboutLevels(diagrams) {
+  for (const d of diagrams) {
+    const opened = [...(d.boxes || []), ...(d.frames || [])].filter(part => part.opens && typeof part.opens === "object").map(part => part.opens.id);
+    if (!opened.length) continue;
+    console.error(`warning: the diagram "${d.id}" opens other diagrams: ${[...new Set(opened)].join(", ")}. ${command} writes each one as separate files, and the images show no + mark and no way from one level to another. Only build makes a page that connects the levels.`);
+  }
+}
+
 async function writeImages() {
-  for (const d of chosenDiagrams()) {
+  const diagrams = chosenDiagrams();
+  warnAboutLevels(diagrams);
+  for (const d of diagrams) {
     for (const [name, content] of await imagesOf(d)) write(path.join(folder, name), content);
   }
 }
