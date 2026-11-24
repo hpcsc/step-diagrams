@@ -92,6 +92,29 @@ test("build", async t => {
   });
 });
 
+test("a page that names its diagram files", async t => {
+  const page = () => ({ title: "Requests", blocks: [{ diagram: "diagram.json", title: "One request" }] });
+  const dir = path.dirname(hello);
+
+  await t.test("loads each file relative to the folder of the page", () => {
+    assert.deepStrictEqual(check(page(), { dir }), []);
+    assert.match(build(page(), { dir }), /<div class="diagram-player" id="d-hello"/);
+  });
+
+  await t.test("reports a file that does not exist", () => {
+    const missing = { title: "Requests", blocks: [{ diagram: "nope.json" }] };
+    assert.throws(() => check(missing, { dir }), /a block names the diagram file "nope.json", which is not in /);
+  });
+
+  await t.test("works as a JSON page on the command line", () => {
+    const folder = tempFolder();
+    fs.copyFileSync(hello, path.join(folder, "diagram.json"));
+    fs.writeFileSync(path.join(folder, "page.json"), JSON.stringify(page()));
+    run("svg", path.join(folder, "page.json"), "--all", "-o", path.join(folder, "out"));
+    assert.strictEqual(fs.readdirSync(path.join(folder, "out")).length, 4);
+  });
+});
+
 test("check", async t => {
   await t.test("a small diagram has no problems", () => {
     assert.deepStrictEqual(check(small()), []);

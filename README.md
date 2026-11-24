@@ -62,15 +62,17 @@ A diagram file is JSON, or a JavaScript module that exports the same object. Wri
 
 A page holds one or more diagrams, with HTML around them. A page can also have tabs.
 
-```js
-module.exports = {
-  title: "Elixir and Phoenix Runtime",
-  intro: "The parts of a Phoenix app that run on each node.",
-  tabs: [
-    { id: "oban", label: "Oban", blocks: [{ diagram: require("./diagrams/oban"), title: "One deployment", caption: "…" }] },
-  ],
-};
+```json
+{
+  "title": "Elixir and Phoenix Runtime",
+  "intro": "The parts of a Phoenix app that run on each node.",
+  "tabs": [
+    { "id": "oban", "label": "Oban", "blocks": [{ "diagram": "diagrams/oban.js", "title": "One deployment", "caption": "…" }] }
+  ]
+}
 ```
+
+A diagram block names the diagram file by its path, relative to the page file. A JavaScript page can also put the diagram object itself in the block.
 
 A block is one of:
 - a diagram
@@ -138,12 +140,14 @@ The text widths are estimates. A title that the check accepts can still be a few
 
 ```js
 const { build, check, stepSvg, animatedSvg, svgToPng, svgsToPngs, pngsToGif } = require("step-diagrams");
-const html = build(require("./page.js"), { dir: __dirname });
+const html = build(require("./page.json"), { dir: __dirname });
 const svg = stepSvg(require("./diagram.json"), 3, { theme: "light", caption: true });
 const png = await svgToPng(svg, { scale: 2 });
 const animated = animatedSvg(require("./diagram.json"), { seconds: 4 });
 const gif = await pngsToGif(await svgsToPngs([svg, svg]), { seconds: 4 });
 ```
+
+`dir` is the folder that the paths in a page start from: the diagram files and the `file` blocks. `check` takes the same `dir`.
 
 ## Use with Claude
 

@@ -6,9 +6,23 @@ const { checkDiagram } = require("./check");
 
 const isDiagram = input => Array.isArray(input.steps) && input.width && input.height;
 
-function asPage(input) {
-  if (!isDiagram(input)) return input;
-  return { title: input.title || input.id, blocks: [{ diagram: input, caption: input.caption }] };
+function loadDiagram(name, dir) {
+  let file;
+  try {
+    file = require.resolve(path.resolve(dir, name));
+  } catch {
+    throw new Error(`a block names the diagram file "${name}", which is not in ${dir}`);
+  }
+  return require(file);
+}
+
+function asPage(input, dir) {
+  if (isDiagram(input)) return { title: input.title || input.id, blocks: [{ diagram: input, caption: input.caption }] };
+  const withDiagram = block => (typeof block.diagram === "string" ? { ...block, diagram: loadDiagram(block.diagram, dir) } : block);
+  const page = { ...input };
+  if (input.blocks) page.blocks = input.blocks.map(withDiagram);
+  if (input.tabs) page.tabs = input.tabs.map(tab => ({ ...tab, blocks: tab.blocks.map(withDiagram) }));
+  return page;
 }
 
 function blockHtml(block, dir) {
@@ -32,21 +46,21 @@ function blockHtml(block, dir) {
 
 const blocksHtml = (blocks, dir) => blocks.map(b => blockHtml(b, dir)).join("\n");
 
-function diagramsOf(input) {
-  const page = asPage(input);
+function diagramsOf(input, { dir = process.cwd() } = {}) {
+  const page = asPage(input, dir);
   const blocks = page.tabs ? page.tabs.flatMap(t => t.blocks) : page.blocks || [];
   return blocks.filter(b => b.diagram).map(b => b.diagram);
 }
 
-function check(input) {
-  const diagrams = diagramsOf(input);
+function check(input, { dir = process.cwd() } = {}) {
+  const diagrams = diagramsOf(input, { dir });
   const ids = diagrams.map(d => d.id);
   const problems = ids.filter((id, i) => ids.indexOf(id) !== i).map(id => `the diagram id "${id}" is used twice on the page`);
   return problems.concat(diagrams.flatMap(checkDiagram));
 }
 
 function build(input, { dir = process.cwd(), fragment = false } = {}) {
-  const page = asPage(input);
+  const page = asPage(input, dir);
   const header = `<header>\n  <h1>${esc(page.heading || page.title)}</h1>${page.intro ? `\n  <p class="lede">${page.intro}</p>` : ""}\n</header>`;
   let body;
   if (page.tabs) {

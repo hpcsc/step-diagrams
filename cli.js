@@ -44,8 +44,9 @@ function fail(message) {
 if (!file || !["build", "check", "svg", "png", "gif"].includes(command)) fail(usage);
 
 const full = path.resolve(file);
+const dir = path.dirname(full);
 const input = require(full);
-const problems = check(input);
+const problems = check(input, { dir });
 for (const p of problems) console.error((command === "check" ? "problem: " : "warning: ") + p);
 
 if (command === "check") {
@@ -60,15 +61,15 @@ function write(out, content) {
   console.log(`wrote ${out}`);
 }
 
-const defaultOut = path.join("dist", path.basename(path.dirname(full)));
+const defaultOut = path.join("dist", path.basename(dir));
 
 if (command === "build") {
-  write(option("-o") || defaultOut + ".html", build(input, { dir: path.dirname(full), fragment: flag("--fragment") }));
+  write(option("-o") || defaultOut + ".html", build(input, { dir, fragment: flag("--fragment") }));
   process.exit(0);
 }
 
 function chosenDiagrams() {
-  const all = diagramsOf(input);
+  const all = diagramsOf(input, { dir });
   const id = option("--diagram");
   if (!id) return all;
   const chosen = all.filter(d => d.id === id);

@@ -115,7 +115,7 @@ A block is one of these:
 
 | Block | Meaning |
 |---|---|
-| `{ diagram, title, caption }` | A diagram in a section, with a heading and a caption. The caption is HTML. |
+| `{ diagram, title, caption }` | A diagram in a section, with a heading and a caption. `diagram` is the path of a diagram file, relative to the page file, or the diagram object itself. The caption is HTML. |
 | `{ html }` | Fixed HTML. |
 | `{ file }` | Fixed HTML from a file, relative to the page file. |
 | `{ legend: [[kind, text], …] }` | A legend. `kind` is `panel`, `logical` or `solid`. |
