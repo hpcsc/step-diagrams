@@ -5,7 +5,7 @@ const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { build, check } = require("../src/build");
-const { pathPoints } = require("../src/check");
+const { pathPoints, pathMiddle } = require("../src/geometry");
 const { stepStates, partState } = require("../src/steps");
 const { stepSvg, animatedSvg, wrap } = require("../src/svg");
 const { svgToPng, svgsToPngs, findChrome } = require("../src/png");
@@ -113,6 +113,10 @@ test("examples", async t => {
 });
 
 test("build", async t => {
+  await t.test("each arrow on the page knows its middle, for a message with reduced motion", () => {
+    assert.match(build(small()), /data-arrow data-middle="200 64"/);
+  });
+
   await t.test("a diagram on its own becomes a page with one player", () => {
     const html = build(small());
     assert.strictEqual((html.match(/class="diagram-player"/g) || []).length, 1);
@@ -192,6 +196,23 @@ test("check", async t => {
     assert.deepStrictEqual(check(d), ['small: step 1: active names "nope", which is not an element']);
   });
 
+  await t.test("a message on an arrow that is not active is reported", () => {
+    const d = small();
+    d.steps[0].active = ["a"];
+    d.steps[0].messages = { ab: "GET /", a: "x" };
+    assert.deepStrictEqual(check(d), [
+      'small: step 1: messages names the arrow "ab", which is not active in this step',
+      'small: step 1: messages names "a", which is not an arrow',
+    ]);
+  });
+
+  await t.test("a message that covers a text in a still image is reported", () => {
+    const d = small();
+    d.texts = [{ x: 180, y: 60, value: "label" }];
+    d.steps[0].messages = { ab: "GET /" };
+    assert.deepStrictEqual(check(d), ['small: step 1: the message "GET /" on the arrow "ab" covers the text "label" in a still image']);
+  });
+
   await t.test("an id that two elements share is reported", () => {
     const d = small();
     d.arrows[0].id = "a";
@@ -214,6 +235,16 @@ test("check", async t => {
     const d = small();
     d.boxes[1].x = 350;
     assert.ok(check(d).includes("small: box b is outside the drawing"));
+  });
+});
+
+test("pathMiddle", async t => {
+  await t.test("finds the middle of a straight path", () => {
+    assert.deepStrictEqual(pathMiddle("M140 64 H260"), [200, 64]);
+  });
+
+  await t.test("finds the middle of a path with a corner, on the right segment", () => {
+    assert.deepStrictEqual(pathMiddle("M0 0 H30 V10"), [20, 0]);
   });
 });
 
@@ -279,6 +310,12 @@ test("stepSvg", async t => {
     assert.match(stepSvg(d, 1), /<path d="M140 64 H260" class="edge" marker-start="url\(#d-small-head-active\)"\/>/);
   });
 
+  await t.test("draws the label of a message at the middle of its arrow", () => {
+    const d = small();
+    d.steps[0].messages = { ab: "GET /" };
+    assert.match(stepSvg(d, 1), /<g class="message"><rect x="179" y="56" width="42" height="16" rx="8"\/><text x="200" y="67.5" text-anchor="middle">GET \/<\/text><\/g>/);
+  });
+
   await t.test("the caption holds the step number, the phase and the text", () => {
     const svg = stepSvg(small(), 1, { caption: true });
     assert.match(svg, /Step 1 of 1<tspan dx="14" class="caption-phase">ONE<\/tspan>/);
@@ -315,6 +352,12 @@ test("animatedSvg", async t => {
     assert.match(svg, /<g class="step" style="animation-delay: 3s">/);
     assert.match(svg, /animation: show-step 6s linear infinite/);
     assert.match(svg, /@keyframes show-step \{ 0% \{ visibility: visible; \} 50% \{ visibility: hidden; \}/);
+  });
+
+  await t.test("moves the label of a message in place of the dot", () => {
+    const withMessage = small();
+    withMessage.steps[0].messages = { ab: "GET /" };
+    assert.match(animatedSvg(withMessage), /<g class="moving"><g class="message">.*GET \/.*<animateMotion/);
   });
 
   await t.test("moves a dot along each active arrow", () => {

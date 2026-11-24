@@ -1,26 +1,7 @@
-const CHAR_WIDTH = { small: 5.7, muted: 6.2, label: 7.0, title: 8.1, mono: 7.2, code: 7.9, head: 7.0, "mono-small": 6.3, list: 6.3, accent: 6.4, done: 6.4, failed: 6.4 };
-const BOX_TITLE = 7.0, BOX_SUB = 5.6, FRAME_LABEL = 6.6;
+const { pathPoints, pathMiddle } = require("./geometry");
 
-function pathPoints(d) {
-  const tokens = d.trim().split(/[\s,]+|(?=[A-Za-z])/).filter(Boolean);
-  const points = [];
-  let x = 0, y = 0, command = "M";
-  for (let i = 0; i < tokens.length; i++) {
-    const token = tokens[i];
-    if (/^[A-Za-z]/.test(token)) {
-      command = token[0];
-      const rest = token.slice(1);
-      if (rest) tokens.splice(i + 1, 0, rest);
-      continue;
-    }
-    if (command === "M" || command === "L") { x = +token; y = +tokens[++i]; }
-    else if (command === "H") x = +token;
-    else if (command === "V") y = +token;
-    else throw new Error(`path command ${command} is not supported: use M, H, V or L`);
-    points.push([x, y]);
-  }
-  return points;
-}
+const CHAR_WIDTH = { small: 5.7, muted: 6.2, label: 7.0, title: 8.1, mono: 7.2, code: 7.9, head: 7.0, "mono-small": 6.3, list: 6.3, accent: 6.4, done: 6.4, failed: 6.4 };
+const BOX_TITLE = 7.0, BOX_SUB = 5.6, FRAME_LABEL = 6.6, MESSAGE = 6, ARROW_LABEL = 5.7;
 
 const inside = (p, r, pad) => p[0] > r.x - pad && p[0] < r.x + r.w + pad && p[1] > r.y - pad && p[1] < r.y + r.h + pad;
 
@@ -43,6 +24,7 @@ function checkDiagram(d) {
   const problems = [];
   const say = message => problems.push(`${d.id}: ${message}`);
   const elementIds = new Set(), textIds = new Set(), listIds = new Set();
+  const arrowIds = new Set((d.arrows || []).map(a => a.id));
   const addId = (id, kind) => {
     if (!id) return;
     if (elementIds.has(id)) say(`the id "${id}" is used twice`);
@@ -66,6 +48,11 @@ function checkDiagram(d) {
     for (const entry of s.active || []) { const id = entry.replace(/<$/, ""); if (!elementIds.has(id)) say(`${where}: active names "${id}", which is not an element`); }
     for (const id of Object.keys(s.texts || {})) if (!textIds.has(id)) say(`${where}: texts names "${id}", which is not a text`);
     for (const id of Object.keys(s.lists || {})) if (!listIds.has(id)) say(`${where}: lists names "${id}", which is not a list`);
+    const activeIds = new Set((s.active || []).map(entry => entry.replace(/<$/, "")));
+    for (const id of Object.keys(s.messages || {})) {
+      if (!arrowIds.has(id)) say(`${where}: messages names "${id}", which is not an arrow`);
+      else if (!activeIds.has(id)) say(`${where}: messages names the arrow "${id}", which is not active in this step`);
+    }
     if (!s.text) say(`${where} has no text`);
   });
 
@@ -88,6 +75,24 @@ function checkDiagram(d) {
     ...(d.texts || []).filter(t => !t.id && !t.rotate).map(t => ({ name: `the text "${t.value}"`, ...textRect(t, t.value, CHAR_WIDTH[t.style || "small"] || 6) })),
     ...(d.frames || []).filter(f => f.label).map(f => ({ name: `the label "${f.label}"`, ...textRect({ x: f.x + 14, y: f.y + 20 }, f.label, FRAME_LABEL) })),
   ];
+  const texts = [
+    ...(d.texts || []).filter(t => !t.id && !t.rotate).map(t => ({ name: `the text "${t.value}"`, ...textRect(t, t.value, CHAR_WIDTH[t.style || "small"] || 6) })),
+    ...(d.frames || []).filter(f => f.label).map(f => ({ name: `the label "${f.label}"`, ...textRect({ x: f.x + 14, y: f.y + 20 }, f.label, FRAME_LABEL) })),
+    ...(d.arrows || []).flatMap(a => (a.labels || []).filter(l => !l.id).map(l => ({ name: `the label "${l.text}"`, ...textRect(l, l.text, ARROW_LABEL) }))),
+  ];
+  const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const reported = new Set();
+  (d.steps || []).forEach((s, i) => {
+    for (const [id, message] of Object.entries(s.messages || {})) {
+      const arrow = (d.arrows || []).find(a => a.id === id);
+      if (!arrow) continue;
+      const [x, y] = pathMiddle(arrow.path), w = String(message).length * MESSAGE + 12;
+      const covered = texts.find(t => overlaps({ x: x - w / 2, y: y - 8, w, h: 16 }, t));
+      const problem = covered && `step ${i + 1}: the message "${message}" on the arrow "${id}" covers ${covered.name} in a still image`;
+      if (problem && !reported.has(problem)) { reported.add(problem); say(problem); }
+    }
+  });
+
   for (const a of d.arrows || []) {
     if (a.crossingAllowed) continue;
     let points;
@@ -101,4 +106,4 @@ function checkDiagram(d) {
   return problems;
 }
 
-module.exports = { checkDiagram, pathPoints };
+module.exports = { checkDiagram };

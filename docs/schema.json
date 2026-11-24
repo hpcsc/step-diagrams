@@ -155,6 +155,7 @@
         "text": { "type": "string", "minLength": 1, "description": "What happens in this step, in one to three sentences." },
         "status": { "type": "string", "description": "One line under the text." },
         "active": { "type": "array", "items": { "type": "string", "pattern": "^[^<]+<?$" }, "description": "Ids of the active parts. End an arrow id with < to move the dot backwards." },
+        "messages": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "Labels for active arrows: what each one carries in this step. The label moves along the arrow in place of the dot." },
         "texts": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Values for text slots, box titles, second lines and arrow labels." },
         "lists": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/listItem" } } },
         "failed": { "$ref": "#/$defs/ids", "description": "Parts that crashed or refused. Set [] to clear." },

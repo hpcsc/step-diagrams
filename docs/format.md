@@ -93,6 +93,7 @@ A step sets a list to an array. An item is a string, or `{ text, style }` with t
 | `text` | no | What happens in this step, in one to three sentences. Required. |
 | `status` | no | One line under the text, for example the counts at this moment. |
 | `active` | no | Ids of the boxes, frames, texts and arrows of this step. End an arrow id with `<` to move the dot backwards. |
+| `messages` | no | `{ arrowId: text }`: what an active arrow carries in this step, for example `:get` or `GET /users/1`. The label moves along the arrow in place of the dot. In a still image, and in the player with reduced motion, it stays at the middle of the arrow. Keep it short: each character needs about 6 units. |
 | `texts` | yes | `{ id: value }` for text slots, box titles, box second lines and arrow labels. |
 | `lists` | yes | `{ id: [items] }`. |
 | `failed` | yes | Ids of parts that crashed or refused. |

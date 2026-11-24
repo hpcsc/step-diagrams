@@ -1,13 +1,14 @@
 const fs = require("fs");
 const path = require("path");
 
-const { esc, stepStates, partState, listItemsSvg, dotSvg } = require("./steps");
+const { esc, stepStates, partState, listItemsSvg, messageSvg, dotSvg } = require("./steps");
+const { pathMiddle } = require("./geometry");
 const { tokensCss } = require("./theme");
 
 const readSource = name => fs.readFileSync(path.join(__dirname, name), "utf8");
 const diagramCss = readSource("diagram.css");
 const css = tokensCss + readSource("page.css") + diagramCss;
-const runtime = [esc, stepStates, partState, listItemsSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
+const runtime = [esc, stepStates, partState, listItemsSvg, messageSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
 
 const STATE_CLASSES = ["active", "failed", "stopped", "filled"];
 
@@ -82,15 +83,18 @@ function arrowSvg(a, view) {
   }).join("");
   const edgeClass = "edge" + (a.dashed ? " dashed" : "");
   const head = name => `url(#${view.prefix}-${name})`;
+  const middle = pathMiddle(a.path);
   if (!view.state) {
     const optional = a.optional ? ' data-optional="true" hidden' : "";
-    return `\n      <g class="arrow" data-id="${esc(a.id)}" data-arrow${optional}><path d="${a.path}" class="${edgeClass}" marker-end="${head("head")}"${a.both ? ` marker-start="${head("head")}"` : ""}/>${labels}<g class="dots"></g></g>`;
+    return `\n      <g class="arrow" data-id="${esc(a.id)}" data-arrow data-middle="${middle.join(" ")}"${optional}><path d="${a.path}" class="${edgeClass}" marker-end="${head("head")}"${a.both ? ` marker-start="${head("head")}"` : ""}/>${labels}<g class="dots"></g></g>`;
   }
   const entry = view.state.active.find(e => e.id === a.id);
   const target = entry ? (entry.reverse ? "start" : "end") : null;
   const ends = a.both ? ["end", "start"] : [target || "end"];
   const markers = ends.map(end => ` marker-${end}="${head(end === target ? "head-active" : "head")}"`).join("");
-  const dots = view.dots && entry ? `<g class="dots">${dotSvg(a.path, entry.reverse)}</g>` : "";
+  const message = entry && (view.state.messages || {})[a.id];
+  const token = !entry ? "" : view.dots ? dotSvg(a.path, entry.reverse, message) : message ? messageSvg(message, ...middle) : "";
+  const dots = token ? `<g class="dots">${token}</g>` : "";
   return `\n      <g class="arrow${part.classes}"><path d="${a.path}" class="${edgeClass}"${markers}/>${labels}${dots}</g>`;
 }
 

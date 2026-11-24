@@ -43,12 +43,14 @@ svg.diagram { color: var(--fg); }
 .diagram .head { fill: currentColor; }
 .diagram .head-active { fill: var(--accent); }
 .diagram .dot { fill: var(--accent); }
+.diagram .arrow .message rect { fill: var(--accent); }
+.diagram .arrow .message text { font-family: var(--mono); font-size: 10px; font-weight: 600; fill: var(--accent-ink); }
 
 .diagram .changed { animation: fade-in 0.7s ease-out; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .diagram .dot { display: none; }
+  .diagram .moving { display: none; }
   .diagram .changed { animation: none; }
   .diagram .box rect, .diagram .edge, .diagram .stopped { transition: none; }
 }

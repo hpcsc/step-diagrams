@@ -20,7 +20,7 @@
     { "id": "rows", "x": 576, "y": 110, "empty": "no query yet" }
   ],
   "arrows": [
-    { "id": "request", "path": "M190 106 H290", "labels": [{ "x": 240, "y": 98, "text": "request", "anchor": "middle" }] },
+    { "id": "request", "path": "M190 106 H290", "labels": [{ "x": 240, "y": 92, "text": "request", "anchor": "middle" }] },
     { "id": "query", "path": "M470 114 H560" },
     { "id": "response", "path": "M290 130 H190", "labels": [{ "x": 240, "y": 150, "text": "response", "anchor": "middle" }] }
   ],
@@ -29,18 +29,21 @@
       "phase": "Request",
       "text": "The browser sends GET /users/1 to the server.",
       "active": ["request", "browser"],
+      "messages": { "request": "GET /users/1" },
       "texts": { "server-status": "gets the request" }
     },
     {
       "phase": "Query",
       "text": "The server reads the user from the database.",
       "active": ["query", "server", "db"],
+      "messages": { "query": "SELECT" },
       "lists": { "rows": ["SELECT … FROM users", "1 row"] }
     },
     {
       "phase": "Response",
       "text": "The server sends the page back to the browser.",
       "active": ["response", "browser"],
+      "messages": { "response": "200 OK" },
       "texts": { "server-status": "sent a 200" }
     },
     {

@@ -40,9 +40,15 @@ function listItemsSvg(items, list) {
   }).join("");
 }
 
-function dotSvg(path, reverse) {
-  const backwards = reverse ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : "";
-  return `<circle class="dot" r="4.5"><animateMotion dur="1.3s" repeatCount="indefinite" path="${path}"${backwards}/></circle>`;
+function messageSvg(text, x, y) {
+  const w = String(text).length * 6 + 12;
+  return `<g class="message"><rect x="${x - w / 2}" y="${y - 8}" width="${w}" height="16" rx="8"/><text x="${x}" y="${y + 3.5}" text-anchor="middle">${esc(text)}</text></g>`;
 }
 
-module.exports = { esc, stepStates, partState, listItemsSvg, dotSvg };
+function dotSvg(path, reverse, message) {
+  const backwards = reverse ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : "";
+  const token = message ? messageSvg(message, 0, 0) : '<circle class="dot" r="4.5"/>';
+  return `<g class="moving">${token}<animateMotion dur="1.3s" repeatCount="indefinite" path="${path}"${backwards}/></g>`;
+}
+
+module.exports = { esc, stepStates, partState, listItemsSvg, messageSvg, dotSvg };

@@ -51,6 +51,7 @@ The library needs Node 18 or later. It has no npm dependencies. The `png` and `g
 
 - You place each part with coordinates in the `viewBox` of the drawing.
 - `active` names the boxes, frames and arrows of one step. An active arrow carries a moving dot.
+- `messages` gives an active arrow a short label, such as `GET /users/1`. The label moves in place of the dot, so the reader sees what moves.
 - `texts` and `lists` change the content of the parts that you named with an id.
 - `failed`, `stopped`, `hidden` and `filled` change how a part looks. These four, `texts` and `lists` carry over to the next steps until a step changes them.
 
@@ -135,6 +136,8 @@ The SVG loads IBM Plex from Google Fonts when it opens in a browser on its own. 
 - two boxes that overlap
 - a title or a text too long for its box, also for the values that the steps set
 - an arrow that crosses a box, a solid panel, a fixed text or a frame label, when it does not start or end there
+- a message on an arrow that is not active in its step
+- a message label that covers a fixed text, a frame label or an arrow label, when it stays at the middle of its arrow in a still image
 
 The text widths are estimates. A title that the check accepts can still be a few pixels too long, so look at the result once.
 

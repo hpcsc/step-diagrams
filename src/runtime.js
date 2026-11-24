@@ -36,7 +36,9 @@ function mountDiagram(root, steps) {
       const edge = g.querySelector(".edge"), marker = `url(#${prefix}-${entry ? "head-active" : "head"})`;
       edge.setAttribute("marker-end", marker);
       if (edge.hasAttribute("marker-start")) edge.setAttribute("marker-start", marker);
-      g.querySelector(".dots").innerHTML = entry && !reduce ? dotSvg(edge.getAttribute("d"), entry.reverse) : "";
+      const message = entry && (s.messages || {})[g.dataset.id];
+      const middle = g.dataset.middle.split(" ").map(Number);
+      g.querySelector(".dots").innerHTML = !entry ? "" : !reduce ? dotSvg(edge.getAttribute("d"), entry.reverse, message) : message ? messageSvg(message, ...middle) : "";
     });
 
     control("step").textContent = `Step ${index + 1} of ${states.length}`;

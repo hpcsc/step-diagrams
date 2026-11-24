@@ -35,7 +35,7 @@ module.exports = {
     {id: "callSt", path: "M760 94 H880 V200"},
     {id: "castSt", path: "M760 224 H800"},
     {id: "infoSt", path: "M760 354 H880 V310"},
-    {id: "reply", path: "M660 70 V44 H140 V70", optional: true},
+    {id: "reply", path: "M660 70 V52 H140 V70", optional: true},
   ],
   steps: [
     {
@@ -43,6 +43,7 @@ module.exports = {
       text: "Caller A calls GenServer.call(server, :get). The message goes into the mailbox of the server, and caller A waits for the reply, for 5 s at most.",
       status: "Runs now in: caller A",
       active: ["aIn", "cA"],
+      messages: {aIn: ":get"},
       texts: {stA: "waits for the reply"},
       lists: {mb: ["{:call, :get} from A"], st: ["count: 10"]},
     },
@@ -51,6 +52,7 @@ module.exports = {
       text: "Caller B calls GenServer.cast(server, {:add, 5}). The message goes into the mailbox after the first one, and caller B goes on at once: a cast has no reply.",
       status: "Runs now in: caller B",
       active: ["bIn", "cB"],
+      messages: {bIn: "{:add, 5}"},
       texts: {stB: "goes on, no reply"},
       lists: {mb: ["{:call, :get} from A", "{:cast, {:add, 5}}"]},
     },
@@ -59,6 +61,7 @@ module.exports = {
       text: "A timer sends a plain message, :tick, with Process.send_after/3. It waits in the same mailbox.",
       status: "Runs now in: the timer",
       active: ["tIn", "tm"],
+      messages: {tIn: ":tick"},
       lists: {mb: ["{:call, :get} from A", "{:cast, {:add, 5}}", ":tick"]},
     },
     {
@@ -66,6 +69,7 @@ module.exports = {
       text: "The server takes the first message. handle_call/3 runs with the request, the caller and the state, and returns {:reply, 10, state}.",
       status: "Runs now in: the server",
       active: ["mCall", "hc"],
+      messages: {mCall: ":get"},
       lists: {mb: ["{:cast, {:add, 5}}", ":tick"]},
     },
     {
@@ -73,6 +77,7 @@ module.exports = {
       text: "The reply goes to caller A, and caller A goes on. The state did not change.",
       status: "Runs now in: caller A",
       active: ["reply", "cA"],
+      messages: {reply: "10"},
       texts: {stA: "got 10, goes on"},
     },
     {
@@ -80,6 +85,7 @@ module.exports = {
       text: "Only now does the next message start. handle_cast/2 adds 5 to the state and returns {:noreply, state}.",
       status: "Runs now in: the server",
       active: ["mCast", "castSt", "hcast", "state"],
+      messages: {mCast: "{:add, 5}"},
       lists: {mb: [":tick"], st: ["count: 15"]},
     },
     {
@@ -87,6 +93,7 @@ module.exports = {
       text: "Then handle_info/2 runs for :tick. Every message that is not a call or a cast goes to handle_info/2.",
       status: "Runs now in: the server",
       active: ["mInfo", "infoSt", "hi", "state"],
+      messages: {mInfo: ":tick"},
       texts: {stT: "message handled"},
       lists: {mb: [], st: ["count: 15", "ticks: 1"]},
     },
@@ -96,6 +103,7 @@ module.exports = {
       status: "Runs now in: the server",
       warning: true,
       active: ["aIn", "mCall"],
+      messages: {aIn: ":get", mCall: ":get"},
       failed: ["hc"],
       texts: {stA: "waits for the reply"},
     },
@@ -113,6 +121,7 @@ module.exports = {
       status: "Runs now in: the server",
       warning: true,
       active: ["bIn", "tIn"],
+      messages: {bIn: "{:add, 1}", tIn: ":tick"},
       texts: {stB: "its cast waits", stT: "its message waits"},
       lists: {mb: ["{:cast, {:add, 1}}", ":tick"]},
     },
@@ -121,6 +130,7 @@ module.exports = {
       text: "When the slow call ends, the server sends the reply. Caller A does not wait for it any more, so the runtime drops the late reply (since OTP 24). Then the next message starts.",
       status: "Runs now in: the server",
       active: ["reply"],
+      messages: {reply: "reply"},
       failed: [],
       texts: {stA: "late reply dropped"},
     },
