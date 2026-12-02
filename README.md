@@ -14,7 +14,7 @@ This image is [`examples/job-lifecycle/diagram.json`](examples/job-lifecycle/dia
 ## Install
 
 ```sh
-git clone git@github.com:hpcsc/step-diagrams.git
+git clone https://github.com/hpcsc/step-diagrams.git
 cd step-diagrams
 ```
 
