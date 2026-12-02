@@ -2,7 +2,6 @@ function mountDiagram(root, steps) {
   const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const STEP_MS = 5600;
   const control = key => root.querySelector('[data-control="' + key + '"]');
-  const prefix = root.id;
   const states = stepStates(steps);
 
   let index = 0, timer = null, shown = null;
@@ -39,9 +38,7 @@ function mountDiagram(root, steps) {
 
     root.querySelectorAll("[data-arrow]").forEach(g => {
       const entry = s.active.find(a => a.id === g.dataset.id);
-      const edge = g.querySelector(".edge"), marker = `url(#${prefix}-${entry ? "head-active" : "head"})`;
-      edge.setAttribute("marker-end", marker);
-      if (edge.hasAttribute("marker-start")) edge.setAttribute("marker-start", marker);
+      const edge = g.querySelector(".edge");
       const message = entry && (s.messages || {})[g.dataset.id];
       const middle = g.dataset.middle.split(" ").map(Number);
       g.querySelector(".dots").innerHTML = !entry ? "" : !reduce ? dotSvg(edge.getAttribute("d"), entry.reverse, message) : message ? messageSvg(message, ...middle) : "";

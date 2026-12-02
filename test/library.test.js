@@ -403,7 +403,7 @@ test("stepSvg", async t => {
     const svg = stepSvg(small(), 1);
     assert.match(svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/);
     assert.match(svg, /<g class="box active"><rect x="20"/);
-    assert.match(svg, /marker-end="url\(#d-small-head-active\)"/);
+    assert.match(svg, /<g class="arrow active"><path d="M140 64 H260" class="edge" marker-end="url\(#d-small-head\)"\/>/);
     assert.doesNotMatch(svg, /data-|var\(--/);
   });
 
@@ -416,10 +416,10 @@ test("stepSvg", async t => {
     assert.doesNotMatch(svg, />A<|M140 64 H260/);
   });
 
-  await t.test("an arrow that the step runs backwards has its active head at the start", () => {
+  await t.test("an arrow that the step runs backwards has its head at the start", () => {
     const d = small();
     d.steps[0].active = ["ab<"];
-    assert.match(stepSvg(d, 1), /<path d="M140 64 H260" class="edge" marker-start="url\(#d-small-head-active\)"\/>/);
+    assert.match(stepSvg(d, 1), /<path d="M140 64 H260" class="edge" marker-start="url\(#d-small-head\)"\/>/);
   });
 
   await t.test("draws the label of a message at the middle of its arrow", () => {
@@ -501,7 +501,7 @@ test("stepSvg", async t => {
   });
 
   await t.test("the dark theme draws on the dark background", () => {
-    assert.match(stepSvg(small(), 1, { theme: "dark" }), /<rect width="100%" height="100%" fill="#10141b"\/>/);
+    assert.match(stepSvg(small(), 1, { theme: "dark" }), /<rect width="100%" height="100%" fill="#10191e"\/>/);
   });
 
   await t.test("a step that does not exist is refused", () => {

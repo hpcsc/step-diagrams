@@ -104,4 +104,4 @@ The command finds ffmpeg on the `PATH`. Set `FFMPEG_PATH` to use another program
 
 ## Fonts in images
 
-An SVG loads IBM Plex from Google Fonts when it opens in a browser on its own, and so does a PNG or a GIF, because Chrome draws it. In an `<img>` tag, and in tools that cannot load fonts from the internet, an SVG uses the fallback fonts, so a text can be a little wider.
+An SVG loads Inter, Source Serif 4 and IBM Plex Mono from Google Fonts when it opens in a browser on its own, and so does a PNG or a GIF, because Chrome draws it. In an `<img>` tag, and in tools that cannot load fonts from the internet, an SVG uses the fallback fonts, so a text can be a little wider.

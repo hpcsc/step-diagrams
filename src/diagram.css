@@ -2,38 +2,38 @@ svg.diagram { color: var(--fg); }
 .diagram text { font-family: var(--sans); fill: var(--fg); font-size: 12px; }
 .diagram .t-small { fill: var(--muted); font-size: 11px; }
 .diagram .t-muted { fill: var(--muted); }
-.diagram .t-label { font-size: 13px; font-weight: 600; }
-.diagram .t-title { font-size: 15px; font-weight: 600; }
+.diagram .t-label { font-size: 13px; font-weight: 700; }
+.diagram .t-title { font-size: 15px; font-weight: 700; }
 .diagram .t-mono { font-family: var(--mono); font-size: 12px; }
 .diagram .t-code { font-family: var(--mono); font-size: 13px; font-weight: 600; }
-.diagram .t-head { fill: var(--muted); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; }
+.diagram .t-head { fill: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
 .diagram .t-mono-small { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
 .diagram .t-list { font-family: var(--mono); font-size: 10.5px; }
-.diagram .t-accent, .diagram .t-active { fill: var(--accent); font-weight: 600; }
-.diagram .t-done { fill: var(--done); font-weight: 600; }
-.diagram .t-failed { fill: var(--warn); font-weight: 600; }
-.diagram text.active { fill: var(--accent); font-weight: 600; }
-.diagram text.failed { fill: var(--warn); font-weight: 600; }
+.diagram .t-accent, .diagram .t-active { fill: var(--accent); font-weight: 700; }
+.diagram .t-done { fill: var(--done); font-weight: 700; }
+.diagram .t-failed { fill: var(--warn); font-weight: 700; }
+.diagram text.active { fill: var(--accent); font-weight: 700; }
+.diagram text.failed { fill: var(--warn); font-weight: 700; }
 
-.diagram rect.group, .diagram path.group { fill: var(--frame); stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 6 5; }
+.diagram rect.group, .diagram path.group { fill: var(--frame); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
 .diagram rect.panel, .diagram path.panel { fill: var(--surface); stroke: var(--fg); stroke-width: 1.25; }
 .diagram rect.logical, .diagram path.logical { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 5 4; }
-.diagram rect.panel.active, .diagram path.panel.active { stroke: var(--accent); stroke-width: 2.2; }
-.diagram rect.solid { fill: var(--accent); stroke: none; }
-.diagram .rim { fill: none; stroke: var(--fg); stroke-width: 1.2; }
+.diagram rect.panel.active, .diagram path.panel.active { stroke: var(--accent); stroke-width: 2.4; }
+.diagram rect.solid { fill: var(--fg); stroke: none; }
+.diagram .rim { fill: none; stroke: var(--fg); stroke-width: 1.25; }
 .diagram .t-ink { fill: var(--accent-ink); }
 .diagram .rule { stroke: var(--line); stroke-width: 1; }
 .diagram rect.stopped, .diagram path.stopped { stroke-dasharray: 6 5; }
-.diagram .panel.active + .rim { stroke: var(--accent); stroke-width: 2.2; }
+.diagram .panel.active + .rim { stroke: var(--accent); stroke-width: 2.4; }
 .diagram .stopped + .rim { opacity: 0.4; stroke-dasharray: 6 5; }
 
-.diagram .box .shape { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; transition: fill 0.3s, stroke 0.3s; }
+.diagram .box .shape { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; transition: fill 0.3s, stroke 0.3s; }
 .diagram .box .icon { fill: var(--muted); }
-.diagram .box .box-title { font-family: var(--mono); font-size: 11.5px; font-weight: 600; }
-.diagram .box .box-sub { font-size: 10.5px; fill: var(--muted); }
+.diagram .box .box-title { font-size: 12.5px; font-weight: 700; }
+.diagram .box .box-sub { font-size: 11px; fill: var(--muted); }
 .diagram .box.logical .shape { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
-.diagram .box.solid .shape, .diagram .box.filled .shape { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
-.diagram .box.active .shape { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
+.diagram .box.solid .shape { fill: var(--fg); stroke: var(--fg); stroke-dasharray: none; }
+.diagram .box.active .shape, .diagram .box.filled .shape { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
 .diagram .box.failed .shape { fill: var(--warn); stroke: var(--warn); stroke-dasharray: none; }
 .diagram .box.solid text, .diagram .box.filled text, .diagram .box.active text, .diagram .box.failed text { fill: var(--accent-ink); }
 .diagram .box.solid .icon, .diagram .box.filled .icon, .diagram .box.active .icon, .diagram .box.failed .icon { fill: var(--accent-ink); }
@@ -41,13 +41,13 @@ svg.diagram { color: var(--fg); }
 .diagram .box.stopped .shape { stroke-dasharray: 5 4; }
 .diagram .stopped { opacity: 0.4; transition: opacity 0.4s; }
 
-.diagram .edge { fill: none; stroke: var(--fg); stroke-width: 1.4; transition: stroke 0.3s; }
+.diagram .edge { fill: none; stroke: var(--fg); stroke-width: 1.6; transition: stroke-width 0.3s, opacity 0.3s; }
 .diagram .edge.dashed { stroke-dasharray: 5 4; }
+.diagram .arrow:not(.active) .edge { opacity: 0.45; }
+.diagram .arrow.active .edge { stroke-width: 2.4; }
 .diagram .arrow text { fill: var(--muted); font-size: 11px; }
-.diagram .arrow.active .edge { stroke: var(--accent); stroke-width: 2.2; }
-.diagram .arrow.active text { fill: var(--accent); }
-.diagram .head { fill: currentColor; }
-.diagram .head-active { fill: var(--accent); }
+.diagram .arrow.active text { fill: var(--fg); font-weight: 600; }
+.diagram .head { fill: var(--fg); }
 .diagram .dot { fill: var(--accent); }
 .diagram .opens { cursor: pointer; }
 .diagram .opens:focus { outline: none; }
@@ -66,7 +66,7 @@ svg.diagram { color: var(--fg); }
 .diagram .badge.lost circle { fill: var(--surface); stroke: var(--warn); stroke-width: 1.5; }
 .diagram .badge.lost path { stroke: var(--warn); stroke-width: 2; stroke-linecap: round; }
 .diagram .arrow .message rect { fill: var(--accent); }
-.diagram .arrow .message text { font-family: var(--mono); font-size: 10px; font-weight: 600; fill: var(--accent-ink); }
+.diagram .arrow .message text, .diagram .arrow.active .message text { font-family: var(--mono); font-size: 10px; font-weight: 600; fill: var(--accent-ink); }
 
 .diagram .changed { animation: fade-in 0.7s ease-out; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

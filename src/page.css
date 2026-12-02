@@ -1,7 +1,7 @@
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15.5px; line-height: 1.55; }
 main {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
   padding-block: 40px 56px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -9,13 +9,14 @@ main {
   display: grid;
   gap: 36px;
 }
-header { display: grid; gap: 8px; }
-h1 { font-size: 28px; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
-h2 { font-size: 18px; margin: 0; font-weight: 600; text-wrap: balance; }
+header { display: grid; gap: 10px; }
+header::before { content: ""; width: 56px; height: 9px; background: var(--brand); margin-bottom: 8px; }
+h1 { font-family: var(--serif); font-size: clamp(30px, 4vw, 42px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-family: var(--serif); font-size: 23px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-weight: 600; text-wrap: balance; }
 p { margin: 0; max-width: 68ch; }
 a { color: var(--accent); }
 code { font-family: var(--mono); font-size: 0.9em; }
-.lede { color: var(--muted); }
+.lede { font-size: 17px; max-width: 70ch; }
 section { display: grid; gap: 14px; min-width: 0; }
 figure { margin: 0; display: grid; gap: 12px; min-width: 0; }
 figcaption { color: var(--muted); font-size: 14px; max-width: 72ch; }
@@ -27,7 +28,7 @@ figcaption { color: var(--muted); font-size: 14px; max-width: 72ch; }
 .swatch { width: 28px; height: 18px; border-radius: 4px; flex: none; }
 .swatch.panel { background: var(--surface); border: 1.5px solid var(--fg); }
 .swatch.logical { border: 1.5px dashed var(--muted); }
-.swatch.solid { background: var(--accent); }
+.swatch.solid { background: var(--fg); }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
 .tabs a {
@@ -56,10 +57,10 @@ tfoot td { border-bottom: none; font-weight: 600; }
 .note { border-left: 3px solid var(--line); padding-left: 14px; font-size: 14px; max-width: 72ch; }
 footer { color: var(--muted); font-size: 13px; display: grid; gap: 4px; }
 
-.player { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.player { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .player-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .player-step { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.player-phase { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.player-phase { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
 .player-phase.warning { color: var(--warn); }
 .player-space { flex: 1; }
 .player-buttons { display: flex; gap: 6px; }

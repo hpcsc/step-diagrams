@@ -183,9 +183,8 @@ function arrowSvg(a, view) {
     return `\n      <g class="arrow" data-id="${esc(a.id)}" data-arrow data-middle="${middle.join(" ")}"${optional}><path d="${a.path}" class="${edgeClass}" marker-end="${head("head")}"${a.both ? ` marker-start="${head("head")}"` : ""}/>${labels}<g class="dots"></g></g>`;
   }
   const entry = view.state.active.find(e => e.id === a.id);
-  const target = entry ? (entry.reverse ? "start" : "end") : null;
-  const ends = a.both ? ["end", "start"] : [target || "end"];
-  const markers = ends.map(end => ` marker-${end}="${head(end === target ? "head-active" : "head")}"`).join("");
+  const ends = a.both ? ["end", "start"] : [entry && entry.reverse ? "start" : "end"];
+  const markers = ends.map(end => ` marker-${end}="${head("head")}"`).join("");
   const message = entry && (view.state.messages || {})[a.id];
   const token = !entry ? "" : view.dots ? dotSvg(a.path, entry.reverse, message) : message ? messageSvg(message, ...middle) : "";
   const dots = token ? `<g class="dots">${token}</g>` : "";
@@ -232,8 +231,7 @@ function calloutSvg(c, view) {
 }
 
 function markersSvg(prefix) {
-  const marker = (name, cls) => `<marker id="${prefix}-${name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="${cls}"/></marker>`;
-  return `<defs>${marker("head", "head")}${marker("head-active", "head-active")}</defs>`;
+  return `<defs><marker id="${prefix}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker></defs>`;
 }
 
 function drawingSvg(d, view) {

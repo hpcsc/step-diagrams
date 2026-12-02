@@ -1,75 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="760" height="314" viewBox="0 0 760 314" role="img" aria-label="A browser sends a request to a server, the server reads a row from the database, and the response goes back. The image shows the 4 steps in turn, 4 s each.">
 <style><![CDATA[
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap");
-svg.diagram { color: #e4e8ef; }
-.diagram text { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e4e8ef; font-size: 12px; }
-.diagram .t-small { fill: #9aa4b6; font-size: 11px; }
-.diagram .t-muted { fill: #9aa4b6; }
-.diagram .t-label { font-size: 13px; font-weight: 600; }
-.diagram .t-title { font-size: 15px; font-weight: 600; }
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap");
+svg.diagram { color: #eef2f4; }
+.diagram text { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; fill: #eef2f4; font-size: 12px; }
+.diagram .t-small { fill: #9aa8b0; font-size: 11px; }
+.diagram .t-muted { fill: #9aa8b0; }
+.diagram .t-label { font-size: 13px; font-weight: 700; }
+.diagram .t-title { font-size: 15px; font-weight: 700; }
 .diagram .t-mono { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; }
 .diagram .t-code { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 600; }
-.diagram .t-head { fill: #9aa4b6; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; }
-.diagram .t-mono-small { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; fill: #9aa4b6; }
+.diagram .t-head { fill: #9aa8b0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
+.diagram .t-mono-small { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; fill: #9aa8b0; }
 .diagram .t-list { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; }
-.diagram .t-accent, .diagram .t-active { fill: #7ea4ff; font-weight: 600; }
-.diagram .t-done { fill: #5cc48e; font-weight: 600; }
-.diagram .t-failed { fill: #f0a062; font-weight: 600; }
-.diagram text.active { fill: #7ea4ff; font-weight: 600; }
-.diagram text.failed { fill: #f0a062; font-weight: 600; }
+.diagram .t-accent, .diagram .t-active { fill: #6fb3d4; font-weight: 700; }
+.diagram .t-done { fill: #5cc48e; font-weight: 700; }
+.diagram .t-failed { fill: #ff5a4f; font-weight: 700; }
+.diagram text.active { fill: #6fb3d4; font-weight: 700; }
+.diagram text.failed { fill: #ff5a4f; font-weight: 700; }
 
-.diagram rect.group, .diagram path.group { fill: #151a23; stroke: #9aa4b6; stroke-width: 1.25; stroke-dasharray: 6 5; }
-.diagram rect.panel, .diagram path.panel { fill: #1a202b; stroke: #e4e8ef; stroke-width: 1.25; }
-.diagram rect.logical, .diagram path.logical { fill: none; stroke: #9aa4b6; stroke-width: 1.25; stroke-dasharray: 5 4; }
-.diagram rect.panel.active, .diagram path.panel.active { stroke: #7ea4ff; stroke-width: 2.2; }
-.diagram rect.solid { fill: #7ea4ff; stroke: none; }
-.diagram .rim { fill: none; stroke: #e4e8ef; stroke-width: 1.2; }
-.diagram .t-ink { fill: #0c1221; }
-.diagram .rule { stroke: #364052; stroke-width: 1; }
+.diagram rect.group, .diagram path.group { fill: #16232a; stroke: #9aa8b0; stroke-width: 1; stroke-dasharray: 5 4; }
+.diagram rect.panel, .diagram path.panel { fill: #121d23; stroke: #eef2f4; stroke-width: 1.25; }
+.diagram rect.logical, .diagram path.logical { fill: none; stroke: #9aa8b0; stroke-width: 1.25; stroke-dasharray: 5 4; }
+.diagram rect.panel.active, .diagram path.panel.active { stroke: #6fb3d4; stroke-width: 2.4; }
+.diagram rect.solid { fill: #eef2f4; stroke: none; }
+.diagram .rim { fill: none; stroke: #eef2f4; stroke-width: 1.25; }
+.diagram .t-ink { fill: #0b1418; }
+.diagram .rule { stroke: #2b3b44; stroke-width: 1; }
 .diagram rect.stopped, .diagram path.stopped { stroke-dasharray: 6 5; }
-.diagram .panel.active + .rim { stroke: #7ea4ff; stroke-width: 2.2; }
+.diagram .panel.active + .rim { stroke: #6fb3d4; stroke-width: 2.4; }
 .diagram .stopped + .rim { opacity: 0.4; stroke-dasharray: 6 5; }
 
-.diagram .box .shape { fill: #1a202b; stroke: #e4e8ef; stroke-width: 1.2; transition: fill 0.3s, stroke 0.3s; }
-.diagram .box .icon { fill: #9aa4b6; }
-.diagram .box .box-title { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; font-weight: 600; }
-.diagram .box .box-sub { font-size: 10.5px; fill: #9aa4b6; }
-.diagram .box.logical .shape { fill: none; stroke: #9aa4b6; stroke-dasharray: 5 4; }
-.diagram .box.solid .shape, .diagram .box.filled .shape { fill: #7ea4ff; stroke: #7ea4ff; stroke-dasharray: none; }
-.diagram .box.active .shape { fill: #7ea4ff; stroke: #7ea4ff; stroke-dasharray: none; }
-.diagram .box.failed .shape { fill: #f0a062; stroke: #f0a062; stroke-dasharray: none; }
-.diagram .box.solid text, .diagram .box.filled text, .diagram .box.active text, .diagram .box.failed text { fill: #0c1221; }
-.diagram .box.solid .icon, .diagram .box.filled .icon, .diagram .box.active .icon, .diagram .box.failed .icon { fill: #0c1221; }
-.diagram .box.solid .rim, .diagram .box.filled .rim, .diagram .box.active .rim, .diagram .box.failed .rim { stroke: #0c1221; }
+.diagram .box .shape { fill: #121d23; stroke: #eef2f4; stroke-width: 1.5; transition: fill 0.3s, stroke 0.3s; }
+.diagram .box .icon { fill: #9aa8b0; }
+.diagram .box .box-title { font-size: 12.5px; font-weight: 700; }
+.diagram .box .box-sub { font-size: 11px; fill: #9aa8b0; }
+.diagram .box.logical .shape { fill: none; stroke: #9aa8b0; stroke-dasharray: 5 4; }
+.diagram .box.solid .shape { fill: #eef2f4; stroke: #eef2f4; stroke-dasharray: none; }
+.diagram .box.active .shape, .diagram .box.filled .shape { fill: #6fb3d4; stroke: #6fb3d4; stroke-dasharray: none; }
+.diagram .box.failed .shape { fill: #ff5a4f; stroke: #ff5a4f; stroke-dasharray: none; }
+.diagram .box.solid text, .diagram .box.filled text, .diagram .box.active text, .diagram .box.failed text { fill: #0b1418; }
+.diagram .box.solid .icon, .diagram .box.filled .icon, .diagram .box.active .icon, .diagram .box.failed .icon { fill: #0b1418; }
+.diagram .box.solid .rim, .diagram .box.filled .rim, .diagram .box.active .rim, .diagram .box.failed .rim { stroke: #0b1418; }
 .diagram .box.stopped .shape { stroke-dasharray: 5 4; }
 .diagram .stopped { opacity: 0.4; transition: opacity 0.4s; }
 
-.diagram .edge { fill: none; stroke: #e4e8ef; stroke-width: 1.4; transition: stroke 0.3s; }
+.diagram .edge { fill: none; stroke: #eef2f4; stroke-width: 1.6; transition: stroke-width 0.3s, opacity 0.3s; }
 .diagram .edge.dashed { stroke-dasharray: 5 4; }
-.diagram .arrow text { fill: #9aa4b6; font-size: 11px; }
-.diagram .arrow.active .edge { stroke: #7ea4ff; stroke-width: 2.2; }
-.diagram .arrow.active text { fill: #7ea4ff; }
-.diagram .head { fill: currentColor; }
-.diagram .head-active { fill: #7ea4ff; }
-.diagram .dot { fill: #7ea4ff; }
+.diagram .arrow:not(.active) .edge { opacity: 0.45; }
+.diagram .arrow.active .edge { stroke-width: 2.4; }
+.diagram .arrow text { fill: #9aa8b0; font-size: 11px; }
+.diagram .arrow.active text { fill: #eef2f4; font-weight: 600; }
+.diagram .head { fill: #eef2f4; }
+.diagram .dot { fill: #6fb3d4; }
 .diagram .opens { cursor: pointer; }
 .diagram .opens:focus { outline: none; }
-.diagram .box.opens:hover .shape, .diagram .box.opens:focus-visible .shape, .diagram rect.opens:hover, .diagram rect.opens:focus-visible { stroke: #7ea4ff; stroke-width: 2.4; }
+.diagram .box.opens:hover .shape, .diagram .box.opens:focus-visible .shape, .diagram rect.opens:hover, .diagram rect.opens:focus-visible { stroke: #6fb3d4; stroke-width: 2.4; }
 .diagram .open-mark { pointer-events: none; }
-.diagram .open-mark circle { fill: #1a202b; stroke: #7ea4ff; stroke-width: 1.2; }
-.diagram .open-mark path { stroke: #7ea4ff; stroke-width: 1.4; stroke-linecap: round; }
-.diagram .callout rect { fill: #1a202b; stroke: #7ea4ff; stroke-width: 1.5; }
+.diagram .open-mark circle { fill: #121d23; stroke: #6fb3d4; stroke-width: 1.2; }
+.diagram .open-mark path { stroke: #6fb3d4; stroke-width: 1.4; stroke-linecap: round; }
+.diagram .callout rect { fill: #121d23; stroke: #6fb3d4; stroke-width: 1.5; }
 .diagram .callout text { font-size: 11.5px; }
-.diagram .callout-line { stroke: #7ea4ff; stroke-width: 1.5; }
-.diagram .callout-point { fill: #7ea4ff; }
-.diagram .callout.warning rect, .diagram .callout.warning .callout-line { stroke: #f0a062; }
-.diagram .callout.warning .callout-point { fill: #f0a062; }
-.diagram .badge.crash circle { fill: #f0a062; stroke: #1a202b; stroke-width: 2; }
-.diagram .badge.crash path { fill: #0c1221; }
-.diagram .badge.lost circle { fill: #1a202b; stroke: #f0a062; stroke-width: 1.5; }
-.diagram .badge.lost path { stroke: #f0a062; stroke-width: 2; stroke-linecap: round; }
-.diagram .arrow .message rect { fill: #7ea4ff; }
-.diagram .arrow .message text { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10px; font-weight: 600; fill: #0c1221; }
+.diagram .callout-line { stroke: #6fb3d4; stroke-width: 1.5; }
+.diagram .callout-point { fill: #6fb3d4; }
+.diagram .callout.warning rect, .diagram .callout.warning .callout-line { stroke: #ff5a4f; }
+.diagram .callout.warning .callout-point { fill: #ff5a4f; }
+.diagram .badge.crash circle { fill: #ff5a4f; stroke: #121d23; stroke-width: 2; }
+.diagram .badge.crash path { fill: #0b1418; }
+.diagram .badge.lost circle { fill: #121d23; stroke: #ff5a4f; stroke-width: 1.5; }
+.diagram .badge.lost path { stroke: #ff5a4f; stroke-width: 2; stroke-linecap: round; }
+.diagram .arrow .message rect { fill: #6fb3d4; }
+.diagram .arrow .message text, .diagram .arrow.active .message text { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10px; font-weight: 600; fill: #0b1418; }
 
 .diagram .changed { animation: fade-in 0.7s ease-out; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -79,18 +79,18 @@ svg.diagram { color: #e4e8ef; }
   .diagram .changed { animation: none; }
   .diagram .box .shape, .diagram .edge, .diagram .stopped { transition: none; }
 }
-.diagram .caption-step { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; fill: #9aa4b6; }
-.diagram .caption-phase { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; fill: #7ea4ff; }
-.diagram .caption-phase.warning { fill: #f0a062; }
+.diagram .caption-step { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; fill: #9aa8b0; }
+.diagram .caption-phase { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; fill: #6fb3d4; }
+.diagram .caption-phase.warning { fill: #ff5a4f; }
 .diagram .caption-text { font-size: 15px; }
-.diagram .caption-status { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #9aa4b6; }
+.diagram .caption-status { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #9aa8b0; }
 .step { visibility: hidden; animation: show-step 16s linear infinite; }
 .step.first { visibility: visible; }
 @keyframes show-step { 0% { visibility: visible; } 25% { visibility: hidden; } 100% { visibility: hidden; } }
 
 ]]></style>
-<rect width="100%" height="100%" fill="#10141b"/>
-<defs><marker id="d-hello-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="d-hello-head-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head-active"/></marker></defs><g class="step first" style="animation-delay: 0s">
+<rect width="100%" height="100%" fill="#10191e"/>
+<defs><marker id="d-hello-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker></defs><g class="step first" style="animation-delay: 0s">
       <rect x="10" y="10" width="740" height="210" rx="10" class="group"/>
       <text x="24" y="30" class="t-label" style="font-size:12px">One request</text>
       <path d="M560 70 A85 10 0 0 1 730 70 V170 A85 10 0 0 1 560 170 Z" class="panel"/><path d="M560 70 A85 10 0 0 0 730 70" class="rim"/>
@@ -99,7 +99,7 @@ svg.diagram { color: #e4e8ef; }
       <g class="box"><rect x="290" y="90" width="180" height="48" rx="7" class="shape"/><text x="300" y="110" class="box-title">Server</text><text x="300" y="127" class="box-sub">gets the request</text></g>
       <text x="30" y="200" class="t-small">The dot shows where the data goes in each step.</text>
       <g><text x="576" y="122" class="t-small">no query yet</text></g>
-      <g class="arrow active"><path d="M190 106 H290" class="edge" marker-end="url(#d-hello-head-active)"/><text x="240" y="92" text-anchor="middle">request</text><g class="dots"><g class="moving"><g class="message"><rect x="-42" y="-8" width="84" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">GET /users/1</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M190 106 H290"/></g></g></g>
+      <g class="arrow active"><path d="M190 106 H290" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="92" text-anchor="middle">request</text><g class="dots"><g class="moving"><g class="message"><rect x="-42" y="-8" width="84" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">GET /users/1</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M190 106 H290"/></g></g></g>
       <g class="arrow"><path d="M470 114 H560" class="edge" marker-end="url(#d-hello-head)"/></g>
       <g class="arrow"><path d="M290 130 H190" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="150" text-anchor="middle">response</text></g>
 <line x1="24" y1="238" x2="736" y2="238" class="rule"/>
@@ -116,7 +116,7 @@ svg.diagram { color: #e4e8ef; }
       <text x="30" y="200" class="t-small">The dot shows where the data goes in each step.</text>
       <g><text x="576" y="122" class="t-list">SELECT … FROM users</text><text x="576" y="140" class="t-list">1 row</text></g>
       <g class="arrow"><path d="M190 106 H290" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="92" text-anchor="middle">request</text></g>
-      <g class="arrow active"><path d="M470 114 H560" class="edge" marker-end="url(#d-hello-head-active)"/><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">SELECT</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M470 114 H560"/></g></g></g>
+      <g class="arrow active"><path d="M470 114 H560" class="edge" marker-end="url(#d-hello-head)"/><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">SELECT</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M470 114 H560"/></g></g></g>
       <g class="arrow"><path d="M290 130 H190" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="150" text-anchor="middle">response</text></g>
 <line x1="24" y1="238" x2="736" y2="238" class="rule"/>
 <text x="24" y="266" class="caption-step">Step 2 of 4<tspan dx="14" class="caption-phase">QUERY</tspan></text>
@@ -133,7 +133,7 @@ svg.diagram { color: #e4e8ef; }
       <g><text x="576" y="122" class="t-list">SELECT … FROM users</text><text x="576" y="140" class="t-list">1 row</text></g>
       <g class="arrow"><path d="M190 106 H290" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="92" text-anchor="middle">request</text></g>
       <g class="arrow"><path d="M470 114 H560" class="edge" marker-end="url(#d-hello-head)"/></g>
-      <g class="arrow active"><path d="M290 130 H190" class="edge" marker-end="url(#d-hello-head-active)"/><text x="240" y="150" text-anchor="middle">response</text><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">200 OK</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M290 130 H190"/></g></g></g>
+      <g class="arrow active"><path d="M290 130 H190" class="edge" marker-end="url(#d-hello-head)"/><text x="240" y="150" text-anchor="middle">response</text><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">200 OK</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M290 130 H190"/></g></g></g>
 <line x1="24" y1="238" x2="736" y2="238" class="rule"/>
 <text x="24" y="266" class="caption-step">Step 3 of 4<tspan dx="14" class="caption-phase">RESPONSE</tspan></text>
 <text x="24" y="290" class="caption-text">The server sends the page back to the browser.</text>

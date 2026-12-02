@@ -45,10 +45,10 @@ An active panel gets an outline in the accent colour.
 | `id` | Required. |
 | `x`, `y`, `w` | The position and width. |
 | `h` | The height. The default is 48. |
-| `title` | The first line, in a monospace font. |
+| `title` | The first line, in bold. |
 | `sub` | Optional. The second line, smaller. |
 | `titleId`, `subId` | Optional. Ids that let steps change the title or the second line, through `texts`. |
-| `style` | Optional. `logical`: a dashed outline. `solid`: always filled with the accent colour. |
+| `style` | Optional. `logical`: a dashed outline. `solid`: always filled with the ink colour. |
 | `center` | Optional. `true` centres the texts. Use it for narrow boxes. |
 | `shape` | Optional. `cylinder` for a store, `circle` for a state or an event, `person` for a user. A circle always centres its texts. A person box has a person icon at the left, so its texts have 26 units less room. A shape keeps the rectangle of the box for the check and for the arrows. |
 | `opens` | Optional. A closer diagram. See [Levels](#levels). |
