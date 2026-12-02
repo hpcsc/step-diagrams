@@ -45,9 +45,11 @@ svg.diagram { color: #eef2f4; }
 .diagram .stopped { opacity: 0.4; transition: opacity 0.4s; }
 
 .diagram .edge { fill: none; stroke: #eef2f4; stroke-width: 1.6; transition: stroke-width 0.3s, opacity 0.3s; }
+.diagram .arrow.thick .edge { stroke-width: 3; }
 .diagram .edge.dashed { stroke-dasharray: 5 4; }
 .diagram .arrow:not(.active) .edge { opacity: 0.45; }
 .diagram .arrow.active .edge { stroke-width: 2.4; }
+.diagram .arrow.thick.active .edge { stroke-width: 3.8; }
 .diagram .arrow text { fill: #9aa8b0; font-size: 11px; }
 .diagram .arrow.active text { fill: #eef2f4; font-weight: 600; }
 .diagram .head { fill: #eef2f4; }
@@ -70,6 +72,13 @@ svg.diagram { color: #eef2f4; }
 .diagram .badge.lost path { stroke: #ff5a4f; stroke-width: 2; stroke-linecap: round; }
 .diagram .arrow .message rect { fill: #6fb3d4; }
 .diagram .arrow .message text, .diagram .arrow.active .message text { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10px; font-weight: 600; fill: #0b1418; }
+.diagram .arrow .number circle { fill: #eef2f4; stroke: #10191e; stroke-width: 2; }
+.diagram .arrow .number text, .diagram .arrow.active .number text { font-size: 11.5px; font-weight: 700; fill: #10191e; }
+
+.diagram .bracket path { fill: none; stroke: #eef2f4; stroke-width: 1.4; }
+.diagram .bracket .bracket-label { font-size: 12px; font-weight: 700; }
+.diagram .bracket .bracket-sub { font-size: 11px; fill: #9aa8b0; }
+.diagram .bracket.active path { stroke-width: 2.4; }
 
 .diagram .changed { animation: fade-in 0.7s ease-out; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -79,6 +88,67 @@ svg.diagram { color: #eef2f4; }
   .diagram .changed { animation: none; }
   .diagram .box .shape, .diagram .edge, .diagram .stopped { transition: none; }
 }
+
+.diagram .arrow.c-slate .edge { stroke: #6fb3d4; }
+.diagram .m-slate { fill: #6fb3d4; }
+.diagram .arrow.c-slate .dot, .diagram .arrow.c-slate .message rect, .diagram .arrow.c-slate .number circle { fill: #6fb3d4; }
+.diagram .box.tone-slate .shape { fill: #18303d; stroke: #6fb3d4; }
+.diagram .box.tone-slate .icon { fill: #6fb3d4; }
+.diagram .box.tone-slate.active .shape, .diagram .box.tone-slate.filled .shape, .diagram .box.tone-slate.solid .shape { fill: #6fb3d4; stroke: #6fb3d4; }
+.diagram .box.tone-slate.active .icon, .diagram .box.tone-slate.filled .icon, .diagram .box.tone-slate.solid .icon { fill: #0b1418; }
+.diagram .box.tone-slate.failed .shape { fill: #ff5a4f; stroke: #ff5a4f; }
+.diagram .bracket.c-slate path { stroke: #6fb3d4; }
+.diagram .bracket.c-slate .bracket-label { fill: #6fb3d4; }
+.diagram .arrow.c-red .edge { stroke: #ff5a4f; }
+.diagram .m-red { fill: #ff5a4f; }
+.diagram .arrow.c-red .dot, .diagram .arrow.c-red .message rect, .diagram .arrow.c-red .number circle { fill: #ff5a4f; }
+.diagram .box.tone-red .shape { fill: #3a1d1d; stroke: #ff5a4f; }
+.diagram .box.tone-red .icon { fill: #ff5a4f; }
+.diagram .box.tone-red.active .shape, .diagram .box.tone-red.filled .shape, .diagram .box.tone-red.solid .shape { fill: #ff5a4f; stroke: #ff5a4f; }
+.diagram .box.tone-red.active .icon, .diagram .box.tone-red.filled .icon, .diagram .box.tone-red.solid .icon { fill: #0b1418; }
+.diagram .box.tone-red.failed .shape { fill: #ff5a4f; stroke: #ff5a4f; }
+.diagram .bracket.c-red path { stroke: #ff5a4f; }
+.diagram .bracket.c-red .bracket-label { fill: #ff5a4f; }
+.diagram .arrow.c-green .edge { stroke: #5cc48e; }
+.diagram .m-green { fill: #5cc48e; }
+.diagram .arrow.c-green .dot, .diagram .arrow.c-green .message rect, .diagram .arrow.c-green .number circle { fill: #5cc48e; }
+.diagram .box.tone-green .shape { fill: #15301f; stroke: #5cc48e; }
+.diagram .box.tone-green .icon { fill: #5cc48e; }
+.diagram .box.tone-green.active .shape, .diagram .box.tone-green.filled .shape, .diagram .box.tone-green.solid .shape { fill: #5cc48e; stroke: #5cc48e; }
+.diagram .box.tone-green.active .icon, .diagram .box.tone-green.filled .icon, .diagram .box.tone-green.solid .icon { fill: #0b1418; }
+.diagram .box.tone-green.failed .shape { fill: #ff5a4f; stroke: #ff5a4f; }
+.diagram .bracket.c-green path { stroke: #5cc48e; }
+.diagram .bracket.c-green .bracket-label { fill: #5cc48e; }
+.diagram .arrow.c-amber .edge { stroke: #f0b062; }
+.diagram .m-amber { fill: #f0b062; }
+.diagram .arrow.c-amber .dot, .diagram .arrow.c-amber .message rect, .diagram .arrow.c-amber .number circle { fill: #f0b062; }
+.diagram .box.tone-amber .shape { fill: #35290f; stroke: #f0b062; }
+.diagram .box.tone-amber .icon { fill: #f0b062; }
+.diagram .box.tone-amber.active .shape, .diagram .box.tone-amber.filled .shape, .diagram .box.tone-amber.solid .shape { fill: #f0b062; stroke: #f0b062; }
+.diagram .box.tone-amber.active .icon, .diagram .box.tone-amber.filled .icon, .diagram .box.tone-amber.solid .icon { fill: #0b1418; }
+.diagram .box.tone-amber.failed .shape { fill: #ff5a4f; stroke: #ff5a4f; }
+.diagram .bracket.c-amber path { stroke: #f0b062; }
+.diagram .bracket.c-amber .bracket-label { fill: #f0b062; }
+.diagram .arrow.c-violet .edge { stroke: #b6a1f0; }
+.diagram .m-violet { fill: #b6a1f0; }
+.diagram .arrow.c-violet .dot, .diagram .arrow.c-violet .message rect, .diagram .arrow.c-violet .number circle { fill: #b6a1f0; }
+.diagram .box.tone-violet .shape { fill: #2a2342; stroke: #b6a1f0; }
+.diagram .box.tone-violet .icon { fill: #b6a1f0; }
+.diagram .box.tone-violet.active .shape, .diagram .box.tone-violet.filled .shape, .diagram .box.tone-violet.solid .shape { fill: #b6a1f0; stroke: #b6a1f0; }
+.diagram .box.tone-violet.active .icon, .diagram .box.tone-violet.filled .icon, .diagram .box.tone-violet.solid .icon { fill: #0b1418; }
+.diagram .box.tone-violet.failed .shape { fill: #ff5a4f; stroke: #ff5a4f; }
+.diagram .bracket.c-violet path { stroke: #b6a1f0; }
+.diagram .bracket.c-violet .bracket-label { fill: #b6a1f0; }
+.diagram .arrow.c-grey .edge { stroke: #9aa8b0; }
+.diagram .m-grey { fill: #9aa8b0; }
+.diagram .arrow.c-grey .dot, .diagram .arrow.c-grey .message rect, .diagram .arrow.c-grey .number circle { fill: #9aa8b0; }
+.diagram .box.tone-grey .shape { fill: #1f2c33; stroke: #9aa8b0; }
+.diagram .box.tone-grey .icon { fill: #9aa8b0; }
+.diagram .box.tone-grey.active .shape, .diagram .box.tone-grey.filled .shape, .diagram .box.tone-grey.solid .shape { fill: #9aa8b0; stroke: #9aa8b0; }
+.diagram .box.tone-grey.active .icon, .diagram .box.tone-grey.filled .icon, .diagram .box.tone-grey.solid .icon { fill: #0b1418; }
+.diagram .box.tone-grey.failed .shape { fill: #ff5a4f; stroke: #ff5a4f; }
+.diagram .bracket.c-grey path { stroke: #9aa8b0; }
+.diagram .bracket.c-grey .bracket-label { fill: #9aa8b0; }
 .diagram .caption-step { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; fill: #9aa8b0; }
 .diagram .caption-phase { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; fill: #6fb3d4; }
 .diagram .caption-phase.warning { fill: #ff5a4f; }
@@ -90,7 +160,7 @@ svg.diagram { color: #eef2f4; }
 
 ]]></style>
 <rect width="100%" height="100%" fill="#10191e"/>
-<defs><marker id="d-hello-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker></defs><g class="step first" style="animation-delay: 0s">
+<defs><marker id="d-hello-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="d-hello-head-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-slate"/></marker><marker id="d-hello-head-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-red"/></marker><marker id="d-hello-head-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-green"/></marker><marker id="d-hello-head-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-amber"/></marker><marker id="d-hello-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-violet"/></marker><marker id="d-hello-head-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-grey"/></marker></defs><g class="step first" style="animation-delay: 0s">
       <rect x="10" y="10" width="740" height="210" rx="10" class="group"/>
       <text x="24" y="30" class="t-label" style="font-size:12px">One request</text>
       <path d="M560 70 A85 10 0 0 1 730 70 V170 A85 10 0 0 1 560 170 Z" class="panel"/><path d="M560 70 A85 10 0 0 0 730 70" class="rim"/>

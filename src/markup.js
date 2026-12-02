@@ -3,10 +3,10 @@ const path = require("path");
 
 const { esc, stepStates, partState, listItemsSvg, tableRowsSvg, badgeSvg, messageSvg, dotSvg } = require("./steps");
 const { pathMiddle, pathNearEnd } = require("./geometry");
-const { tokensCss } = require("./theme");
+const { tokensCss, namedCss, COLOR_NAMES } = require("./theme");
 
 const readSource = name => fs.readFileSync(path.join(__dirname, name), "utf8");
-const diagramCss = readSource("diagram.css");
+const diagramCss = readSource("diagram.css") + namedCss;
 const css = tokensCss + readSource("page.css") + diagramCss;
 const runtime = [esc, stepStates, partState, listItemsSvg, tableRowsSvg, badgeSvg, messageSvg, dotSvg].map(f => f.toString()).join("\n\n") + "\n\n" + readSource("runtime.js");
 
@@ -106,7 +106,7 @@ function boxSvg(b, view) {
   if (!part) return "";
   const h = b.h || 48, hasSub = b.sub !== undefined || b.subId;
   const opens = opener(b, view);
-  const classes = ["box", b.style].filter(Boolean).join(" ") + part.classes + opens.classes;
+  const classes = ["box", b.style, b.tone && `tone-${b.tone}`].filter(Boolean).join(" ") + part.classes + opens.classes;
   const outline = boxOutline(b, h);
   const x = b.x + outline.left, w = b.w - outline.left, y = b.y + outline.top, inner = h - outline.top - (outline.bottom || 0);
   const tx = outline.center ? x + w / 2 : x + 10;
@@ -176,20 +176,59 @@ function arrowSvg(a, view) {
     return `<text x="${l.x}" y="${l.y}"${classes}${anchor}${labelPart.data}${slot.data}>${esc(slot.value)}</text>`;
   }).join("");
   const edgeClass = "edge" + (a.dashed ? " dashed" : "");
-  const head = name => `url(#${view.prefix}-${name})`;
+  const arrowClass = "arrow" + (a.color ? ` c-${a.color}` : "") + (a.thick ? " thick" : "");
+  const head = `url(#${view.prefix}-${headName(a.color)})`;
   const middle = pathMiddle(a.path);
+  const number = a.number === undefined ? "" : numberSvg(a.number, ...(a.numberAt || middle));
   if (!view.state) {
     const optional = a.optional ? ' data-optional="true" hidden' : "";
-    return `\n      <g class="arrow" data-id="${esc(a.id)}" data-arrow data-middle="${middle.join(" ")}"${optional}><path d="${a.path}" class="${edgeClass}" marker-end="${head("head")}"${a.both ? ` marker-start="${head("head")}"` : ""}/>${labels}<g class="dots"></g></g>`;
+    return `\n      <g class="${arrowClass}" data-id="${esc(a.id)}" data-arrow data-middle="${middle.join(" ")}"${optional}><path d="${a.path}" class="${edgeClass}" marker-end="${head}"${a.both ? ` marker-start="${head}"` : ""}/>${labels}${number}<g class="dots"></g></g>`;
   }
   const entry = view.state.active.find(e => e.id === a.id);
   const ends = a.both ? ["end", "start"] : [entry && entry.reverse ? "start" : "end"];
-  const markers = ends.map(end => ` marker-${end}="${head("head")}"`).join("");
+  const markers = ends.map(end => ` marker-${end}="${head}"`).join("");
   const message = entry && (view.state.messages || {})[a.id];
   const token = !entry ? "" : view.dots ? dotSvg(a.path, entry.reverse, message) : message ? messageSvg(message, ...middle) : "";
   const dots = token ? `<g class="dots">${token}</g>` : "";
-  return `\n      <g class="arrow${part.classes}"><path d="${a.path}" class="${edgeClass}"${markers}/>${labels}${dots}</g>`;
+  return `\n      <g class="${arrowClass}${part.classes}"><path d="${a.path}" class="${edgeClass}"${markers}/>${labels}${number}${dots}</g>`;
 }
+
+const NUMBER_RADIUS = 10;
+
+function numberSvg(text, x, y) {
+  return `<g class="number"><circle cx="${x}" cy="${y}" r="${NUMBER_RADIUS}"/><text x="${x}" y="${y + 4}" text-anchor="middle">${esc(text)}</text></g>`;
+}
+
+const BRACKET = { tick: 8, gap: 6, line: 15 };
+
+function bracketLayout(br) {
+  const across = br.w !== undefined;
+  const sign = br.side === "up" || br.side === "left" ? -1 : 1;
+  const lines = [{ text: br.label, cls: "bracket-label" }, ...(br.sub !== undefined ? [{ text: br.sub, cls: "bracket-sub" }] : [])];
+  if (across) {
+    const tick = br.y - sign * BRACKET.tick;
+    const path = `M${br.x} ${tick} V${br.y} H${br.x + br.w} V${tick}`;
+    const x = br.x + br.w / 2;
+    const firstY = sign < 0 ? br.y - BRACKET.gap - (lines.length - 1) * BRACKET.line : br.y + BRACKET.gap + 10;
+    return { path, anchor: "middle", lines: lines.map((l, i) => ({ ...l, x, y: firstY + i * BRACKET.line })) };
+  }
+  const tick = br.x - sign * BRACKET.tick;
+  const path = `M${tick} ${br.y} H${br.x} V${br.y + br.h} H${tick}`;
+  const x = br.x + sign * BRACKET.gap;
+  const firstY = br.y + br.h / 2 + 4 - ((lines.length - 1) * BRACKET.line) / 2;
+  return { path, anchor: sign < 0 ? "end" : "start", lines: lines.map((l, i) => ({ ...l, x, y: firstY + i * BRACKET.line })) };
+}
+
+function bracketSvg(br, view) {
+  const part = partAttributes(view, br.id);
+  if (!part) return "";
+  const layout = bracketLayout(br);
+  const classes = "bracket" + (br.color ? ` c-${br.color}` : "") + part.classes;
+  const texts = layout.lines.map(l => `<text x="${l.x}" y="${l.y}" class="${l.cls}" text-anchor="${layout.anchor}">${esc(l.text)}</text>`).join("");
+  return `\n      <g class="${classes}"${part.data}><path d="${layout.path}"/>${texts}</g>`;
+}
+
+const headName = color => (color ? `head-${color}` : "head");
 
 const BADGE_FROM_END = 16;
 
@@ -231,13 +270,15 @@ function calloutSvg(c, view) {
 }
 
 function markersSvg(prefix) {
-  return `<defs><marker id="${prefix}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker></defs>`;
+  const marker = color => `<marker id="${prefix}-${headName(color)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="${color ? `m-${color}` : "head"}"/></marker>`;
+  return `<defs>${[null, ...COLOR_NAMES].map(marker).join("")}</defs>`;
 }
 
 function drawingSvg(d, view) {
   return [
     ...(d.frames || []).map(f => frameSvg(f, view)),
     ...(d.boxes || []).map(b => boxSvg(b, view)),
+    ...(d.brackets || []).map(br => bracketSvg(br, view)),
     ...(d.texts || []).map(t => textSvg(t, view)),
     ...(d.lists || []).map(l => listSvg(l, view)),
     ...(d.tables || []).map(t => tableSvg(t, view)),
@@ -290,4 +331,4 @@ function diagramHtml(d, { hidden = false } = {}) {
 </div>`;
 }
 
-module.exports = { diagramHtml, figureHtml, levelsOf, drawingSvg, markersSvg, calloutLayout, wrap, PERSON_WIDTH, css, diagramCss, runtime, esc };
+module.exports = { diagramHtml, figureHtml, levelsOf, drawingSvg, markersSvg, calloutLayout, bracketLayout, wrap, PERSON_WIDTH, NUMBER_RADIUS, css, diagramCss, runtime, esc };

@@ -42,9 +42,11 @@ svg.diagram { color: var(--fg); }
 .diagram .stopped { opacity: 0.4; transition: opacity 0.4s; }
 
 .diagram .edge { fill: none; stroke: var(--fg); stroke-width: 1.6; transition: stroke-width 0.3s, opacity 0.3s; }
+.diagram .arrow.thick .edge { stroke-width: 3; }
 .diagram .edge.dashed { stroke-dasharray: 5 4; }
 .diagram .arrow:not(.active) .edge { opacity: 0.45; }
 .diagram .arrow.active .edge { stroke-width: 2.4; }
+.diagram .arrow.thick.active .edge { stroke-width: 3.8; }
 .diagram .arrow text { fill: var(--muted); font-size: 11px; }
 .diagram .arrow.active text { fill: var(--fg); font-weight: 600; }
 .diagram .head { fill: var(--fg); }
@@ -67,6 +69,13 @@ svg.diagram { color: var(--fg); }
 .diagram .badge.lost path { stroke: var(--warn); stroke-width: 2; stroke-linecap: round; }
 .diagram .arrow .message rect { fill: var(--accent); }
 .diagram .arrow .message text, .diagram .arrow.active .message text { font-family: var(--mono); font-size: 10px; font-weight: 600; fill: var(--accent-ink); }
+.diagram .arrow .number circle { fill: var(--fg); stroke: var(--bg); stroke-width: 2; }
+.diagram .arrow .number text, .diagram .arrow.active .number text { font-size: 11.5px; font-weight: 700; fill: var(--bg); }
+
+.diagram .bracket path { fill: none; stroke: var(--fg); stroke-width: 1.4; }
+.diagram .bracket .bracket-label { font-size: 12px; font-weight: 700; }
+.diagram .bracket .bracket-sub { font-size: 11px; fill: var(--muted); }
+.diagram .bracket.active path { stroke-width: 2.4; }
 
 .diagram .changed { animation: fade-in 0.7s ease-out; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

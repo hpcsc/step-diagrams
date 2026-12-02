@@ -45,9 +45,11 @@ svg.diagram { color: #121212; }
 .diagram .stopped { opacity: 0.4; transition: opacity 0.4s; }
 
 .diagram .edge { fill: none; stroke: #121212; stroke-width: 1.6; transition: stroke-width 0.3s, opacity 0.3s; }
+.diagram .arrow.thick .edge { stroke-width: 3; }
 .diagram .edge.dashed { stroke-dasharray: 5 4; }
 .diagram .arrow:not(.active) .edge { opacity: 0.45; }
 .diagram .arrow.active .edge { stroke-width: 2.4; }
+.diagram .arrow.thick.active .edge { stroke-width: 3.8; }
 .diagram .arrow text { fill: #5b646a; font-size: 11px; }
 .diagram .arrow.active text { fill: #121212; font-weight: 600; }
 .diagram .head { fill: #121212; }
@@ -70,6 +72,13 @@ svg.diagram { color: #121212; }
 .diagram .badge.lost path { stroke: #d3140c; stroke-width: 2; stroke-linecap: round; }
 .diagram .arrow .message rect { fill: #2e6f8e; }
 .diagram .arrow .message text, .diagram .arrow.active .message text { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10px; font-weight: 600; fill: #ffffff; }
+.diagram .arrow .number circle { fill: #121212; stroke: #ffffff; stroke-width: 2; }
+.diagram .arrow .number text, .diagram .arrow.active .number text { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+
+.diagram .bracket path { fill: none; stroke: #121212; stroke-width: 1.4; }
+.diagram .bracket .bracket-label { font-size: 12px; font-weight: 700; }
+.diagram .bracket .bracket-sub { font-size: 11px; fill: #5b646a; }
+.diagram .bracket.active path { stroke-width: 2.4; }
 
 .diagram .changed { animation: fade-in 0.7s ease-out; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -79,6 +88,67 @@ svg.diagram { color: #121212; }
   .diagram .changed { animation: none; }
   .diagram .box .shape, .diagram .edge, .diagram .stopped { transition: none; }
 }
+
+.diagram .arrow.c-slate .edge { stroke: #2e6f8e; }
+.diagram .m-slate { fill: #2e6f8e; }
+.diagram .arrow.c-slate .dot, .diagram .arrow.c-slate .message rect, .diagram .arrow.c-slate .number circle { fill: #2e6f8e; }
+.diagram .box.tone-slate .shape { fill: #e3ecf0; stroke: #2e6f8e; }
+.diagram .box.tone-slate .icon { fill: #2e6f8e; }
+.diagram .box.tone-slate.active .shape, .diagram .box.tone-slate.filled .shape, .diagram .box.tone-slate.solid .shape { fill: #2e6f8e; stroke: #2e6f8e; }
+.diagram .box.tone-slate.active .icon, .diagram .box.tone-slate.filled .icon, .diagram .box.tone-slate.solid .icon { fill: #ffffff; }
+.diagram .box.tone-slate.failed .shape { fill: #d3140c; stroke: #d3140c; }
+.diagram .bracket.c-slate path { stroke: #2e6f8e; }
+.diagram .bracket.c-slate .bracket-label { fill: #2e6f8e; }
+.diagram .arrow.c-red .edge { stroke: #d3140c; }
+.diagram .m-red { fill: #d3140c; }
+.diagram .arrow.c-red .dot, .diagram .arrow.c-red .message rect, .diagram .arrow.c-red .number circle { fill: #d3140c; }
+.diagram .box.tone-red .shape { fill: #fdeceb; stroke: #d3140c; }
+.diagram .box.tone-red .icon { fill: #d3140c; }
+.diagram .box.tone-red.active .shape, .diagram .box.tone-red.filled .shape, .diagram .box.tone-red.solid .shape { fill: #d3140c; stroke: #d3140c; }
+.diagram .box.tone-red.active .icon, .diagram .box.tone-red.filled .icon, .diagram .box.tone-red.solid .icon { fill: #ffffff; }
+.diagram .box.tone-red.failed .shape { fill: #d3140c; stroke: #d3140c; }
+.diagram .bracket.c-red path { stroke: #d3140c; }
+.diagram .bracket.c-red .bracket-label { fill: #d3140c; }
+.diagram .arrow.c-green .edge { stroke: #1c7a4b; }
+.diagram .m-green { fill: #1c7a4b; }
+.diagram .arrow.c-green .dot, .diagram .arrow.c-green .message rect, .diagram .arrow.c-green .number circle { fill: #1c7a4b; }
+.diagram .box.tone-green .shape { fill: #e2f1e8; stroke: #1c7a4b; }
+.diagram .box.tone-green .icon { fill: #1c7a4b; }
+.diagram .box.tone-green.active .shape, .diagram .box.tone-green.filled .shape, .diagram .box.tone-green.solid .shape { fill: #1c7a4b; stroke: #1c7a4b; }
+.diagram .box.tone-green.active .icon, .diagram .box.tone-green.filled .icon, .diagram .box.tone-green.solid .icon { fill: #ffffff; }
+.diagram .box.tone-green.failed .shape { fill: #d3140c; stroke: #d3140c; }
+.diagram .bracket.c-green path { stroke: #1c7a4b; }
+.diagram .bracket.c-green .bracket-label { fill: #1c7a4b; }
+.diagram .arrow.c-amber .edge { stroke: #a8620a; }
+.diagram .m-amber { fill: #a8620a; }
+.diagram .arrow.c-amber .dot, .diagram .arrow.c-amber .message rect, .diagram .arrow.c-amber .number circle { fill: #a8620a; }
+.diagram .box.tone-amber .shape { fill: #fbefdb; stroke: #a8620a; }
+.diagram .box.tone-amber .icon { fill: #a8620a; }
+.diagram .box.tone-amber.active .shape, .diagram .box.tone-amber.filled .shape, .diagram .box.tone-amber.solid .shape { fill: #a8620a; stroke: #a8620a; }
+.diagram .box.tone-amber.active .icon, .diagram .box.tone-amber.filled .icon, .diagram .box.tone-amber.solid .icon { fill: #ffffff; }
+.diagram .box.tone-amber.failed .shape { fill: #d3140c; stroke: #d3140c; }
+.diagram .bracket.c-amber path { stroke: #a8620a; }
+.diagram .bracket.c-amber .bracket-label { fill: #a8620a; }
+.diagram .arrow.c-violet .edge { stroke: #6a4fb3; }
+.diagram .m-violet { fill: #6a4fb3; }
+.diagram .arrow.c-violet .dot, .diagram .arrow.c-violet .message rect, .diagram .arrow.c-violet .number circle { fill: #6a4fb3; }
+.diagram .box.tone-violet .shape { fill: #eeeaf8; stroke: #6a4fb3; }
+.diagram .box.tone-violet .icon { fill: #6a4fb3; }
+.diagram .box.tone-violet.active .shape, .diagram .box.tone-violet.filled .shape, .diagram .box.tone-violet.solid .shape { fill: #6a4fb3; stroke: #6a4fb3; }
+.diagram .box.tone-violet.active .icon, .diagram .box.tone-violet.filled .icon, .diagram .box.tone-violet.solid .icon { fill: #ffffff; }
+.diagram .box.tone-violet.failed .shape { fill: #d3140c; stroke: #d3140c; }
+.diagram .bracket.c-violet path { stroke: #6a4fb3; }
+.diagram .bracket.c-violet .bracket-label { fill: #6a4fb3; }
+.diagram .arrow.c-grey .edge { stroke: #5b646a; }
+.diagram .m-grey { fill: #5b646a; }
+.diagram .arrow.c-grey .dot, .diagram .arrow.c-grey .message rect, .diagram .arrow.c-grey .number circle { fill: #5b646a; }
+.diagram .box.tone-grey .shape { fill: #eef1f3; stroke: #5b646a; }
+.diagram .box.tone-grey .icon { fill: #5b646a; }
+.diagram .box.tone-grey.active .shape, .diagram .box.tone-grey.filled .shape, .diagram .box.tone-grey.solid .shape { fill: #5b646a; stroke: #5b646a; }
+.diagram .box.tone-grey.active .icon, .diagram .box.tone-grey.filled .icon, .diagram .box.tone-grey.solid .icon { fill: #ffffff; }
+.diagram .box.tone-grey.failed .shape { fill: #d3140c; stroke: #d3140c; }
+.diagram .bracket.c-grey path { stroke: #5b646a; }
+.diagram .bracket.c-grey .bracket-label { fill: #5b646a; }
 .diagram .caption-step { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; fill: #5b646a; }
 .diagram .caption-phase { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; fill: #2e6f8e; }
 .diagram .caption-phase.warning { fill: #d3140c; }
@@ -90,7 +160,7 @@ svg.diagram { color: #121212; }
 
 ]]></style>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<defs><marker id="d-job-lifecycle-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker></defs><g class="step first" style="animation-delay: 0s">
+<defs><marker id="d-job-lifecycle-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="d-job-lifecycle-head-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-slate"/></marker><marker id="d-job-lifecycle-head-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-red"/></marker><marker id="d-job-lifecycle-head-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-green"/></marker><marker id="d-job-lifecycle-head-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-amber"/></marker><marker id="d-job-lifecycle-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-violet"/></marker><marker id="d-job-lifecycle-head-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="m-grey"/></marker></defs><g class="step first" style="animation-delay: 0s">
       <g class="box active"><rect x="30" y="80" width="170" height="48" rx="7" class="shape"/><text x="40" y="100" class="box-title">App code</text><text x="40" y="117" class="box-sub">Oban.insert/1</text></g>
       <g class="box active filled"><ellipse cx="320" cy="112" rx="60" ry="32" class="shape"/><text x="320" y="116" class="box-title" text-anchor="middle">available</text></g>
       <g class="box"><ellipse cx="520" cy="112" rx="60" ry="32" class="shape"/><text x="520" y="116" class="box-title" text-anchor="middle">executing</text></g>
@@ -100,14 +170,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 0 of 3</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow active"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M200 104 H262"/></g></g></g>
-      <g class="arrow"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick active"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M200 104 H262"/></g></g></g>
+      <g class="arrow c-slate thick"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 1 of 12<tspan dx="14" class="caption-phase">INSERT</tspan></text>
 <text x="24" y="520" class="caption-text">Code calls Oban.insert/1 for a SendEmail job. Its row starts as available, with attempt 0 of 3.</text>
@@ -122,14 +192,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 1 of 3</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow active"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M380 112 H460"/></g></g></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick active"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M380 112 H460"/></g></g></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 2 of 12<tspan dx="14" class="caption-phase">FIRST ATTEMPT</tspan></text>
 <text x="24" y="520" class="caption-text">A producer with a free slot fetches the row. The row becomes executing, and its attempt goes up to 1 before perform/1 runs.</text>
@@ -144,14 +214,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 1 of 3, 1 error</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow active"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M490 140 V262 H380"/></g></g></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red active"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M490 140 V262 H380"/></g></g></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
       <g class="badge crash"><circle cx="562.4264068711929" cy="89.37258300203048" r="10"/><path d="M563.9264068711929 82.87258300203048 L558.4264068711929 90.37258300203048 H562.4264068711929 L560.9264068711929 95.87258300203048 L566.4264068711929 88.37258300203048 H562.4264068711929 Z"/></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 3 of 12<tspan dx="14" class="caption-phase warning">FIRST ATTEMPT</tspan></text>
@@ -168,14 +238,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 1 of 3, 1 error</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow active"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M320 230 V144"/></g></g></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber active"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M320 230 V144"/></g></g></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 4 of 12<tspan dx="14" class="caption-phase">SECOND ATTEMPT</tspan></text>
 <text x="24" y="520" class="caption-text">When scheduled_at passes, the stager makes the row available again.</text>
@@ -190,14 +260,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 2 of 3, 1 error</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow active"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M380 112 H460"/></g></g></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick active"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M380 112 H460"/></g></g></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 5 of 12<tspan dx="14" class="caption-phase">SECOND ATTEMPT</tspan></text>
 <text x="24" y="520" class="caption-text">A producer fetches the row again, on any node. This is attempt 2 of 3.</text>
@@ -212,14 +282,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 2 of 3, 2 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow active"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M490 140 V262 H380"/></g></g></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red active"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M490 140 V262 H380"/></g></g></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
       <g class="badge crash"><circle cx="562.4264068711929" cy="89.37258300203048" r="10"/><path d="M563.9264068711929 82.87258300203048 L558.4264068711929 90.37258300203048 H562.4264068711929 L560.9264068711929 95.87258300203048 L566.4264068711929 88.37258300203048 H562.4264068711929 Z"/></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 6 of 12<tspan dx="14" class="caption-phase warning">SECOND ATTEMPT</tspan></text>
@@ -235,14 +305,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 3 of 3, 2 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow active"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M380 112 H460"/></g></g></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow active"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M320 230 V144"/></g></g></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick active"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M380 112 H460"/></g></g></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber active"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M320 230 V144"/></g></g></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 7 of 12<tspan dx="14" class="caption-phase">LAST ATTEMPT</tspan></text>
 <text x="24" y="520" class="caption-text">After the backoff, the stager makes the row available, and a producer fetches it for attempt 3 of 3.</text>
@@ -257,14 +327,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 3 of 3, 3 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow active"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M550 140 V372"/></g></g></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red active"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M550 140 V372"/></g></g></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
       <g class="badge crash"><circle cx="562.4264068711929" cy="89.37258300203048" r="10"/><path d="M563.9264068711929 82.87258300203048 L558.4264068711929 90.37258300203048 H562.4264068711929 L560.9264068711929 95.87258300203048 L566.4264068711929 88.37258300203048 H562.4264068711929 Z"/></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 8 of 12<tspan dx="14" class="caption-phase warning">LAST ATTEMPT</tspan></text>
@@ -280,14 +350,14 @@ svg.diagram { color: #121212; }
       <g class="box"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 3 of 3, 3 errors</text></g>
       <g class="box active"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow active"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M780 400 H580"/></g></g></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber active"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M780 400 H580"/></g></g></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 9 of 12<tspan dx="14" class="caption-phase">MANUAL RETRY</tspan></text>
 <text x="24" y="520" class="caption-text">An operator clicks Retry in Oban Web, which calls Oban.retry_job/2 for the row.</text>
@@ -302,14 +372,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 3 of 4, 3 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow active"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M460 400 H230 V128 H268"/></g></g></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber active"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M460 400 H230 V128 H268"/></g></g></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 10 of 12<tspan dx="14" class="caption-phase">MANUAL RETRY</tspan></text>
 <text x="24" y="520" class="caption-text">retry_job/2 makes the row available. No attempt was left, so it also raises max_attempts to 4: one more than the attempts so</text>
@@ -325,14 +395,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 4 of 4, 3 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow active"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M380 112 H460"/></g></g></g>
-      <g class="arrow"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick active"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text><g class="dots"><g class="moving"><g class="message"><rect x="-24" y="-8" width="48" height="16" rx="8"/><text x="0" y="3.5" text-anchor="middle">job 42</text></g><animateMotion dur="1.3s" repeatCount="indefinite" path="M380 112 H460"/></g></g></g>
+      <g class="arrow c-slate thick"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 11 of 12<tspan dx="14" class="caption-phase">SUCCESS</tspan></text>
 <text x="24" y="520" class="caption-text">A producer fetches the row for attempt 4 of 4.</text>
@@ -347,14 +417,14 @@ svg.diagram { color: #121212; }
       <g class="box active"><path d="M650 220 A85 10 0 0 1 820 220 V292 A85 10 0 0 1 650 292 Z" class="shape"/><path d="M650 220 A85 10 0 0 0 820 220" class="rim"/><text x="660" y="258" class="box-title">oban_jobs · row 42</text><text x="660" y="274" class="box-sub">attempt 4 of 4, 3 errors</text></g>
       <g class="box"><rect x="780" y="376" width="170" height="48" rx="7" class="shape"/><g class="icon"><circle cx="796" cy="394" r="5"/><path d="M787 411 C787 401 805 401 805 411 Z"/></g><text x="816" y="396" class="box-title">Operator</text><text x="816" y="413" class="box-sub">Oban Web, Retry</text></g>
       <text x="30" y="40" class="t-muted">MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3</text>
-      <g class="arrow"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head)"/></g>
-      <g class="arrow"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
-      <g class="arrow active"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="620" y="100" text-anchor="middle">:ok</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M580 112 H660"/></g></g></g>
-      <g class="arrow"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="435" y="254" text-anchor="middle">error</text></g>
-      <g class="arrow"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="330" y="190">stager, when due</text></g>
-      <g class="arrow"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="560" y="330">error, no attempts left</text></g>
-      <g class="arrow"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
-      <g class="arrow"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
+      <g class="arrow c-slate thick"><path d="M200 104 H262" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/></g>
+      <g class="arrow c-slate thick"><path d="M380 112 H460" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="420" y="100" text-anchor="middle">fetch</text></g>
+      <g class="arrow c-slate thick active"><path d="M580 112 H660" class="edge" marker-end="url(#d-job-lifecycle-head-slate)"/><text x="620" y="100" text-anchor="middle">:ok</text><g class="dots"><g class="moving"><circle class="dot" r="4.5"/><animateMotion dur="1.3s" repeatCount="indefinite" path="M580 112 H660"/></g></g></g>
+      <g class="arrow c-red"><path d="M490 140 V262 H380" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="435" y="254" text-anchor="middle">error</text></g>
+      <g class="arrow c-amber"><path d="M320 230 V144" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="330" y="190">stager, when due</text></g>
+      <g class="arrow c-red"><path d="M550 140 V372" class="edge" marker-end="url(#d-job-lifecycle-head-red)"/><text x="560" y="330">error, no attempts left</text></g>
+      <g class="arrow c-amber"><path d="M460 400 H230 V128 H268" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="345" y="392" text-anchor="middle">retry</text></g>
+      <g class="arrow c-amber"><path d="M780 400 H580" class="edge" marker-end="url(#d-job-lifecycle-head-amber)"/><text x="680" y="390" text-anchor="middle">Oban.retry_job/2</text></g>
 <line x1="24" y1="468" x2="976" y2="468" class="rule"/>
 <text x="24" y="496" class="caption-step">Step 12 of 12<tspan dx="14" class="caption-phase">SUCCESS</tspan></text>
 <text x="24" y="520" class="caption-text">perform/1 returns :ok, and the row becomes completed. Its errors list still holds the 3 errors.</text>

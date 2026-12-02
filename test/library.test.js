@@ -110,6 +110,14 @@ const small = () => ({
   steps: [{ phase: "One", text: "A sends to B.", active: ["ab", "a"] }],
 });
 
+const withMeaning = () => {
+  const d = small();
+  d.boxes[1].tone = "red";
+  Object.assign(d.arrows[0], { color: "slate", thick: true, number: "1", numberAt: [200, 84] });
+  d.brackets = [{ x: 80, y: 30, w: 240, side: "up", label: "SIP trunk", sub: "SIP + RTP" }];
+  return d;
+};
+
 test("examples", async t => {
   for (const file of ["hello/diagram.json", "job-lifecycle/diagram.json", "levels/diagram.json", "elixir-phoenix-runtime/page.js"]) {
     await t.test(`${file} has no problems and builds`, () => {
@@ -149,6 +157,16 @@ test("build", async t => {
     const d = small();
     d.steps[0].text = "</script><b>x</b>";
     assert.doesNotMatch(build(d), /"<\/script>/);
+  });
+
+  await t.test("a legend draws a line, a tone and a bracket next to the swatches", () => {
+    const legend = [["active", "A part of a step"], { line: "slate", thick: true, text: "A call" }, { line: "ink", dashed: true, text: "A signal" }, { box: "red", text: "A partner" }, { bracket: true, text: "A trunk" }];
+    const html = build({ title: "Legend", blocks: [{ legend }] });
+    assert.match(html, /<span class="swatch active"><\/span>A part of a step/);
+    assert.match(html, /<g class="arrow c-slate thick"><path d="M2 9 H32" class="edge"\/><\/g><\/svg>A call/);
+    assert.match(html, /<g class="arrow"><path d="M2 9 H32" class="edge dashed"\/><\/g><\/svg>A signal/);
+    assert.match(html, /<g class="box tone-red"><rect x="1" y="2" width="32" height="14" rx="3" class="shape"\/><\/g><\/svg>A partner/);
+    assert.match(html, /<g class="bracket"><path d="M2 16 V5 H32 V16"\/><\/g><\/svg>A trunk/);
   });
 });
 
@@ -206,6 +224,21 @@ test("the JSON Schema", async t => {
     const d = small();
     d.arrows[0].path = "M140 64 C200 0 200 0 260 64";
     assert.ok(schemaErrors(d).some(e => e.startsWith("$.arrows[0].path does not match")));
+  });
+
+  await t.test("fits a diagram with a colour, a weight, a tone, a number and a bracket", () => {
+    assert.deepStrictEqual(schemaErrors(withMeaning()), []);
+  });
+
+  await t.test("refuses a colour that does not exist", () => {
+    const d = withMeaning();
+    d.arrows[0].color = "pink";
+    assert.ok(schemaErrors(d).some(e => e.startsWith('$.arrows[0].color is "pink", not one of')));
+  });
+
+  await t.test("fits a legend with swatches, lines, tones and brackets", () => {
+    const legend = [["active", "a"], { line: "slate", thick: true, dashed: true, text: "b" }, { box: "red", text: "c" }, { bracket: true, text: "d" }];
+    assert.deepStrictEqual(schemaErrors({ title: "Legend", blocks: [{ legend }] }), []);
   });
 });
 
@@ -348,6 +381,51 @@ test("check", async t => {
     d.boxes[1].x = 350;
     assert.ok(check(d).includes("small: box b is outside the drawing"));
   });
+
+  await t.test("a diagram with a colour, a tone, a number and a bracket has no problems", () => {
+    assert.deepStrictEqual(check(withMeaning()), []);
+  });
+
+  await t.test("a colour or a tone that does not exist is reported", () => {
+    const d = withMeaning();
+    d.arrows[0].color = "pink";
+    d.boxes[1].tone = "blue";
+    d.brackets[0].color = "gold";
+    const colors = "slate, red, green, amber, violet, grey";
+    assert.deepStrictEqual(check(d), [
+      `small: arrow ab: the color "pink" does not exist: use ${colors}`,
+      `small: box b: the tone "blue" does not exist: use ${colors}`,
+      `small: bracket SIP trunk: the color "gold" does not exist: use ${colors}`,
+    ]);
+  });
+
+  await t.test("a bracket with both w and h, or with a side that does not fit, is reported", () => {
+    const d = small();
+    d.brackets = [{ x: 80, y: 30, w: 240, h: 20, side: "up", label: "both" }, { id: "side", x: 150, y: 40, h: 48, side: "up", label: "wrong side" }];
+    assert.deepStrictEqual(check(d), [
+      "small: bracket both needs either w or h",
+      'small: bracket side has the side "up": a bracket with h takes left or right',
+    ]);
+  });
+
+  await t.test("a bracket outside the drawing is reported", () => {
+    const d = withMeaning();
+    d.brackets[0].w = 400;
+    assert.ok(check(d).includes("small: bracket SIP trunk is outside the drawing"));
+  });
+
+  await t.test("a message that covers the number of its own arrow is reported", () => {
+    const d = withMeaning();
+    delete d.arrows[0].numberAt;
+    d.steps[0].messages = { ab: "GET /" };
+    assert.deepStrictEqual(check(d), ['small: step 1: the message "GET /" on the arrow "ab" covers the number "1" of the arrow "ab" in a still image']);
+  });
+
+  await t.test("an arrow that crosses the label of a bracket is reported", () => {
+    const d = withMeaning();
+    d.arrows.push({ id: "up", path: "M200 88 V5 H10" });
+    assert.ok(check(d).includes('small: arrow up crosses the bracket label "SIP trunk"'));
+  });
 });
 
 test("pathMiddle", async t => {
@@ -420,6 +498,38 @@ test("stepSvg", async t => {
     const d = small();
     d.steps[0].active = ["ab<"];
     assert.match(stepSvg(d, 1), /<path d="M140 64 H260" class="edge" marker-start="url\(#d-small-head\)"\/>/);
+  });
+
+  await t.test("draws an arrow in its colour and weight, with a head of the same colour", () => {
+    const svg = stepSvg(withMeaning(), 1);
+    assert.match(svg, /<g class="arrow c-slate thick active"><path d="M140 64 H260" class="edge" marker-end="url\(#d-small-head-slate\)"\/>/);
+    assert.match(svg, /<marker id="d-small-head-slate"[^>]*><path d="M0 0 L10 5 L0 10 z" class="m-slate"\/><\/marker>/);
+    assert.match(svg, /\.diagram \.arrow\.c-slate \.edge \{ stroke: #2e6f8e; \}/);
+  });
+
+  await t.test("the dark theme draws a named colour in its dark value", () => {
+    assert.match(stepSvg(withMeaning(), 1, { theme: "dark" }), /\.diagram \.arrow\.c-slate \.edge \{ stroke: #6fb3d4; \}/);
+  });
+
+  await t.test("draws the number of an arrow at numberAt, or at the middle of the arrow", () => {
+    assert.match(stepSvg(withMeaning(), 1), /<g class="number"><circle cx="200" cy="84" r="10"\/><text x="200" y="88" text-anchor="middle">1<\/text><\/g>/);
+    const d = withMeaning();
+    delete d.arrows[0].numberAt;
+    assert.match(stepSvg(d, 1), /<g class="number"><circle cx="200" cy="64" r="10"\/>/);
+  });
+
+  await t.test("draws a box in its tone", () => {
+    assert.match(stepSvg(withMeaning(), 1), /<g class="box tone-red"><rect x="260"/);
+  });
+
+  await t.test("draws a bracket with its label and its second line above it", () => {
+    assert.match(stepSvg(withMeaning(), 1), /<g class="bracket"><path d="M80 38 V30 H320 V38"\/><text x="200" y="9" class="bracket-label" text-anchor="middle">SIP trunk<\/text><text x="200" y="24" class="bracket-sub" text-anchor="middle">SIP \+ RTP<\/text><\/g>/);
+  });
+
+  await t.test("draws a bracket at the side with its label next to its middle", () => {
+    const d = small();
+    d.brackets = [{ x: 150, y: 40, h: 48, side: "right", label: "link" }];
+    assert.match(stepSvg(d, 1), /<g class="bracket"><path d="M142 40 H150 V88 H142"\/><text x="156" y="68" class="bracket-label" text-anchor="start">link<\/text><\/g>/);
   });
 
   await t.test("draws the label of a message at the middle of its arrow", () => {

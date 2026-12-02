@@ -20,9 +20,14 @@ A diagram file holds one object. A page file holds one object that holds diagram
 | `tables` | list | Tables with column titles. Steps set their rows. |
 | `arrows` | list | Lines between parts. |
 | `callouts` | list | Notes with a line to one point, for the steps that make them active. |
+| `brackets` | list | Lines with a label that join the parts on one side of them, such as the two ends of a link. |
 | `steps` | list | The states that the player shows, in order. |
 
-All ids share one name space: a frame, a box, a text, a list and an arrow cannot have the same id.
+All ids share one name space: a frame, a box, a text, a list, an arrow and a bracket cannot have the same id.
+
+### Colours
+
+Arrows, boxes and brackets can carry a colour: `slate`, `red`, `green`, `amber`, `violet` or `grey`. Each colour has a light and a dark value, and the page uses the value of its theme. Give each colour one meaning in a diagram, for example `slate` for the audio of a call and `red` for a hand-over, and say what each one means in a legend. Without a colour, a part uses the ink colour.
 
 ### Frames
 
@@ -48,12 +53,13 @@ An active panel gets an outline in the accent colour.
 | `title` | The first line, in bold. |
 | `sub` | Optional. The second line, smaller. |
 | `titleId`, `subId` | Optional. Ids that let steps change the title or the second line, through `texts`. |
-| `style` | Optional. `logical`: a dashed outline. `solid`: always filled with the ink colour. |
+| `style` | Optional. `logical`: a dashed outline. `solid`: always filled, with the ink colour or the colour of the tone. |
+| `tone` | Optional. A [colour](#colours): a tinted fill and an outline in that colour. Use one tone for one kind of part, such as the parts of a partner system. |
 | `center` | Optional. `true` centres the texts. Use it for narrow boxes. |
 | `shape` | Optional. `cylinder` for a store, `circle` for a state or an event, `person` for a user. A circle always centres its texts. A person box has a person icon at the left, so its texts have 26 units less room. A shape keeps the rectangle of the box for the check and for the arrows. |
 | `opens` | Optional. A closer diagram. See [Levels](#levels). |
 
-A box can be `active` (accent fill), `failed` (warning fill), `filled` (accent fill that carries over), or `stopped` (faded and dashed).
+A box can be `active` (accent fill), `failed` (warning fill), `filled` (accent fill that carries over), or `stopped` (faded and dashed). A box with a tone fills with the colour of its tone when it is active or filled.
 
 ### Texts
 
@@ -100,7 +106,28 @@ A step sets the rows of a table to an array of rows. A row is an array of cells,
 | `labels` | Optional. `[{ x, y, text, anchor, id }]`. A label with an id is a text slot. |
 | `optional` | `true` shows the arrow only in the steps that make it active. Use it for a message that happens once. |
 | `dashed` | `true` draws a dashed line. |
+| `color` | Optional. A [colour](#colours) for the line, its head, its dot and its message. |
+| `thick` | `true` draws a thick line. Use it for the main path of the diagram. |
+| `number` | Optional. A short label in a circle on the arrow, at most 3 characters, for example the number of a step in the caption. |
+| `numberAt` | Optional. The point `[x, y]` of the number. The default is the middle of the arrow. A message stays at the middle in a still image, so move the number when the arrow carries a message. |
 | `crossingAllowed` | `true` stops the check from reporting this arrow when it crosses a part. |
+
+An arrow that is not active in a step is drawn faded. An active arrow is drawn at full strength and a little thicker, and its dot moves.
+
+### Brackets
+
+| Field | Meaning |
+|---|---|
+| `id` | Optional. Needed when a step makes the bracket `active`. |
+| `x`, `y` | The start of the line. |
+| `w` | The length of a bracket across. Give `w` or `h`, not both. |
+| `h` | The length of a bracket down. |
+| `side` | Where the label goes: `up` or `down` for a bracket across, `left` or `right` for a bracket down. The ticks at the ends point the other way, at the parts. |
+| `label` | The label, in bold. |
+| `sub` | Optional. A second line under the label, smaller. |
+| `color` | Optional. A [colour](#colours) for the line and the label. |
+
+A bracket shows that two parts belong together, for example the two ends of a SIP trunk. Put its ticks over the inner parts of the boxes, so that they do not meet the arrows.
 
 ### Callouts
 
@@ -167,8 +194,16 @@ A block is one of these:
 | `{ diagram, title, caption }` | A diagram in a section, with a heading and a caption. `diagram` is the path of a diagram file, relative to the page file, or the diagram object itself. The caption is HTML. |
 | `{ html }` | Fixed HTML. |
 | `{ file }` | Fixed HTML from a file, relative to the page file. |
-| `{ legend: [[kind, text], …] }` | A legend. `kind` is `panel`, `logical` or `solid`. |
+| `{ legend: [item, …] }` | A legend. An item is `[kind, text]` with the kind `panel`, `logical`, `solid` or `active`, or one of the drawings below. |
 | `{ facts: [html, …], title }` | A list of facts. The title is "Good to know" by default. |
+
+A legend item can also draw what a diagram draws, so that the legend matches the colours:
+
+| Item | Draws |
+|---|---|
+| `{ line: colour, thick, dashed, text }` | A line in a [colour](#colours), or in the ink colour with `"ink"`. `thick` and `dashed` are optional. |
+| `{ box: colour, text }` | A box in a tone. |
+| `{ bracket: true, text }` | A bracket. A colour in place of `true` draws it in that colour. |
 
 Fixed HTML can hold its own SVG. Use the class `diagram` on the `<svg>` to get the same text styles, and the classes `panel`, `logical`, `group`, `solid` and `rule` on shapes.
 
@@ -178,4 +213,5 @@ Fixed HTML can hold its own SVG. Use the class `diagram` on the `<svg>` to get t
 - Draw arrows with horizontal and vertical segments. A diagonal is fine for a short line between two rows.
 - A box title fits when its characters times 7 are at most the width minus 16. A second line fits at 5.6 units for each character.
 - One step moves one thing. When a step needs more than three sentences, split it.
+- Use colour for meaning, not for decoration. Two or three colours are enough for most diagrams. Make the main path `thick`.
 - Run `check` after every change, and look at the result once in a browser.

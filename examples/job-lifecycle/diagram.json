@@ -19,14 +19,14 @@
     { "x": 30, "y": 40, "value": "MyApp.Workers.SendEmail · use Oban.Worker, max_attempts: 3", "style": "muted" }
   ],
   "arrows": [
-    { "id": "insert", "path": "M200 104 H262" },
-    { "id": "fetch", "path": "M380 112 H460", "labels": [{ "x": 420, "y": 100, "text": "fetch", "anchor": "middle" }] },
-    { "id": "ok", "path": "M580 112 H660", "labels": [{ "x": 620, "y": 100, "text": ":ok", "anchor": "middle" }] },
-    { "id": "error", "path": "M490 140 V262 H380", "labels": [{ "x": 435, "y": 254, "text": "error", "anchor": "middle" }] },
-    { "id": "stage", "path": "M320 230 V144", "labels": [{ "x": 330, "y": 190, "text": "stager, when due" }] },
-    { "id": "discard", "path": "M550 140 V372", "labels": [{ "x": 560, "y": 330, "text": "error, no attempts left" }] },
-    { "id": "retry", "path": "M460 400 H230 V128 H268", "labels": [{ "x": 345, "y": 392, "text": "retry", "anchor": "middle" }] },
-    { "id": "call", "path": "M780 400 H580", "labels": [{ "x": 680, "y": 390, "text": "Oban.retry_job/2", "anchor": "middle" }] }
+    { "id": "insert", "path": "M200 104 H262", "color": "slate", "thick": true },
+    { "id": "fetch", "path": "M380 112 H460", "color": "slate", "thick": true, "labels": [{ "x": 420, "y": 100, "text": "fetch", "anchor": "middle" }] },
+    { "id": "ok", "path": "M580 112 H660", "color": "slate", "thick": true, "labels": [{ "x": 620, "y": 100, "text": ":ok", "anchor": "middle" }] },
+    { "id": "error", "path": "M490 140 V262 H380", "color": "red", "labels": [{ "x": 435, "y": 254, "text": "error", "anchor": "middle" }] },
+    { "id": "stage", "path": "M320 230 V144", "color": "amber", "labels": [{ "x": 330, "y": 190, "text": "stager, when due" }] },
+    { "id": "discard", "path": "M550 140 V372", "color": "red", "labels": [{ "x": 560, "y": 330, "text": "error, no attempts left" }] },
+    { "id": "retry", "path": "M460 400 H230 V128 H268", "color": "amber", "labels": [{ "x": 345, "y": 392, "text": "retry", "anchor": "middle" }] },
+    { "id": "call", "path": "M780 400 H580", "color": "amber", "labels": [{ "x": 680, "y": 390, "text": "Oban.retry_job/2", "anchor": "middle" }] }
   ],
   "steps": [
     {

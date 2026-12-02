@@ -75,11 +75,14 @@ A diagram is a drawing and a list of steps. You place each part with coordinates
 
 | Part | What it is |
 |---|---|
-| `boxes` | A part that acts: a callback, a job, a plug. A box can be a `cylinder`, a `circle` or a `person`. |
+| `boxes` | A part that acts: a callback, a job, a plug. A box can be a `cylinder`, a `circle` or a `person`, and can have a `tone`. |
 | `frames` | A rectangle that holds or groups parts: a node, a process, a browser. A frame can be a `cylinder`. |
-| `arrows` | A message or a call between two parts |
+| `arrows` | A message or a call between two parts. An arrow can have a `color`, be `thick`, and carry a `number`. |
+| `brackets` | A line with a label that joins the parts on one side of it, such as the two ends of a link |
 | `texts`, `lists`, `tables` | Fixed text, and content that the steps change |
 | `callouts` | A note that points at one part, in the steps that make it active |
+
+A colour gives a part its meaning: `slate`, `red`, `green`, `amber`, `violet` or `grey`, each with a light and a dark value. Use one colour for one kind of message or part, and name each one in a legend.
 
 A box or a frame can also open a closer diagram with `opens`: a level, with its own steps. A path of links above the player leads back up. [`examples/levels`](examples/levels/diagram.json) opens the other examples this way.
 

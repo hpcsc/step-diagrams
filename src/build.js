@@ -42,11 +42,22 @@ function asPage(input, dir) {
   return page;
 }
 
+function legendSwatch(item) {
+  if (Array.isArray(item)) return `<span class="swatch ${item[0]}"></span>`;
+  const svg = body => `<svg class="diagram" viewBox="0 0 34 18" aria-hidden="true">${body}</svg>`;
+  if (item.line !== undefined) {
+    const classes = "arrow" + (item.line === "ink" ? "" : ` c-${item.line}`) + (item.thick ? " thick" : "");
+    return svg(`<g class="${classes}"><path d="M2 9 H32" class="edge${item.dashed ? " dashed" : ""}"/></g>`);
+  }
+  if (item.box !== undefined) return svg(`<g class="box tone-${item.box}"><rect x="1" y="2" width="32" height="14" rx="3" class="shape"/></g>`);
+  return svg(`<g class="bracket${item.bracket === true ? "" : ` c-${item.bracket}`}"><path d="M2 16 V5 H32 V16"/></g>`);
+}
+
 function blockHtml(block, dir) {
   if (block.html !== undefined) return block.html;
   if (block.file) return fs.readFileSync(path.resolve(dir, block.file), "utf8");
   if (block.legend) {
-    const items = block.legend.map(([kind, text]) => `\n  <div><span class="swatch ${kind}"></span>${text}</div>`).join("");
+    const items = block.legend.map(item => `\n  <div>${legendSwatch(item)}${Array.isArray(item) ? item[1] : item.text}</div>`).join("");
     return `<div class="legend" aria-label="Legend">${items}\n</div>`;
   }
   if (block.facts) {

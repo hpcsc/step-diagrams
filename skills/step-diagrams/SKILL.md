@@ -20,9 +20,12 @@ A reader believes a diagram more than prose. An arrow that is plausible but wron
 - A **list** shows content that changes: a mailbox, the assigns of a process.
 - A **table** shows rows with columns that change: the rows of a database table, the jobs of a queue.
 - An **arrow** is a message or a call between two parts.
+- A **bracket** joins the parts on one side of it under one label, such as the two ends of a link.
 - A **callout** is a note that points at one part in one step. Use it when the step text talks about a part that the reader cannot find at once.
 
 Show the parts that the mechanism depends on, and leave out the rest.
+
+Give colour a meaning. Choose one `color` for each kind of message, such as the audio of a call, and one `tone` for each kind of part, such as the parts of a partner system. Two or three colours are enough. Make the main path `thick`. Name each colour in a `legend` block with `line` and `box` items, so that the reader does not guess.
 
 When a system has more parts than one diagram can show clearly, about 15 boxes, draw a root diagram of its areas. Give each area box `opens` with the path of a closer diagram file. Each level has its own steps.
 

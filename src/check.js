@@ -1,8 +1,16 @@
 const { pathPoints, pathMiddle } = require("./geometry");
-const { calloutLayout, PERSON_WIDTH } = require("./markup");
+const { calloutLayout, bracketLayout, PERSON_WIDTH, NUMBER_RADIUS } = require("./markup");
+const { COLOR_NAMES } = require("./theme");
 
 const CHAR_WIDTH = { plain: 6.2, small: 5.7, muted: 6.2, label: 7.0, title: 8.1, mono: 7.2, code: 7.9, head: 7.0, "mono-small": 6.3, list: 6.3, accent: 6.4, done: 6.4, failed: 6.4 };
-const BOX_TITLE = 7.0, BOX_SUB = 5.6, FRAME_LABEL = 6.6, MESSAGE = 6, ARROW_LABEL = 5.7;
+const BOX_TITLE = 7.0, BOX_SUB = 5.6, FRAME_LABEL = 6.6, MESSAGE = 6, ARROW_LABEL = 5.7, BRACKET_LABEL = 7.0;
+
+function bracketProblem(br) {
+  if ((br.w === undefined) === (br.h === undefined)) return "needs either w or h";
+  const sides = br.w !== undefined ? ["up", "down"] : ["left", "right"];
+  if (!sides.includes(br.side)) return `has the side "${br.side}": a bracket with ${br.w !== undefined ? "w" : "h"} takes ${sides.join(" or ")}`;
+  return null;
+}
 
 const inside = (p, r, pad) => p[0] > r.x - pad && p[0] < r.x + r.w + pad && p[1] > r.y - pad && p[1] < r.y + r.h + pad;
 
@@ -40,7 +48,21 @@ function checkDiagram(d) {
   for (const l of d.lists || []) addId(l.id, "list");
   for (const t of d.tables || []) addId(t.id, "table");
   for (const c of d.callouts || []) addId(c.id);
+  for (const br of d.brackets || []) addId(br.id);
   for (const a of d.arrows || []) { addId(a.id); for (const l of a.labels || []) addId(l.id, "text"); }
+
+  const knownColor = c => c === undefined || COLOR_NAMES.includes(c);
+  const colors = COLOR_NAMES.join(", ");
+  for (const a of d.arrows || []) if (!knownColor(a.color)) say(`arrow ${a.id}: the color "${a.color}" does not exist: use ${colors}`);
+  for (const b of d.boxes || []) if (!knownColor(b.tone)) say(`box ${b.id}: the tone "${b.tone}" does not exist: use ${colors}`);
+  const brackets = [];
+  for (const br of d.brackets || []) {
+    const name = `bracket ${br.id || br.label}`;
+    if (!knownColor(br.color)) say(`${name}: the color "${br.color}" does not exist: use ${colors}`);
+    const problem = bracketProblem(br);
+    if (problem) say(`${name} ${problem}`);
+    else brackets.push(br);
+  }
 
   const inView = r => r.x >= 0 && r.y >= 0 && r.x + r.w <= d.width + 0.5 && r.y + r.h <= d.height + 0.5;
   for (const f of d.frames || []) if (!inView(f)) say(`frame ${f.id || f.label} is outside the drawing`);
@@ -51,6 +73,7 @@ function checkDiagram(d) {
   }
   const tableWidth = t => t.columns.reduce((sum, c) => sum + c.width, 0);
   for (const t of d.tables || []) if (t.x < 0 || t.x + tableWidth(t) > d.width + 0.5) say(`table ${t.id} is wider than the drawing`);
+  for (const br of brackets) if (!inView({ x: br.x, y: br.y, w: br.w || 0, h: br.h || 0 })) say(`bracket ${br.id || br.label} is outside the drawing`);
 
   (d.steps || []).forEach((s, i) => {
     const where = `step ${i + 1}`;
@@ -101,16 +124,27 @@ function checkDiagram(d) {
     if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) say(`boxes ${a.id} and ${b.id} overlap`);
   }
 
+  const bracketTexts = brackets.flatMap(br => {
+    const layout = bracketLayout(br);
+    return layout.lines.map(l => ({ name: `the bracket label "${l.text}"`, ...textRect({ x: l.x, y: l.y, anchor: layout.anchor }, l.text, l.cls === "bracket-label" ? BRACKET_LABEL : BOX_SUB) }));
+  });
+  const numbers = (d.arrows || []).filter(a => a.number !== undefined).map(a => {
+    const [x, y] = a.numberAt || pathMiddle(a.path);
+    return { name: `the number "${a.number}" of the arrow "${a.id}"`, x: x - NUMBER_RADIUS, y: y - NUMBER_RADIUS, w: 2 * NUMBER_RADIUS, h: 2 * NUMBER_RADIUS };
+  });
   const obstacles = [
     ...boxes.map(b => ({ name: `box ${b.id}`, ...b })),
     ...(d.frames || []).filter(f => (f.style || "panel") === "panel").map(f => ({ name: `panel ${f.id || f.label}`, ...f })),
     ...(d.texts || []).filter(t => !t.id && !t.rotate).map(t => ({ name: `the text "${t.value}"`, ...textRect(t, t.value, CHAR_WIDTH[t.style || "small"] || 6) })),
     ...(d.frames || []).filter(f => f.label).map(f => ({ name: `the label "${f.label}"`, ...textRect({ x: f.x + 14, y: f.y + 20 }, f.label, FRAME_LABEL) })),
+    ...bracketTexts,
   ];
   const texts = [
     ...(d.texts || []).filter(t => !t.id && !t.rotate).map(t => ({ name: `the text "${t.value}"`, ...textRect(t, t.value, CHAR_WIDTH[t.style || "small"] || 6) })),
     ...(d.frames || []).filter(f => f.label).map(f => ({ name: `the label "${f.label}"`, ...textRect({ x: f.x + 14, y: f.y + 20 }, f.label, FRAME_LABEL) })),
     ...(d.arrows || []).flatMap(a => (a.labels || []).filter(l => !l.id).map(l => ({ name: `the label "${l.text}"`, ...textRect(l, l.text, ARROW_LABEL) }))),
+    ...bracketTexts,
+    ...numbers,
   ];
   const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
   const reported = new Set();

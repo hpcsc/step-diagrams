@@ -30,6 +30,7 @@
         "tables": { "type": "array", "items": { "$ref": "#/$defs/table" } },
         "arrows": { "type": "array", "items": { "$ref": "#/$defs/arrow" } },
         "callouts": { "type": "array", "items": { "$ref": "#/$defs/callout" } },
+        "brackets": { "type": "array", "items": { "$ref": "#/$defs/bracket" } },
         "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } }
       }
     },
@@ -68,7 +69,8 @@
         "sub": { "type": "string", "description": "The second line, smaller." },
         "titleId": { "$ref": "#/$defs/id", "description": "Lets steps change the title through texts." },
         "subId": { "$ref": "#/$defs/id", "description": "Lets steps change the second line through texts." },
-        "style": { "enum": ["logical", "solid"], "description": "logical: a dashed outline. solid: always filled with the ink colour." },
+        "style": { "enum": ["logical", "solid"], "description": "logical: a dashed outline. solid: always filled, with the ink colour or the colour of the tone." },
+        "tone": { "$ref": "#/$defs/color", "description": "A tinted fill and an outline in this colour. Active, the box fills with the colour. Use one tone for one kind of part, such as a partner system." },
         "center": { "type": "boolean", "description": "Centres the texts. Use it for narrow boxes." },
         "shape": { "enum": ["cylinder", "circle", "person"], "description": "cylinder: a store. circle: a state or an event, with centred texts. person: a user, with a person icon at the left." },
         "opens": { "anyOf": [{ "type": "string", "description": "The path of a diagram file, relative to this file." }, { "$ref": "#/$defs/diagram" }], "description": "A closer diagram. In the player, a click on this part opens it in the same place." }
@@ -162,7 +164,31 @@
         "labels": { "type": "array", "items": { "$ref": "#/$defs/label" } },
         "optional": { "type": "boolean", "description": "Shows the arrow only in the steps that make it active." },
         "dashed": { "type": "boolean" },
+        "color": { "$ref": "#/$defs/color", "description": "The colour of the line, its head, its dot and its message. Use one colour for one kind of message, such as the audio of a call. The default is the ink colour." },
+        "thick": { "type": "boolean", "description": "Draws a thick line, for the main path of the diagram." },
+        "number": { "type": "string", "minLength": 1, "maxLength": 3, "description": "A short label in a circle on the arrow, such as the number of a step in the caption." },
+        "numberAt": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "items": false, "minItems": 2, "description": "The point [x, y] of the number. The default is the middle of the arrow." },
         "crossingAllowed": { "type": "boolean", "description": "Stops the check from reporting this arrow when it crosses a part." }
+      }
+    },
+
+    "color": { "enum": ["slate", "red", "green", "amber", "violet", "grey"] },
+
+    "bracket": {
+      "type": "object",
+      "description": "A line with ticks at both ends and a label: it joins the parts on one side of it, such as the two ends of a link. Give w for a bracket across, or h for a bracket down.",
+      "required": ["x", "y", "side", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Needed when a step makes the bracket active." },
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate" },
+        "w": { "$ref": "#/$defs/size", "description": "The length of a bracket across." },
+        "h": { "$ref": "#/$defs/size", "description": "The length of a bracket down." },
+        "side": { "enum": ["up", "down", "left", "right"], "description": "Where the label goes. The ticks point the other way. A bracket across takes up or down, and a bracket down takes left or right." },
+        "label": { "type": "string", "minLength": 1 },
+        "sub": { "type": "string", "description": "A second line under the label, smaller." },
+        "color": { "$ref": "#/$defs/color" }
       }
     },
 
@@ -268,7 +294,34 @@
           "properties": {
             "legend": {
               "type": "array",
-              "items": { "type": "array", "prefixItems": [{ "enum": ["panel", "logical", "solid"] }, { "type": "string" }], "items": false, "minItems": 2 }
+              "items": {
+                "anyOf": [
+                  { "type": "array", "prefixItems": [{ "enum": ["panel", "logical", "solid", "active"] }, { "type": "string" }], "items": false, "minItems": 2 },
+                  {
+                    "type": "object",
+                    "required": ["line", "text"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "line": { "anyOf": [{ "$ref": "#/$defs/color" }, { "enum": ["ink"] }], "description": "The colour of the line." },
+                      "thick": { "type": "boolean" },
+                      "dashed": { "type": "boolean" },
+                      "text": { "type": "string" }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": ["box", "text"],
+                    "additionalProperties": false,
+                    "properties": { "box": { "$ref": "#/$defs/color", "description": "The tone of the box." }, "text": { "type": "string" } }
+                  },
+                  {
+                    "type": "object",
+                    "required": ["bracket", "text"],
+                    "additionalProperties": false,
+                    "properties": { "bracket": { "anyOf": [{ "const": true }, { "$ref": "#/$defs/color" }] }, "text": { "type": "string" } }
+                  }
+                ]
+              }
             }
           }
         },
