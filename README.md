@@ -155,14 +155,13 @@ const gif = await pngsToGif(await svgsToPngs([svg, svg]), { seconds: 4 });
 
 ## Use with Claude
 
-This repository is also a Claude Code plugin. Its skill, [`skills/step-diagrams/SKILL.md`](skills/step-diagrams/SKILL.md), tells Claude when to draw a step diagram and how. The skill runs `cli.js` from the folder of the plugin, so you do not clone the repository by hand. Install the plugin in Claude Code:
+This repository is also a Claude Code plugin. Its skill, [`skills/step-diagrams/SKILL.md`](skills/step-diagrams/SKILL.md), tells Claude when to draw a step diagram and how. The skill runs `cli.js` from the folder of the plugin, so you do not clone the repository by hand. Install the plugin from the marketplace in [hpcsc/claude-plugins](https://github.com/hpcsc/claude-plugins): its README gives the steps.
 
-```
-/plugin marketplace add hpcsc/step-diagrams
-/plugin install step-diagrams@step-diagrams
-```
+To try a change to the skill before you push it, start Claude Code with your clone as the plugin, for one session only:
 
-To try a change to the skill before you push it, add your clone as the marketplace instead: `/plugin marketplace add <path to the clone>`.
+```sh
+claude --plugin-dir <path to the clone>
+```
 
 ## Examples
 
