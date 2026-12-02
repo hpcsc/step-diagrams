@@ -32,8 +32,8 @@ svg.diagram { color: #121212; }
 
 .diagram .box .shape { fill: #ffffff; stroke: #121212; stroke-width: 1.5; transition: fill 0.3s, stroke 0.3s; }
 .diagram .box .icon { fill: #5b646a; }
-.diagram .box .box-title { font-size: 12.5px; font-weight: 700; }
-.diagram .box .box-sub { font-size: 11px; fill: #5b646a; }
+.diagram .box .box-title { font-size: 14px; font-weight: 700; }
+.diagram .box .box-sub { font-size: 12px; fill: #5b646a; }
 .diagram .box.logical .shape { fill: none; stroke: #5b646a; stroke-dasharray: 5 4; }
 .diagram .box.solid .shape { fill: #121212; stroke: #121212; stroke-dasharray: none; }
 .diagram .box.active .shape, .diagram .box.filled .shape { fill: #2e6f8e; stroke: #2e6f8e; stroke-dasharray: none; }

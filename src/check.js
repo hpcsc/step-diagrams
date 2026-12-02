@@ -3,7 +3,7 @@ const { calloutLayout, bracketLayout, PERSON_WIDTH, NUMBER_RADIUS } = require(".
 const { COLOR_NAMES } = require("./theme");
 
 const CHAR_WIDTH = { plain: 6.2, small: 5.7, muted: 6.2, label: 7.0, title: 8.1, mono: 7.2, code: 7.9, head: 7.0, "mono-small": 6.3, list: 6.3, accent: 6.4, done: 6.4, failed: 6.4 };
-const BOX_TITLE = 7.0, BOX_SUB = 5.6, FRAME_LABEL = 6.6, MESSAGE = 6, ARROW_LABEL = 5.7, BRACKET_LABEL = 7.0;
+const BOX_TITLE = 7.8, BOX_SUB = 6.1, FRAME_LABEL = 6.6, MESSAGE = 6, ARROW_LABEL = 5.7, BRACKET_LABEL = 7.0;
 
 function bracketProblem(br) {
   if ((br.w === undefined) === (br.h === undefined)) return "needs either w or h";

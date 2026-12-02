@@ -82,27 +82,27 @@ function toSteps(states) {
   });
 }
 
-const box = (id, x, y, title, sub, w = 124) => ({ id, x, y, w, title, sub });
+const box = (id, x, y, title, sub, w = 134) => ({ id, x, y, w, title, sub });
 const ARROW_ID = { e1: "e1-assigns", e2: "e2-assigns", e3: "e3-assigns" };
 
-const request = [box("c1", 366, 80, "router + plugs", "the pipeline"), box("c2", 506, 80, "on_mount", "live_session hooks"),
-  box("c3", 646, 80, "mount/3", "connected? false"), box("c4", 786, 80, "handle_params/3", "params of the URL"), box("c5", 926, 80, "render/1", "full HTML")];
-const join = [box("d1", 366, 290, "on_mount", "the hooks, again"), box("d2", 506, 290, "mount/3", "connected? true"),
-  box("d3", 646, 290, "handle_params/3", "params of the URL"), box("d4", 786, 290, "render/1", "static + dynamic")];
+const request = [box("c1", 366, 80, "router + plugs", "the pipeline"), box("c2", 516, 80, "on_mount", "live_session hooks"),
+  box("c3", 666, 80, "mount/3", "connected? false"), box("c4", 816, 80, "handle_params/3", "params of the URL"), box("c5", 966, 80, "render/1", "full HTML")];
+const join = [box("d1", 366, 290, "on_mount", "the hooks, again"), box("d2", 516, 290, "mount/3", "connected? true"),
+  box("d3", 666, 290, "handle_params/3", "params of the URL"), box("d4", 816, 290, "render/1", "static + dynamic")];
 const later = [box("e1", 366, 440, "handle_event/3", "a click or a form"), box("e2", 366, 508, "handle_params/3", "a live patch")];
 const arrow = (id, path) => ({ id, path });
-const requestArrows = [arrow("get", "M264 104 H366"), arrow("c12", "M490 104 H506"), arrow("c23", "M630 104 H646"), arrow("c34", "M770 104 H786"),
-  arrow("c45", "M910 104 H926"), arrow("html", "M988 128 V184 H266")];
-const joinArrows = [arrow("join", "M264 314 H366"), arrow("d12", "M490 314 H506"), arrow("d23", "M630 314 H646"), arrow("d34", "M770 314 H786"),
-  arrow("rendered", "M848 338 V392 H266")];
-const laterArrows = [arrow("evt", "M264 464 H366"), arrow("e1-assigns", "M490 464 H530"), arrow("patch", "M264 532 H366"), arrow("e2-assigns", "M490 532 H530")];
+const requestArrows = [arrow("get", "M264 104 H366"), arrow("c12", "M500 104 H516"), arrow("c23", "M650 104 H666"), arrow("c34", "M800 104 H816"),
+  arrow("c45", "M950 104 H966"), arrow("html", "M1033 128 V184 H266")];
+const joinArrows = [arrow("join", "M264 314 H366"), arrow("d12", "M500 314 H516"), arrow("d23", "M650 314 H666"), arrow("d34", "M800 314 H816"),
+  arrow("rendered", "M883 338 V392 H266")];
+const laterArrows = [arrow("evt", "M264 464 H366"), arrow("e1-assigns", "M500 464 H530"), arrow("patch", "M264 532 H366"), arrow("e2-assigns", "M500 532 H530")];
 const duty = (id, y, value) => ({ id: "duty-" + id, x: 48, y, value });
 const duties = [duty("join", 318, "joins the LiveView"), duty("live", 396, "shows the live page"), duty("event", 468, "sends phx-click events"),
   duty("patchurl", 536, "sends live patches"), duty("patch", 618, "patches the page with diffs")];
 
 module.exports = {
   id: "liveview-flow",
-  width: 1100,
+  width: 1150,
   height: 690,
   label: "The flow of one LiveView page: mount, handle_params and render in an HTTP request process that returns full HTML, then the same callbacks in a LiveView process that stays alive, then handle_event, handle_info and handle_params, each followed by render and a diff.",
   frames: [
@@ -111,11 +111,11 @@ module.exports = {
     { x: 36, y: 250, w: 228, h: 414, rx: 8, label: "LiveView JS client" },
     { x: 288, y: 48, w: 34, h: 182, rx: 6, style: "logical" },
     { x: 288, y: 250, w: 34, h: 414, rx: 6, style: "logical" },
-    { x: 330, y: 20, w: 750, h: 660, rx: 12, label: "Server", style: "group" },
-    { x: 350, y: 48, w: 714, h: 182, label: "HTTP request process · first render · keeps nothing" },
-    { x: 350, y: 250, w: 570, h: 414, label: "LiveView process · one for each tab · stays alive" },
+    { x: 330, y: 20, w: 806, h: 660, rx: 12, label: "Server", style: "group" },
+    { x: 350, y: 48, w: 766, h: 182, label: "HTTP request process · first render · keeps nothing" },
+    { x: 350, y: 250, w: 616, h: 414, label: "LiveView process · one for each tab · stays alive" },
     { id: "assignsPanel", x: 530, y: 440, w: 200, h: 116, rx: 8, label: "assigns" },
-    { id: "psPanel", x: 940, y: 440, w: 124, h: 48, rx: 8, label: "PubSub" },
+    { id: "psPanel", x: 990, y: 440, w: 124, h: 48, rx: 8, label: "PubSub" },
   ],
   boxes: [
     { id: "btn", x: 160, y: 196, w: 90, h: 24, title: "End call", center: true },
@@ -132,9 +132,9 @@ module.exports = {
     { x: 310, y: 139, value: "HTTP", rotate: -90, anchor: "middle" },
     { x: 310, y: 457, value: "websocket", rotate: -90, anchor: "middle" },
     { x: 366, y: 428, value: "later, while the page is open" },
-    { id: "psSub", x: 1002, y: 478, value: "", anchor: "middle" },
+    { id: "psSub", x: 1052, y: 478, value: "", anchor: "middle" },
   ],
   lists: [{ id: "assigns", x: 546, y: 484, gap: 20, empty: "no process yet" }],
-  arrows: [...requestArrows, ...joinArrows, ...laterArrows, arrow("msg", "M940 464 H910"), arrow("e3-assigns", "M786 464 H730"), arrow("render", "M630 556 V590"), arrow("diff", "M530 614 H266")],
+  arrows: [...requestArrows, ...joinArrows, ...laterArrows, arrow("msg", "M990 464 H920"), arrow("e3-assigns", "M786 464 H730"), arrow("render", "M630 556 V590"), arrow("diff", "M530 614 H266")],
   steps: toSteps(FLOW_STEPS),
 };

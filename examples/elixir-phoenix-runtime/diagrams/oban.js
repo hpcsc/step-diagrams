@@ -125,7 +125,7 @@ const steps = EVENTS.map(event => {
       node.slots[queue].forEach((job, i) => {
         const id = `${name}-${queue}-${i}`;
         texts[id + "-t"] = job ? `#${job}` : node.status === "stopped" ? "none" : "free";
-        texts[id + "-s"] = job ? "process" : "";
+        texts[id + "-s"] = job ? "runs" : "";
         if (job) filled.push(id);
       });
     }

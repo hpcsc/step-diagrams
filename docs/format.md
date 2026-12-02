@@ -211,7 +211,7 @@ Fixed HTML can hold its own SVG. Use the class `diagram` on the `<svg>` to get t
 
 - Put parts on a grid. Leave at least 14 units between two boxes that an arrow joins, and 40 units where an arrow needs a label.
 - Draw arrows with horizontal and vertical segments. A diagonal is fine for a short line between two rows.
-- A box title fits when its characters times 7 are at most the width minus 16. A second line fits at 5.6 units for each character.
+- A box title fits when its characters times 7.8 are at most the width minus 16. A second line fits at 6.1 units for each character.
 - One step moves one thing. When a step needs more than three sentences, split it.
 - Use colour for meaning, not for decoration. Two or three colours are enough for most diagrams. Make the main path `thick`.
 - Run `check` after every change, and look at the result once in a browser.

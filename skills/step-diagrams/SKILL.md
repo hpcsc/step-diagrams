@@ -34,7 +34,7 @@ When a system has more parts than one diagram can show clearly, about 15 boxes, 
 - Put every part on a grid. Leave at least 14 units between two boxes that an arrow joins, and 40 units where an arrow needs a label.
 - Draw arrows with `M`, `H`, `V` and `L` only.
 - Route an arrow around a box. Do not route it through a box.
-- Keep box titles short. A title fits when its characters times 7 are at most the box width minus 16.
+- Keep box titles short. A title fits when its characters times 7.8 are at most the box width minus 16.
 
 ## 4. Write the steps
 

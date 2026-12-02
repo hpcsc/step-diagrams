@@ -29,8 +29,8 @@ svg.diagram { color: var(--fg); }
 
 .diagram .box .shape { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; transition: fill 0.3s, stroke 0.3s; }
 .diagram .box .icon { fill: var(--muted); }
-.diagram .box .box-title { font-size: 12.5px; font-weight: 700; }
-.diagram .box .box-sub { font-size: 11px; fill: var(--muted); }
+.diagram .box .box-title { font-size: 14px; font-weight: 700; }
+.diagram .box .box-sub { font-size: 12px; fill: var(--muted); }
 .diagram .box.logical .shape { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
 .diagram .box.solid .shape { fill: var(--fg); stroke: var(--fg); stroke-dasharray: none; }
 .diagram .box.active .shape, .diagram .box.filled .shape { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
