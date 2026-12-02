@@ -1,0 +1,15 @@
+{
+  "name": "step-diagrams",
+  "description": "Diagrams that play step by step: boxes, arrows and moving dots, built from plain data into one HTML file.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hpcsc"
+  },
+  "repository": "https://github.com/hpcsc/step-diagrams",
+  "keywords": [
+    "diagram",
+    "animation",
+    "explain",
+    "svg"
+  ]
+}

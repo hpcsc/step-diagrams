@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "step-diagrams",
+  "owner": {
+    "name": "hpcsc"
+  },
+  "metadata": {
+    "description": "The step-diagrams library, and the skill that uses it"
+  },
+  "plugins": [
+    {
+      "name": "step-diagrams",
+      "source": "./",
+      "description": "Diagrams that play step by step: boxes, arrows and moving dots, built from plain data into one HTML file."
+    }
+  ]
+}

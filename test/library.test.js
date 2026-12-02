@@ -605,3 +605,19 @@ test("pngsToGif", { skip: noChromeOrFfmpeg }, async t => {
     assert.deepStrictEqual(gifDelays(gif), [200, 200]);
   });
 });
+
+test("the plugin", async t => {
+  const root = path.join(__dirname, "..");
+
+  await t.test("has the version of the package", () => {
+    const plugin = JSON.parse(fs.readFileSync(path.join(root, ".claude-plugin", "plugin.json"), "utf8"));
+    assert.strictEqual(plugin.version, require("../package.json").version);
+  });
+
+  await t.test("each path that the skill names in the plugin folder exists", () => {
+    const skill = fs.readFileSync(path.join(root, "skills", "step-diagrams", "SKILL.md"), "utf8");
+    const named = [...skill.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)].map(m => m[1]);
+    assert.ok(named.includes("cli.js"));
+    for (const file of named) assert.ok(fs.existsSync(path.join(root, file)), `the skill names ${file}, which does not exist`);
+  });
+});

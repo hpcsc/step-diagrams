@@ -3,7 +3,7 @@ name: step-diagrams
 description: Draw an animated, step-by-step diagram of how a mechanism works — a request through a pipeline, a job through a queue, a message between processes, a crash through a supervision tree — as one HTML file built with the step-diagrams library. Use when asked to illustrate, animate, or explain step by step how a system, framework or protocol moves data or control between its parts, or to add such a diagram to an existing step-diagrams page.
 ---
 
-Draw the diagram with the step-diagrams library. The library is in the repository that holds this skill: `cli.js` is two folders up from this file. Read `docs/format.md` there before you write a diagram, and keep `examples/hello/diagram.json` open as the model. Write the diagram as JSON, with `"$schema"` set to the path of `docs/schema.json`. Write a JavaScript module instead only when the steps come from a model, as in `examples/elixir-phoenix-runtime/diagrams/oban.js`.
+Draw the diagram with the step-diagrams library. The library is in the plugin that holds this skill, at `${CLAUDE_PLUGIN_ROOT}`. Read `${CLAUDE_PLUGIN_ROOT}/docs/format.md` before you write a diagram, and keep `${CLAUDE_PLUGIN_ROOT}/examples/hello/diagram.json` open as the model. Write the diagram as JSON. In a diagram under `.scratches`, set `"$schema"` to the path of `${CLAUDE_PLUGIN_ROOT}/docs/schema.json`. Leave `"$schema"` out of a diagram that a repository keeps, because that path is only on this machine. Write a JavaScript module instead only when the steps come from a model, as in `${CLAUDE_PLUGIN_ROOT}/examples/elixir-phoenix-runtime/diagrams/oban.js`.
 
 ## 1. Get the mechanism right first
 
@@ -45,11 +45,11 @@ When a system has more parts than one diagram can show clearly, about 15 boxes, 
 
 ## 5. Check, build, look
 
-1. Run `node <repo>/cli.js check <file>` until it prints `no problems`.
-2. Run `node <repo>/cli.js build <file> -o <out.html>`. Use `--fragment` when the host adds `<html>`, `<head>` and `<body>` itself.
+1. Run `node "${CLAUDE_PLUGIN_ROOT}/cli.js" check <file>` until it prints `no problems`.
+2. Run `node "${CLAUDE_PLUGIN_ROOT}/cli.js" build <file> -o <out.html>`. Use `--fragment` when the host adds `<html>`, `<head>` and `<body>` itself.
 3. Look at the result once. In headless Chrome, add `--force-prefers-reduced-motion`. Without it, a screenshot can catch a box in the middle of its colour change.
 4. Fix what the look shows, and check again.
-5. For slides or a document, also write an image of each step: `node <repo>/cli.js svg <file> --all --caption -o <folder>`. Leave out `--caption` when the text goes next to the image. Use `png` instead of `svg` for a tool that does not take SVG. For one file that plays all steps, as in a README, use `svg --animated`. For a place that plays a GIF but not an SVG, such as Slack, use `gif`.
+5. For slides or a document, also write an image of each step: `node "${CLAUDE_PLUGIN_ROOT}/cli.js" svg <file> --all --caption -o <folder>`. Leave out `--caption` when the text goes next to the image. Use `png` instead of `svg` for a tool that does not take SVG. For one file that plays all steps, as in a README, use `svg --animated`. For a place that plays a GIF but not an SVG, such as Slack, use `gif`.
 
 ## 6. Report
 
