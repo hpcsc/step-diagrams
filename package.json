@@ -1,6 +1,6 @@
 {
   "name": "step-diagrams",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Diagrams that play step by step: boxes, arrows and moving dots, built from plain data into one HTML file.",
   "main": "src/index.js",
   "bin": { "step-diagrams": "cli.js" },

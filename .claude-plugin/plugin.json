@@ -1,7 +1,7 @@
 {
   "name": "step-diagrams",
   "description": "Diagrams that play step by step: boxes, arrows and moving dots, built from plain data into one HTML file.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "hpcsc"
   },
